@@ -458,11 +458,11 @@ export const militairesLevels: QuizLevel[] = [
             { id: "marne", label: "Bataille de la Marne", year: 1914 },
             { id: "somme", label: "Bataille de la Somme", year: 1916 },
             { id: "cdd", label: "Chemin des Dames et mutineries", year: 1917 },
-            { id: "marne2", label: "Seconde bataille de la Marne", year: 1918 },
+            { id: "italie", label: "L'Italie rejoint l'Entente", year: 1915 },
             { id: "armistice", label: "Armistice", year: 1918 },
           ],
         },
-        explanation: "Marne 1914 · Somme 1916 · Chemin des Dames 1917 · seconde Marne et armistice 1918.",
+        explanation: "Marne 1914 · l'Italie change de camp 1915 · Somme 1916 · Chemin des Dames 1917 · armistice 1918.",
       },
       {
         id: "1gm-mil-e8",
@@ -549,15 +549,15 @@ export const militairesLevels: QuizLevel[] = [
       {
         id: "1gm-mil-e15",
         type: "vrai-faux-justifie",
-        question: "« La Première Guerre mondiale commence quand le Royaume-Uni entre en guerre. »",
+        question: "« Le Royaume-Uni entre en guerre le 4 août 1914 à cause du jeu des alliances. »",
         correctAnswer: "Vrai",
         justifications: [
           "Le 4 août 1914, le Royaume-Uni, allié de la France, déclare la guerre à l'Allemagne : le conflit devient européen.",
-          "Le Royaume-Uni est le premier pays à déclarer la guerre.",
+          "Le Royaume-Uni est le premier pays à déclarer la guerre, dès juin 1914.",
           "Le Royaume-Uni est attaqué à Sarajevo.",
         ],
         correctJustification: "Le 4 août 1914, le Royaume-Uni, allié de la France, déclare la guerre à l'Allemagne : le conflit devient européen.",
-        explanation: "C'est ce que dit ton cours : le 4 août 1914, c'est le début de la 1re Guerre mondiale.",
+        explanation: "Dernière étape de l'engrenage : ton cours dit que c'est le début de la 1re Guerre mondiale, car toute l'Europe de l'Ouest est alors en guerre.",
       },
       {
         id: "1gm-mil-e16",

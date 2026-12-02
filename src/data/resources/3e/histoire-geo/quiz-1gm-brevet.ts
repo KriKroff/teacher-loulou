@@ -125,10 +125,10 @@ export const brevetLevels: QuizLevel[] = [
       {
         id: "1gm-bv-f12",
         type: "qcm",
-        question: "Combien de morts fait la guerre ?",
+        question: "Combien de soldats meurent pendant la guerre ?",
         options: ["10 millions", "1 million", "100 000", "60 millions"],
         correctAnswer: "10 millions",
-        explanation: "Et 20 millions de blessés, 6 millions de mutilés.",
+        explanation: "Sans compter les civils. Et 20 millions de blessés, 6 millions de mutilés.",
       },
       {
         id: "1gm-bv-f13",
@@ -517,7 +517,7 @@ export const brevetLevels: QuizLevel[] = [
         argumentCards: [
           { id: "m1", label: "les soldats vivent une violence de masse dans les tranchées de la guerre de position (Verdun, 1916)." },
           { id: "c1", label: "les civils sont mobilisés dans une guerre totale et en sont victimes (pénuries, occupation, génocide des Arméniens)." },
-          { id: "b1", label: "la guerre laisse 10 millions de morts, des révolutions et une Europe redessinée par le traité de Versailles." },
+          { id: "b1", label: "la guerre laisse 10 millions de soldats morts, des révolutions et une Europe redessinée par le traité de Versailles." },
           { id: "t1", label: "Napoléon conquiert l'Europe.", why: "Hors sujet : c'est le XIXe siècle." },
           { id: "t2", label: "la guerre ne change rien pour les habitants.", why: "Faux : elle bouleverse toute la société." },
         ],

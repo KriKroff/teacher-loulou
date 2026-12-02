@@ -15,10 +15,10 @@ export const bilanLevels: QuizLevel[] = [
       {
         id: "1gm-bil-f1",
         type: "qcm",
-        question: "Combien de morts fait la Première Guerre mondiale ?",
+        question: "Combien de soldats meurent pendant la Première Guerre mondiale ?",
         options: ["Environ 10 millions", "Environ 100 000", "Environ 1 million", "Environ 100 millions"],
         correctAnswer: "Environ 10 millions",
-        explanation: "10 millions de morts, 20 millions de blessés, 6 millions de mutilés.",
+        explanation: "10 millions de soldats morts (sans compter les civils), 20 millions de blessés, 6 millions de mutilés.",
       },
       {
         id: "1gm-bil-f2",
@@ -191,7 +191,7 @@ export const bilanLevels: QuizLevel[] = [
           "Pour protéger la Lituanie",
         ],
         correctAnswer: "Pour freiner l'Allemagne",
-        explanation: "Désormais, 20 % de la population polonaise est allemande : une source de tensions.",
+        explanation: "Des minorités allemandes se retrouvent en Pologne : une source de tensions.",
       },
       {
         id: "1gm-bil-i5",
@@ -251,10 +251,10 @@ export const bilanLevels: QuizLevel[] = [
       {
         id: "1gm-bil-i10",
         type: "qcm-multiple",
-        question: "Quelles nouvelles idéologies apparaissent après la guerre ? (2 réponses)",
+        question: "Quelles idéologies s'imposent dans des pays d'Europe après la guerre ? (2 réponses)",
         options: ["Le communisme", "Le fascisme", "La monarchie absolue", "Le féodalisme"],
         correctAnswer: ["Le communisme", "Le fascisme"],
-        explanation: "Conclusion de ton cours : de nouvelles idéologies apparaissent, le communisme, le fascisme…",
+        explanation: "Le communisme triomphe en Russie (Lénine) et le fascisme en Italie (1922) : ce sont les « nouvelles idéologies » de la conclusion de ton cours.",
       },
       {
         id: "1gm-bil-i11",
@@ -371,13 +371,13 @@ export const bilanLevels: QuizLevel[] = [
         type: "qcm",
         question: "Que se passe-t-il au traité de Lausanne (1923) ?",
         options: [
-          "Il remplace celui de Sèvres : l'Arménie et le Kurdistan perdent leur indépendance",
+          "Il remplace celui de Sèvres : l'Arménie indépendante et le Kurdistan autonome sont abandonnés",
           "Il crée la SDN",
           "Il met fin à la guerre entre la France et l'Allemagne",
           "Il rend l'Alsace-Lorraine à l'Allemagne",
         ],
-        correctAnswer: "Il remplace celui de Sèvres : l'Arménie et le Kurdistan perdent leur indépendance",
-        explanation: "En 1920, Sèvres avait créé une petite Arménie indépendante et une zone kurde autonome.",
+        correctAnswer: "Il remplace celui de Sèvres : l'Arménie indépendante et le Kurdistan autonome sont abandonnés",
+        explanation: "En 1920, Sèvres prévoyait une Arménie indépendante et un Kurdistan autonome. Lausanne abandonne ces projets.",
       },
       {
         id: "1gm-bil-e6",
