@@ -9,3 +9,14 @@
 export function assetPath(path: string): string {
   return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 }
+
+/**
+ * URL of a standalone HTML page from /public (resource type "html").
+ * Vercel strips the ".html" extension of every page of a static export
+ * (pages/3e/x.html is served at /pages/3e/x), and GitHub Pages also serves
+ * /pages/3e/x from x.html — so in production we link without the extension. The dev server serves public files as-is, so it keeps it.
+ */
+export function staticPageHref(htmlPath: string): string {
+  const path = process.env.NODE_ENV === "development" ? htmlPath : htmlPath.replace(/\.html$/, "");
+  return assetPath(path);
+}

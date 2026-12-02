@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La fiche tout en un — 1914-1918</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, study: calm, clear, encouraging; DYS/ADHD friendly
+   IDEA a soldier's notebook page: bleu horizon uniform + poppy red for what the teacher stressed
+   PICTURE the 1914-1919 timeline with its three phases, then the mind map
+   COLOUR warm paper #FFF8F0, ink #2D2D2D, bleu horizon, poppy red accent, khaki support
+   TYPE Lexend everywhere (site font), four sizes
+   LAYOUT one reading column up to 980px; figures break wider; stacks on phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF8F0,#16181c);--ink:light-dark(#2D2D2D,#ece7df);--soft:light-dark(#5b5650,#b7b0a6);
+--card:light-dark(#ffffff,#20242a);--line:light-dark(#e8dccb,#343a42);
+--blue:light-dark(#3f6283,#8fb2d6);--bluebg:light-dark(#e6eef6,#1d2a38);
+--red:light-dark(#b8322a,#ff8a7d);--redbg:light-dark(#fbe9e6,#3a1f1d);
+--khaki:light-dark(#7a6a35,#cdbb7d);--khakibg:light-dark(#f2ecd9,#2c2a1f);
+--green:light-dark(#3d7a4f,#8fd0a3);--greenbg:light-dark(#e5f2e8,#1c2d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,"Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block;border-radius:10px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700}
+h2{font-size:clamp(23px,3vw,30px);font-weight:700;display:flex;gap:.5em;align-items:baseline}
+h2 .n{color:var(--blue);font-size:.8em}
+h3{font-size:19px;font-weight:600;margin-bottom:.4em}
+p{margin:.4em 0 .8em}
+ul{margin:.3em 0 .8em;padding-left:1.2em}
+li{margin:.25em 0}
+a{color:var(--blue)}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(26px,4vw,48px)}
+.band+.band{border-top:1px solid var(--line)}
+header.band{background:var(--bluebg);padding-bottom:28px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;text-decoration:none;margin-bottom:6px}
+.kicker{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:8px}
+.lead{font-size:18px;max-width:68ch}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;color:var(--soft);margin-top:14px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc div{display:flex;gap:6px;overflow-x:auto;padding:10px max(16px,4vw);max-width:980px;margin:0 auto;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:7px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);min-height:36px;display:flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--blue);outline:none}
+.prof{background:linear-gradient(transparent 62%,var(--redbg) 62%);border-bottom:2px solid var(--red);font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;vertical-align:2px}
+.tag.bv{background:var(--blue);color:var(--bg)}
+.tag.pr{background:var(--redbg);color:var(--red);border:1px solid var(--red)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.box.ess{border-left:6px solid var(--blue);background:var(--bluebg)}
+.box.trap{border-left:6px solid var(--red);background:var(--redbg)}
+.box.green{border-left:6px solid var(--green);background:var(--greenbg)}
+.box h3{font-size:17px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+figure{margin:14px 0}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+/* timeline */
+.phases{display:flex;gap:4px;margin:18px 0 6px;font-size:14px;font-weight:600}
+.phases div{padding:10px 10px;border-radius:8px;color:#fff;text-align:center}
+.ph-m{background:#5f8a5b;flex:1.2}.ph-p{background:#7a6a35;flex:4}.ph-m2{background:#5f8a5b;flex:1.2}
+.scale{font-size:13px;color:var(--soft);margin-bottom:16px}
+.tl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);margin:0}
+.tl b{color:var(--blue);white-space:nowrap}
+/* mind map */
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.map .core{grid-column:1/-1;justify-self:center;background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;font-weight:700;text-align:center}
+.map .br{border-radius:14px;padding:14px 16px;border:2px solid}
+.map .br h3{font-size:17px}
+.map .br ul{padding-left:1.1em;font-size:15px;margin:0}
+.b1{border-color:var(--khaki);background:var(--khakibg)}.b1 h3{color:var(--khaki)}
+.b2{border-color:var(--blue);background:var(--bluebg)}.b2 h3{color:var(--blue)}
+.b3{border-color:var(--green);background:var(--greenbg)}.b3 h3{color:var(--green)}
+/* chain */
+.chain{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 26px;counter-reset:c}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;margin:0}
+.chain li b{display:block;color:var(--red);font-size:15px}
+.chain li:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:50%;transform:translateY(-50%);color:var(--soft);font-weight:700}
+.chain li:nth-child(3n)::after{content:none}
+.camps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.camp{border-radius:12px;padding:12px 14px}
+.camp.e{background:var(--greenbg);border:2px solid var(--green)}
+.camp.a{background:var(--khakibg);border:2px solid var(--khaki)}
+.camp h3{font-size:17px}
+.camp ul{font-size:15px;margin:0}
+/* total war */
+.total{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.total div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:10px;padding:10px 12px;font-size:15px}
+.total b{display:block;color:var(--blue)}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:10px 0}
+.figs div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.figs b{display:block;font-size:clamp(24px,3.4vw,32px);line-height:1.1;color:var(--red)}
+.figs span{font-size:14px;color:var(--soft)}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--bluebg);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px;list-style-position:inside}
+summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:12px}
+details>div{padding:0 16px 12px}
+.doc{background:var(--khakibg);border-radius:12px;padding:14px 16px;font-size:16px}
+.doc p{margin:.3em 0}
+.doc .src{font-size:13px;color:var(--soft)}
+.q{counter-reset:q;list-style:none;padding:0}
+.q>li{counter-increment:q;padding:10px 0 10px 2.4em;position:relative;border-bottom:1px solid var(--line)}
+.q>li::before{content:counter(q);position:absolute;left:0;top:8px;width:1.7em;height:1.7em;border-radius:50%;background:var(--blue);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ans{color:var(--green);font-size:15px;margin-top:4px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;margin:0}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:var(--bg);font-weight:700;margin-bottom:6px}
+.steps b{display:block}
+footer{font-size:13px;color:var(--soft)}
+@media(max-width:760px){.grid2,.grid3,.camps{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:minmax(0,1fr)}
+.chain{grid-template-columns:minmax(0,1fr);gap:18px}.chain li::after{right:auto!important;left:18px;top:auto!important;bottom:-19px;transform:none!important;content:"↓"!important}.chain li:last-child::after{content:none!important}}
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}th,td{padding:6px 6px}td:first-child{white-space:normal}.phases{font-size:12px}.phases div{padding:8px 4px}.ph-m,.ph-m2{flex:1!important}.ph-p{flex:1.6!important}}
+@media(max-width:420px){.total,.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <a class="back" id="back" href="../../">← Retour à Teacher Loulou (Histoire-Géo 3e)</a>
+  <div class="kicker">Histoire 3e · Thème 1 · Fiche brevet</div>
+  <h1>Civils et militaires dans la Première Guerre mondiale (1914-1918)</h1>
+  <p class="lead">Si tu ne relis qu'une fiche avant le brevet blanc, c'est celle-ci. Tout ton cours est là, en version courte, avec un vrai sujet de brevet corrigé à la fin.</p>
+  <div class="legend">
+   <span><span class="prof">Souligné rouge</span> = mis en rouge ou surligné par ton professeur</span>
+   <span><span class="tag bv">Brevet</span> = tombe souvent à l'examen</span>
+  </div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Sommaire"><div>
+ <a href="#essentiel">L'essentiel</a><a href="#debut">1914</a><a href="#militaires">Militaires</a><a href="#civils">Civils</a><a href="#revolutions">Révolutions</a><a href="#bilan">Bilan et paix</a><a href="#mots">Mots</a><a href="#dates">Dates</a><a href="#pieges">Pièges</a><a href="#methode">Méthode</a><a href="#sujet">Sujet brevet</a>
+</div></nav>
+
+<main>
+<section class="band" id="essentiel"><div class="wrap">
+ <h2>L'essentiel</h2>
+ <div class="box ess">
+  <p style="margin-top:0"><b>La question du cours :</b> comment la guerre de 1914 à 1918 a-t-elle bouleversé la vie des militaires et des civils ?</p>
+  <ul style="margin-bottom:0">
+   <li>En 1914, l'Europe est divisée en <b>deux alliances</b>. L'attentat de Sarajevo déclenche la guerre.</li>
+   <li>Après 1914, le front se fige : c'est une <span class="prof">guerre de position</span>, dans les tranchées. Les soldats vivent une violence de masse.</li>
+   <li>C'est une <b>guerre totale</b> : toute la société est mobilisée. Les civils souffrent aussi, jusqu'au <b>génocide des Arméniens</b> (1915).</li>
+   <li>La guerre provoque des <b>révolutions</b> : en Russie en 1917, en Allemagne en 1918.</li>
+   <li>Le bilan est effroyable : 10 millions de morts. Le <b>traité de Versailles</b> (1919) humilie l'Allemagne et redessine l'Europe.</li>
+  </ul>
+ </div>
+
+ <h3 style="margin-top:22px">La frise <span class="tag bv">Brevet</span></h3>
+ <div class="phases" aria-label="Les trois phases de la guerre">
+  <div class="ph-m">Mouvement</div><div class="ph-p">Guerre de position (tranchées)</div><div class="ph-m2">Mouvement</div>
+ </div>
+ <div class="scale">Août-oct. 1914 · Nov. 1914 à mars 1918 · Mars-nov. 1918 (échelle simplifiée)</div>
+ <ol class="tl">
+  <li><b>28 juin 1914</b><span>Attentat de Sarajevo</span></li>
+  <li><b>3 août 1914</b><span>L'Allemagne déclare la guerre à la France</span></li>
+  <li><b>Sept. 1914</b><span>Bataille de la Marne : fin de la guerre de mouvement</span></li>
+  <li><b>1915-1916</b><span><span class="prof">Génocide des Arméniens</span></span></li>
+  <li><b>1916</b><span>Verdun (février-décembre) et la Somme (juillet-novembre)</span></li>
+  <li><b>Février 1917</b><span><span class="prof">Révolution de février</span> : chute du tsar</span></li>
+  <li><b>Avril 1917</b><span>Les États-Unis entrent en guerre · Chemin des Dames et mutineries</span></li>
+  <li><b>Octobre 1917</b><span>Révolution bolchevique (Lénine)</span></li>
+  <li><b>11 nov. 1918</b><span>Armistice</span></li>
+  <li><b>28 juin 1919</b><span>Traité de Versailles</span></li>
+ </ol>
+
+ <h3 style="margin-top:26px">La carte mentale</h3>
+ <div class="map">
+  <div class="core">1914-1918 : une guerre totale</div>
+  <div class="br b1"><h3>Guerre totale pour les militaires</h3><ul><li>4 ans, plusieurs fronts</li><li>Tranchées = guerre de position</li><li>Boue, rats, poux, obus</li><li>Armes nouvelles : gaz, mitrailleuses, chars</li><li>Mutineries de 1917</li><li>10 millions de morts</li></ul></div>
+  <div class="br b2"><h3>Les civils bouleversés</h3><ul><li>Mobilisation de l'arrière : femmes, usines, emprunts</li><li>Propagande et censure</li><li>Pénuries, bombardements, occupation</li><li>Génocide des Arméniens</li><li>Révolutions russes et allemande</li></ul></div>
+  <div class="br b3"><h3>Fin de la guerre = Europe recomposée</h3><ul><li>Armistice du 11 nov. 1918</li><li>Traité de Versailles 1919</li><li>Allemagne punie : territoires, armée, réparations</li><li>4 empires disparaissent</li><li>Nouveaux États, SDN</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="debut"><div class="wrap">
+ <h2><span class="n">1</span> 1914 : l'Europe entre en guerre</h2>
+ <div class="grid2">
+  <div>
+   <p>En 1914, l'Europe est coupée en deux camps qui se méfient l'un de l'autre. La France veut reprendre <b>l'Alsace-Lorraine</b>, perdue en 1870. Chaque pays s'arme.</p>
+   <div class="camps">
+    <div class="camp e"><h3>Triple-Entente</h3><ul><li>France</li><li>Royaume-Uni</li><li>Russie</li><li>+ Serbie</li></ul></div>
+    <div class="camp a"><h3>Triple-Alliance</h3><ul><li>Allemagne</li><li>Autriche-Hongrie</li><li>Italie (change de camp en 1915)</li><li>+ Empire ottoman</li></ul></div>
+   </div>
+  </div>
+  <figure><img src="histoire-1gm-tout-en-un-img/alliances1914.jpg" alt="Carte de l'Europe en 1914 : Triple-Alliance au centre (Allemagne, Autriche-Hongrie, Italie), Triple-Entente autour (France, Royaume-Uni, Russie)" width="1100" height="654" loading="lazy"><figcaption>Les alliances en 1914. L'Empire ottoman (Turquie) rejoint l'Allemagne en novembre 1914.</figcaption></figure>
+ </div>
+ <h3>L'engrenage de l'été 1914 <span class="tag bv">Brevet</span></h3>
+ <ol class="chain">
+  <li><b>28 juin</b>Un étudiant serbe assassine l'archiduc François-Ferdinand à Sarajevo</li>
+  <li><b>28 juillet</b>L'Autriche-Hongrie déclare la guerre à la Serbie</li>
+  <li><b>30 juillet</b>La Russie, alliée de la Serbie, mobilise son armée</li>
+  <li><b>1er août</b>L'Allemagne déclare la guerre à la Russie</li>
+  <li><b>3 août</b>L'Allemagne déclare la guerre à la France</li>
+  <li><b>4 août</b>Le Royaume-Uni entre en guerre : la guerre devient européenne</li>
+ </ol>
+</div></section>
+
+<section class="band" id="militaires"><div class="wrap">
+ <h2><span class="n">2</span> Les militaires dans la guerre</h2>
+ <div class="grid2">
+  <div>
+   <h3>Une guerre longue et mondiale</h3>
+   <ul>
+    <li>1914 : l'offensive allemande est arrêtée sur la <b>Marne</b>.</li>
+    <li>Les soldats creusent des tranchées : c'est une <span class="prof">guerre de position</span>. Grandes batailles : <b>Verdun</b> et la <b>Somme</b> (1916), le <b>Chemin des Dames</b> (1917).</li>
+    <li>1917 : les <b>États-Unis</b> entrent en guerre. 1918 : la Russie en sort.</li>
+    <li>1918 : avec le maréchal <b>Foch</b>, les Alliés repoussent l'Allemagne. <b>Armistice le 11 novembre 1918</b> à Rethondes.</li>
+    <li><b>70 millions</b> de soldats mobilisés, dont des soldats des colonies (Sénégal, Maroc, Indochine…) : c'est une <b>guerre mondiale</b>.</li>
+   </ul>
+  </div>
+  <figure><img src="histoire-1gm-tout-en-un-img/tranchee-s.jpg" alt="Photographie de soldats britanniques dans une tranchée boueuse pendant la bataille de la Somme, en 1916 : l'un fait le guet, les autres se reposent" width="900" height="687" loading="lazy"><figcaption>Soldats britanniques dans une tranchée, bataille de la Somme, juillet 1916.</figcaption></figure>
+ </div>
+ <h3>L'enfer des tranchées <span class="tag bv">Brevet</span></h3>
+ <div class="grid3">
+  <div class="box"><h3>Vivre</h3>Boue, froid, rats, poux, manque d'hygiène. Les soldats tiennent grâce à leurs camarades et aux lettres de leur famille. On les appelle les <b>poilus</b>.</div>
+  <div class="box"><h3>Combattre</h3>L'artillerie (obus) cause <b>75 % des morts</b>. Armes nouvelles : mitrailleuses, gaz, lance-flammes, chars, avions, sous-marins.</div>
+  <div class="box"><h3>Refuser</h3>En 1917, après l'échec du Chemin des Dames, des soldats français refusent d'attaquer : ce sont les <b>mutineries</b>. Certains sont fusillés.</div>
+ </div>
+</div></section>
+
+<section class="band" id="civils"><div class="wrap">
+ <h2><span class="n">3</span> Les civils dans la guerre</h2>
+ <p><b>Question du cours :</b> comment la guerre bouleverse-t-elle les sociétés civiles et les régimes politiques ?</p>
+ <h3>La mobilisation de l'arrière = une guerre totale <span class="tag bv">Brevet</span></h3>
+ <div class="grid2">
+  <div>
+   <div class="total">
+    <div><b>Économie</b>Les usines fabriquent des armes.</div>
+    <div><b>Femmes</b>Elles remplacent les hommes aux champs et à l'usine : les <b>munitionnettes</b>.</div>
+    <div><b>Argent</b>Impôts et emprunts : « Prêtez à l'État » devient un devoir.</div>
+    <div><b>Esprits</b><b style="display:inline;color:inherit">Propagande</b> (affiches, journaux, école) et <b style="display:inline;color:inherit">censure</b> des journaux et des lettres.</div>
+   </div>
+   <p style="font-size:15px">À l'affiche ci-contre : un soldat qui charge, souriant, et le slogan « On les aura ! ». Elle donne une image héroïque de la guerre pour pousser les civils à prêter leur argent à l'État : c'est de la <b>propagande</b>.</p>
+  </div>
+  <figure style="max-width:330px;justify-self:center"><img src="histoire-1gm-tout-en-un-img/onlesaura-s.jpg" alt="Affiche d'Abel Faivre, 1916 : un poilu souriant lève le bras et crie « On les aura ! » ; texte : 2e emprunt de la Défense nationale, souscrivez" width="560" height="737" loading="lazy"><figcaption>Affiche d'Abel Faivre pour le 2e emprunt de la Défense nationale, 1916.</figcaption></figure>
+ </div>
+ <h3>Les civils victimes de la guerre</h3>
+ <ul>
+  <li><b>À l'arrière :</b> angoisse de la mort des proches, pénuries (pain), hausse des prix. En 1917, la lassitude provoque des grèves.</li>
+  <li><b>Près du front :</b> bombardements d'artillerie (canon « la Grosse Bertha » sur Paris).</li>
+  <li><b>Pays occupés</b> (Belgique, nord de la France, Serbie) : réquisitions, travail forcé, résistants exécutés, <b>déportations</b> d'habitants vers l'Allemagne.</li>
+ </ul>
+ <div class="box trap">
+  <h3>Le génocide des Arméniens (1915-1916) <span class="tag bv">Brevet</span></h3>
+  <p><span class="prof">En 1915, le gouvernement turc profite de la guerre pour exterminer les Arméniens de l'Empire ottoman.</span> Les Arméniens sont un peuple chrétien minoritaire, accusé d'aider la Russie ennemie.</p>
+  <ul style="margin-bottom:0">
+   <li><b>24 avril 1915 :</b> arrestation et exécution de l'élite arménienne de Constantinople.</li>
+   <li>Puis massacres et déportations vers des camps en Syrie.</li>
+   <li><b>Plus d'1 million de morts</b> (entre 1 et 1,2 million) sur environ 2 millions d'Arméniens.</li>
+   <li><span class="prof">Génocide</span> = <i>genos</i> (peuple) + <i>cide</i> (meurtre) : la volonté de détruire tout un peuple.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="revolutions"><div class="wrap">
+ <h2><span class="n">4</span> Les révolutions</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3>Russie, 1917</h3>
+   <ul style="margin:0">
+    <li><span class="prof">Février 1917</span> : grèves, l'armée et le peuple renversent le <b>tsar Nicolas II</b>.</li>
+    <li><b>Octobre 1917</b> : les <b>bolcheviks</b> de <b>Lénine</b> prennent le pouvoir (communistes).</li>
+    <li><b>3 mars 1918</b> : paix de <b>Brest-Litovsk</b> avec l'Allemagne. La Russie sort de la guerre.</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3>Allemagne, 1918-1919</h3>
+   <ul style="margin:0">
+    <li><b>9 novembre 1918</b> : l'empereur <b>Guillaume II</b> est renversé, la république est proclamée.</li>
+    <li><b>Janvier 1919</b> : les <b>spartakistes</b> (communistes de Rosa Luxemburg et Karl Liebknecht) tentent une révolution à Berlin. Elle est écrasée par le gouvernement.</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="bilan"><div class="wrap">
+ <h2><span class="n">5</span> 1914-1918, un effroyable bilan</h2>
+ <div class="figs">
+  <div><b>10 millions</b><span>de morts</span></div>
+  <div><b>20 millions</b><span>de blessés</span></div>
+  <div><b>6 millions</b><span>de mutilés (les « gueules cassées »)</span></div>
+  <div><b>4 empires</b><span>disparaissent</span></div>
+ </div>
+ <p>Presque toutes les familles sont en deuil. Des régions entières sont détruites. Beaucoup d'anciens soldats deviennent <b>pacifistes</b> : ils refusent toute nouvelle guerre.</p>
+ <div class="grid2">
+  <div>
+   <h3>Le traité de Versailles, 28 juin 1919 <span class="tag bv">Brevet</span></h3>
+   <p>L'Allemagne, jugée responsable de la guerre, doit l'accepter sans négocier. Elle parle de <b>« diktat »</b> (paix imposée) et se sent humiliée.</p>
+   <ul>
+    <li>Elle perd des territoires (l'Alsace-Lorraine revient à la France).</li>
+    <li>Son armée est très limitée (démilitarisation).</li>
+    <li>Elle doit payer des <b>réparations</b> pour les dégâts.</li>
+   </ul>
+   <h3>Une Europe recomposée</h3>
+   <ul>
+    <li>Le président américain <b>Wilson</b> défend <span class="prof">le droit des peuples à disposer d'eux-mêmes</span> : un État pour chaque nationalité.</li>
+    <li>Les empires allemand, austro-hongrois, russe et ottoman disparaissent. Nouveaux États : <b>Pologne, Tchécoslovaquie, Yougoslavie</b>…</li>
+    <li>Création de la <b>SDN</b> (Société des Nations) en 1919, pour régler les conflits par la discussion.</li>
+    <li>Mais des minorités sont mécontentes et l'Allemagne veut revoir le traité : de nouvelles tensions naissent.</li>
+   </ul>
+  </div>
+  <figure><img src="histoire-1gm-tout-en-un-img/europe1923.jpg" alt="Carte de l'Europe en 1923 : nouveaux États en rouge (Pologne, Tchécoslovaquie, Yougoslavie, pays baltes, Finlande), Allemagne réduite, Autriche et Hongrie séparées" width="1100" height="748" loading="lazy"><figcaption>L'Europe après les traités de paix (1923). Les nouveaux États sont écrits en rouge.</figcaption></figure>
+ </div>
+ <details><summary>Pour aller plus loin : les autres traités</summary><div>
+  <div class="scroll"><table>
+   <thead><tr><th>Traité</th><th>Date</th><th>Pays vaincu</th></tr></thead>
+   <tbody>
+    <tr><td>Saint-Germain</td><td>10 sept. 1919</td><td>Autriche : l'empire austro-hongrois éclate</td></tr>
+    <tr><td>Neuilly</td><td>27 nov. 1919</td><td>Bulgarie</td></tr>
+    <tr><td>Trianon</td><td>4 juin 1920</td><td>Hongrie, réduite</td></tr>
+    <tr><td>Sèvres</td><td>10 août 1920</td><td>Empire ottoman démantelé ; mandats français (Liban, Syrie) et britanniques (Irak, Palestine)</td></tr>
+    <tr><td>Lausanne</td><td>1923</td><td>Remplace Sèvres : l'Arménie indépendante et le Kurdistan autonome sont abandonnés</td></tr>
+   </tbody>
+  </table></div>
+ </div></details>
+</div></section>
+
+<section class="band" id="mots"><div class="wrap">
+ <h2><span class="n">6</span> Les mots à connaître</h2>
+ <p>Les 10 premiers sont ceux de la fiche Vocabulaire de ton professeur : apprends-les tels quels.</p>
+ <div class="scroll"><table>
+  <thead><tr><th>Mot</th><th>Définition</th></tr></thead>
+  <tbody>
+   <tr><td>Armistice</td><td>Arrêt des combats sans mettre fin à l'état de guerre, en attendant la signature d'un traité de paix.</td></tr>
+   <tr><td>Arrière</td><td>Partie du pays qui est en dehors de la zone de combat.</td></tr>
+   <tr><td>Déportation</td><td>Déplacement forcé de populations pour des raisons politiques ou raciales.</td></tr>
+   <tr><td>Front</td><td>Zone de combat direct entre deux adversaires.</td></tr>
+   <tr><td>Génocide</td><td>Massacre d'un peuple, en partie ou en totalité.</td></tr>
+   <tr><td>Guerre de mouvement</td><td>Guerre où les offensives sont nombreuses. Le front est alors mobile.</td></tr>
+   <tr><td>Guerre de position</td><td>Les armées s'enterrent dans des tranchées et défendent leur position.</td></tr>
+   <tr><td>Guerre mondiale</td><td>Conflit qui implique des États de plusieurs continents.</td></tr>
+   <tr><td>Guerre totale</td><td>Guerre où tous les moyens (humains, économiques, financiers) sont mobilisés.</td></tr>
+   <tr><td>Propagande</td><td>Diffusion systématique d'informations dans le but d'influencer les pensées, les croyances, les sentiments et les actions des gens.</td></tr>
+   <tr><td>Révolution</td><td>Renversement soudain et violent d'un gouvernement par un mouvement populaire.</td></tr>
+   <tr><td>Soviet</td><td>« Conseil » en russe : assemblée d'ouvriers, de paysans et de soldats.</td></tr>
+   <tr><td>Bolchevik</td><td>Membre du parti communiste russe de Lénine, favorable à une révolution immédiate.</td></tr>
+   <tr><td>Mutinerie</td><td>Refus collectif de soldats d'obéir aux ordres.</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="dates"><div class="wrap">
+ <h2><span class="n">7</span> Les dates de ton professeur</h2>
+ <div class="scroll"><table>
+  <thead><tr><th>Date</th><th>Événement</th></tr></thead>
+  <tbody>
+   <tr><td>3 août 1914</td><td>L'Allemagne déclare la guerre à la France</td></tr>
+   <tr><td>Août-oct. 1914</td><td>Guerre de mouvement</td></tr>
+   <tr><td>Nov. 1914-mars 1918</td><td>Guerre de position</td></tr>
+   <tr><td>Mars-nov. 1918</td><td>Guerre de mouvement</td></tr>
+   <tr><td>1915-1916</td><td>Génocide arménien mené par l'Empire ottoman</td></tr>
+   <tr><td>21 fév.-18 déc. 1916</td><td>Bataille de Verdun (Pétain)</td></tr>
+   <tr><td>1er juil.-18 nov. 1916</td><td>Bataille de la Somme</td></tr>
+   <tr><td>Février 1917</td><td>Russie : chute du tsar Nicolas II</td></tr>
+   <tr><td>6 avril 1917</td><td>Les États-Unis entrent en guerre</td></tr>
+   <tr><td>16 avril 1917</td><td>Bataille du Chemin des Dames et mutineries</td></tr>
+   <tr><td>Octobre 1917</td><td>Révolution bolchevique (Lénine)</td></tr>
+   <tr><td>8 janvier 1918</td><td>Les 14 points du président Wilson</td></tr>
+   <tr><td>3 mars 1918</td><td>Traité de Brest-Litovsk entre l'Allemagne et la Russie</td></tr>
+   <tr><td>Juillet 1918</td><td>Seconde bataille de la Marne</td></tr>
+   <tr><td>11 nov. 1918</td><td>Signature de l'armistice</td></tr>
+   <tr><td>28 juin 1919</td><td>Traité de Versailles (Clemenceau)</td></tr>
+   <tr><td>1921</td><td>Russie : fin de la guerre civile, victoire des bolcheviks (Lénine)</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="pieges"><div class="wrap">
+ <h2><span class="n">8</span> Les pièges à éviter</h2>
+ <div class="grid2">
+  <div class="box trap">La <b>Triple-Alliance</b>, c'est Allemagne + <b>Autriche-Hongrie</b> + Italie. Ne l'oublie pas.</div>
+  <div class="box trap">L'<b>Italie</b> change de camp : elle rejoint l'Entente en 1915.</div>
+  <div class="box trap">Le 30 juillet 1914, la Russie <b>mobilise</b> son armée (ton cahier dit « déclare la guerre »). C'est l'Allemagne qui lui déclare la guerre, le 1er août.</div>
+  <div class="box trap">« Révolution d'octobre » et « 7 novembre 1917 » : c'est le <b>même événement</b>. La Russie utilisait un autre calendrier.</div>
+  <div class="box trap">Brest-Litovsk : les combats s'arrêtent fin 1917, mais le traité est signé le <b>3 mars 1918</b>.</div>
+  <div class="box trap"><b>Armistice</b> (1918) ≠ <b>traité de paix</b> (1919). L'armistice arrête les combats, le traité termine la guerre.</div>
+ </div>
+</div></section>
+
+<section class="band" id="methode"><div class="wrap">
+ <h2><span class="n">9</span> Méthode express : analyser un document</h2>
+ <p>Au brevet, l'exercice 1 compte 15 points sur 40 (20 dans le sujet 2025). Pour chaque document, fais toujours ces 4 gestes.</p>
+ <ol class="steps">
+  <li><b>Lire la consigne</b>Lis toutes les questions d'abord. Relever = recopier. Décrire = dire ce qu'on voit. Expliquer = dire pourquoi.</li>
+  <li><b>Présenter</b>Nature, auteur, date, sujet. « Ce document est une lettre écrite par un soldat en 1916… »</li>
+  <li><b>Citer</b>Recopie les mots exacts du document « entre guillemets ».</li>
+  <li><b>Ajouter le cours</b>Une date, un chiffre ou un mot de vocabulaire, pour prouver que tu connais le sujet.</li>
+ </ol>
+ <div class="box green">
+  <h3>« Réponse courte » ou « en quelques lignes » ?</h3>
+  Réponse courte = un mot, une expression ou une citation. « En quelques lignes » = 3 à 5 lignes, « réponse longue » = 6 à 8 lignes : elles mélangent le document et ton cours. Toujours répondre par une phrase complète, au présent.
+ </div>
+</div></section>
+
+<section class="band" id="sujet"><div class="wrap">
+ <h2><span class="n">10</span> Entraîne-toi : le vrai sujet du brevet 2025</h2>
+ <p>Ce sujet est tombé au brevet 2025, en France (exercice 1, 20 points). Fais-le au brouillon avant d'ouvrir les corrigés.</p>
+ <div class="doc">
+  <p><b>Document 1 — Extraits de lettres de poilus morts pendant la Première Guerre mondiale</b></p>
+  <p><i>6 septembre 1916.</i> « Ma chère mère, je t'envoie quelques lignes des tranchées où nous sommes depuis dimanche soir. De la boue jusqu'à la ceinture, bombardement continuel, toutes les tranchées s'effondrent et c'est intenable, nous montons ce soir en première ligne, mais je ne sais pas comment cela va se passer, c'est épouvantable. Nous avons déjà des tués et des blessés et nous avons encore deux jours à y rester. Je donnerais cher pour être loin d'ici. […] » — Gaston</p>
+  <p><i>13 novembre 1916.</i> « Chers parents, […] Il y a beaucoup de poilus qui se font évacuer pour pieds gelés. […] Il n'y fait pas bon ici en arrière : ce sont les avions qui font des ravages terribles et en avant c'est loin de marcher comme les journaux vous annoncent. <u>Ceux-ci sont des bourreurs de crâne pour encourager le civil, n'y croyez rien</u>, comme je vous ai déjà dit c'est la guerre d'usure en bonshommes, en tout. […] » — Auxence</p>
+  <p class="src">Source : J.-P. Guéno, <i>Paroles de poilus</i>, Librio, 2023.</p>
+ </div>
+ <div class="doc" style="margin-top:10px">
+  <p><b>Document 2 — Photographie d'une famille réinstallée dans un abri militaire, à Chavigny, prise entre 1919 et 1924</b></p>
+  <p>On y voit une famille (parents et enfants) devant un ancien abri de soldats, fait de planches et de tôle. Chavigny est un village de Picardie, sur la ligne de front de 1914 à 1917. Après l'armistice, les habitants dont les maisons ont été détruites n'ont pas d'autre choix que de vivre dans ces abris.</p>
+  <p class="src">Source : fonds Anne Morgan, histoire-image.org. La photo n'est pas libre de droits : elle est décrite ici.</p>
+ </div>
+ <ol class="q">
+  <li>D'où Gaston écrit-il à sa mère ? Présentez ce lieu.
+   <details><summary>Corrigé</summary><div><p class="ans">Gaston écrit « des tranchées », sur le front, en septembre 1916. Une tranchée est un fossé creusé par les soldats pour se protéger des tirs ennemis. Elles apparaissent fin 1914 avec la guerre de position. La « première ligne » est la tranchée la plus proche de l'ennemi.</p></div></details></li>
+  <li>Relevez les difficultés des conditions d'existence et les violences vécues par les militaires au front. (4 éléments)
+   <details><summary>Corrigé</summary><div><p class="ans">« De la boue jusqu'à la ceinture » ; « bombardement continuel » ; « toutes les tranchées s'effondrent » ; « des tués et des blessés » ; « pieds gelés » ; « les avions qui font des ravages terribles ». (4 citations suffisent.)</p></div></details></li>
+  <li>Expliquez ce que dénonce le militaire français dans le passage souligné.
+   <details><summary>Corrigé</summary><div><p class="ans">Auxence dénonce la <b>propagande</b> : les journaux, contrôlés par la censure, mentent pour garder le moral des civils (« bourreurs de crâne »). Ils racontent que la guerre avance bien, alors que les soldats vivent une guerre d'usure très meurtrière.</p></div></details></li>
+  <li>Décrivez la photographie (ici, à partir de la description). Quelles sont les difficultés rencontrées par cette famille à l'issue de la guerre ?
+   <details><summary>Corrigé</summary><div><p class="ans">La photo montre une famille devant un abri militaire, entre 1919 et 1924. Sa maison a été détruite par les combats, car le village était sur la ligne de front. Même après la guerre, elle vit dans la pauvreté, dans un abri de fortune, en attendant la reconstruction.</p></div></details></li>
+  <li>En vous appuyant sur les documents et vos connaissances, montrez en quelques lignes que la Première Guerre mondiale est une guerre totale.
+   <details><summary>Corrigé</summary><div><p class="ans">La Première Guerre mondiale est une guerre totale, car elle mobilise toute la société et touche tout le monde. Les soldats subissent une violence de masse dans les tranchées (document 1). Les civils sont aussi touchés : leurs villages sont détruits (document 2). L'État contrôle les esprits par la propagande et la censure des journaux (document 1). Enfin, l'économie travaille pour la guerre : les femmes remplacent les hommes dans les usines d'armement (les munitionnettes) et l'État emprunte de l'argent à la population.</p></div></details></li>
+ </ol>
+ <h3 style="margin-top:22px">Bonus : exercice de repères (brevet Amérique du Nord 2021)</h3>
+ <p>Sur une frise de 1914 à 1919 : nomme les événements d'août 1914, de 1917 (en Russie) et du 11 novembre 1918 ; nomme la phase centrale de la guerre ; donne l'année du début du génocide des Arméniens et du traité de Versailles.</p>
+ <details><summary>Corrigé</summary><div><p class="ans">Août 1914 : début de la guerre. 1917 : révolutions russes. 11 novembre 1918 : armistice. Phase centrale : guerre de position (1915-1917). Génocide des Arméniens : 1915. Traité de Versailles : 1919.</p></div></details>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <p>Sources : cours de 3e et fiches du professeur ; sujet du DNB 2025 série générale (education.gouv.fr) ; sujet DNB Amérique du Nord 2021.</p>
+ <p>Images : cartes « Map Europe alliances 1914-fr » et « Map Europe 1923-fr » (Wikimedia Commons, licence CC BY-SA) ; photo de la Somme, Imperial War Museum (domaine public) ; affiche d'Abel Faivre, 1916 (domaine public).</p>
+</div></footer>
+<script>
+{
+ // Back to the page we came from (the site's chapter list); opened directly: the site's home.
+ const back = document.getElementById("back");
+ back.addEventListener("click", (e) => {
+  let fromSite = false;
+  try { fromSite = document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {}
+  if (fromSite && history.length > 1) { e.preventDefault(); history.back(); }
+ });
+}
+</script>
+</body>
+</html>

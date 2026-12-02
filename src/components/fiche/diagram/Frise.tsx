@@ -13,7 +13,10 @@ import { useLayoutEffect, useRef, useState } from "react";
 export type FriseKind = "rupture" | "innovation" | "repere" | "neutre";
 
 export interface FriseEvent {
+  /** Position on the axis (decimals allowed, e.g. 1914.5 for mid-1914). */
   year: number;
+  /** Text shown instead of the year (e.g. "28 juin 1914"). Defaults to the year. */
+  date?: string;
   label: string;
   kind?: FriseKind;
 }
@@ -127,7 +130,7 @@ export function Frise({
   return (
     <div
       role="img"
-      aria-label={events.map((e) => `${e.year} : ${e.label}${e.kind && FRISE_KINDS[e.kind].tag ? ` (${FRISE_KINDS[e.kind].tag})` : ""}`).join(". ")}
+      aria-label={events.map((e) => `${e.date ?? e.year} : ${e.label}${e.kind && FRISE_KINDS[e.kind].tag ? ` (${FRISE_KINDS[e.kind].tag})` : ""}`).join(". ")}
     >
       <div ref={scrollRef} className="overflow-x-auto overscroll-x-contain pb-1" tabIndex={scrolls ? 0 : undefined} aria-hidden>
         <div className="relative" style={{ width: width || "100%", height }}>
@@ -185,7 +188,7 @@ export function Frise({
                       style={{ left: p?.left ?? 0, top: p?.top ?? 0, visibility: p ? "visible" : "hidden" }}
                     >
                       <span className="block text-[0.8125rem] font-extrabold" style={{ color }}>
-                        {e.year} {tag}
+                        {e.date ?? e.year} {tag}
                       </span>
                       <span className="block text-[0.8125rem] text-warm-900">{e.label}</span>
                     </div>

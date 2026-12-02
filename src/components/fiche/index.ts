@@ -52,6 +52,13 @@ export {
   FriseEclairageDiagram,
   DeveloppementDurableDiagram,
 } from "./diagram/TechnologieDiagrams";
+export {
+  Engrenage1914Diagram,
+  GuerreTotaleDiagram,
+  Frise1914Diagram,
+  CarteMentale1gmDiagram,
+  MethodeDocumentDiagram,
+} from "./diagram/HistoireDiagrams";
 export { ConnectedDiagram, DiagramNode } from "./diagram/ConnectedDiagram";
 export { Frise } from "./diagram/Frise";
 export { AtomModel } from "@/components/chemistry/AtomModel";
