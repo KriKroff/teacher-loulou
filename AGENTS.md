@@ -74,8 +74,8 @@ Add an entry in the same `index.ts` with `type: "quiz"` and inline `quizData`:
 
 A self-contained page (its own design, images next to it) can be listed with the other resources:
 
-1. Put it in `public/pages/<level>/<slug>/index.html` with its images in an `img/` folder beside it (relative paths). Its back link goes to the previous page (`history.back()` when coming from the site) with `href="../../../"` (site home) as fallback — never a `.html` URL of the site: Vercel strips that extension.
-2. Register it with `type: "html"` and `htmlPath: "/pages/<level>/<slug>/index.html"` (no `mdxPath`). The card links to the page with `staticPageHref()` (basePath + no `.html` in production, because Vercel serves `index.html` at `…/index`; GitHub Pages accepts both); `npm run validate-resources` checks that the file exists.
+1. Put it in `public/pages/<level>/<slug>.html`, its images in `public/pages/<level>/<slug>-img/`, referenced as `<slug>-img/x.jpg` (one flat level, so relative paths work whether the page is opened as `…/<slug>` or `…/<slug>.html`). Its back link goes to the previous page (`history.back()` when coming from the site) with `href="../../"` (site home) as fallback — never a `.html` URL of the site: Vercel strips that extension.
+2. Register it with `type: "html"` and `htmlPath: "/pages/<level>/<slug>.html"` (no `mdxPath`). The card links to the page with `staticPageHref()` (basePath, and no `.html` in production: Vercel serves `x.html` at `…/x`; GitHub Pages accepts both); `npm run validate-resources` checks that the file exists.
 
 ## Fiche Primitives
 

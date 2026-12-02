@@ -177,6 +177,6 @@ export const resources: Resource[] = [
     createdAt: at(5),
     updatedAt: at(5),
     tags: ["brevet", "tout en un", "1914-1918"],
-    htmlPath: "/pages/3e/histoire-1gm-tout-en-un/index.html",
+    htmlPath: "/pages/3e/histoire-1gm-tout-en-un.html",
   },
 ];

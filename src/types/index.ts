@@ -41,7 +41,7 @@ export interface Resource {
   quizData?: Quiz;
   videoUrl?: string;
   externalUrl?: string;
-  /** type "html": path under public/ of a standalone page, e.g. /pages/3e/slug/index.html */
+  /** type "html": path under public/ of a standalone page, e.g. /pages/3e/slug.html */
   htmlPath?: string;
   chapter?: string;
   /** Explicit cross-link to the related fiche/quiz for the same topic */
