@@ -301,6 +301,24 @@ for (const r of resources) {
 
 }
 
+// ── B2. Standalone HTML pages (type "html") ──────────────────────────────────
+
+for (const r of resources) {
+  if (r.type !== "html") continue;
+  if (!r.htmlPath) {
+    error(`[${r.level}/${r.subject}/${r.slug}] type=html but htmlPath is missing`);
+    continue;
+  }
+  if (!r.htmlPath.startsWith("/")) {
+    error(`[${r.level}/${r.subject}/${r.slug}] htmlPath must start with "/" (path under public/): ${r.htmlPath}`);
+    continue;
+  }
+  const htmlAbs = path.join(process.cwd(), "public", r.htmlPath);
+  if (!fs.existsSync(htmlAbs)) {
+    error(`[${r.level}/${r.subject}/${r.slug}] htmlPath file not found: ${htmlAbs}`);
+  }
+}
+
 // ── C. MDX file existence pass (all .mdx under resources/) ───────────────────
 //  Catch orphaned .mdx files that are not referenced by any resource (informational only)
 

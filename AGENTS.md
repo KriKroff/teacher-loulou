@@ -70,6 +70,13 @@ Add an entry in the same `index.ts` with `type: "quiz"` and inline `quizData`:
 - `passingScore: 60` (percentage)
 - Fiche and quiz share the same `chapter` value — cross-linking is automatic, no hardcoded slugs
 
+## Standalone HTML Pages
+
+A self-contained page (its own design, images next to it) can be listed with the other resources:
+
+1. Put it in `public/pages/<level>/<slug>/index.html` with its images in an `img/` folder beside it (relative paths). Add a back link to the subject page: `href="../../../<level>/<subject>.html"`.
+2. Register it with `type: "html"` and `htmlPath: "/pages/<level>/<slug>/index.html"` (no `mdxPath`). The card links straight to the page (with the basePath); `npm run validate-resources` checks that the file exists.
+
 ## Fiche Primitives
 
 All MDX fiches use these components from `src/components/fiche/`:
@@ -100,7 +107,7 @@ Math: `$...$` inline, `$$...$$` block (KaTeX via remark-math + rehype-katex).
 
 Subject-specific inline diagrams, no props needed: legacy ones in `src/components/fiche/Diagrams.tsx`, new ones in `src/components/fiche/diagram/<Subject>Diagrams.tsx` — re-export from `fiche/index.ts`.
 
-**New diagrams are HTML-first** (skill `fiche-diagrams`): text in HTML (keeps its size, wraps), lines/arrows computed from the boxes. Primitives: `DiagramFrame`, `ConnectedDiagram` + `DiagramNode` (boxes and arrows), `Frise` (horizontal timeline). Never put body text in an SVG `viewBox` — it shrinks to 3–6 px on phones.
+**New diagrams are HTML-first** (skill `fiche-diagrams`): text in HTML (keeps its size, wraps), lines/arrows computed from the boxes. Primitives: `DiagramFrame`, `ConnectedDiagram` + `DiagramNode` (boxes and arrows), `Frise` (horizontal timeline; an event's optional `date` text, e.g. "28 juin 1914", replaces the year shown and allows decimal `year` positions). Never put body text in an SVG `viewBox` — it shrinks to 3–6 px on phones.
 
 Before committing a diagram: `npm run build && npm run check-diagrams -- --only=<slug> --shots=all`, then review the screenshots (skill `diagram-review`).
 

@@ -13,6 +13,7 @@ import {
   Globe,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { assetPath } from "@/lib/asset-path";
 
 const typeIcons: Record<string, React.ElementType> = {
   cours: BookOpen,
@@ -43,6 +44,8 @@ export function ResourceCard({ resource }: { resource: Resource }) {
       : `/${resource.level}/${resource.subject}/${resource.slug}`;
 
   const isExternal = resource.type === "lien" && resource.externalUrl;
+  // Standalone HTML page served from /public: a plain link (not next/link), with the basePath.
+  const isStaticPage = resource.type === "html" && resource.htmlPath;
 
   const CardContent = (
     <div className="group flex gap-4 rounded-2xl border border-warm-200 bg-white/60 p-4 transition-all hover:border-accent-300 hover:bg-white hover:shadow-md">
@@ -94,6 +97,10 @@ export function ResourceCard({ resource }: { resource: Resource }) {
         {CardContent}
       </a>
     );
+  }
+
+  if (isStaticPage) {
+    return <a href={assetPath(resource.htmlPath!)}>{CardContent}</a>;
   }
 
   return <Link href={href}>{CardContent}</Link>;
