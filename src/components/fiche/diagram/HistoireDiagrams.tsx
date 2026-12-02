@@ -207,8 +207,8 @@ export function CarteMentale1gmDiagram() {
 /* ── Méthode : analyser un document en 4 gestes ───────────────────────────── */
 
 const GESTES: { name: string; text: string }[] = [
+  { name: "Lire la consigne", text: "Lire toutes les questions d'abord. Relever = recopier. Décrire = dire ce qu'on voit. Expliquer = dire pourquoi." },
   { name: "Présenter", text: "Nature, auteur, date, sujet du document." },
-  { name: "Lire la consigne", text: "Relever = recopier. Décrire = dire ce qu'on voit. Expliquer = dire pourquoi." },
   { name: "Citer", text: "Recopier les mots exacts du document « entre guillemets »." },
   { name: "Ajouter le cours", text: "Une date, un chiffre, un mot de vocabulaire." },
 ];

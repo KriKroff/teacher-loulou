@@ -288,8 +288,8 @@ export const brevetLevels: QuizLevel[] = [
         id: "1gm-bv-i12",
         type: "ordre",
         question: "Remets dans l'ordre les étapes pour répondre à une question sur un document.",
-        options: ["Présenter le document", "Lire la consigne", "Citer le document", "Ajouter une connaissance du cours"],
-        correctAnswer: ["Présenter le document", "Lire la consigne", "Citer le document", "Ajouter une connaissance du cours"],
+        options: ["Lire la consigne", "Présenter le document", "Citer le document", "Ajouter une connaissance du cours"],
+        correctAnswer: ["Lire la consigne", "Présenter le document", "Citer le document", "Ajouter une connaissance du cours"],
         explanation: "Les 4 gestes de la fiche méthode.",
       },
       {
@@ -379,7 +379,7 @@ export const brevetLevels: QuizLevel[] = [
         subQuestions: [
           { question: "Qui voit-on sur la photo ?", options: ["Une famille de civils", "Des soldats allemands", "Des infirmières", "Des ouvrières"], correctAnswer: "Une famille de civils" },
           { question: "Quelle difficulté rencontre-t-elle ?", options: ["Sa maison a été détruite, elle vit dans un abri", "Elle doit partir au front", "Elle est déportée en Allemagne", "Elle n'a plus le droit de voter"], correctAnswer: "Sa maison a été détruite, elle vit dans un abri" },
-          { question: "Pourquoi le village a-t-il été détruit ?", options: ["Il était sur la ligne de front", "Il a été bombardé par avion en 1940", "Un incendie accidentel", "Une inondation"], correctAnswer: "Il était sur la ligne de front" },
+          { question: "Pourquoi le village a-t-il été détruit ?", options: ["Il était sur la ligne de front", "Il a été occupé et pillé par les Russes", "Il a été touché par la révolution de 1917", "Il a été bombardé par la Grosse Bertha depuis Paris"], correctAnswer: "Il était sur la ligne de front" },
         ],
         explanation: "Question 4 du brevet 2025 : décrire la photographie et les difficultés de la famille.",
       },
@@ -457,7 +457,7 @@ export const brevetLevels: QuizLevel[] = [
           step: 1,
           majorStep: 1,
           events: [
-            { id: "marne", label: "Fin de la guerre de mouvement (la Marne)", year: 1914 },
+            { id: "marne", label: "Bataille de la Marne", year: 1914 },
             { id: "somme", label: "Bataille de la Somme", year: 1916 },
             { id: "usa", label: "Entrée en guerre des États-Unis", year: 1917 },
             { id: "brest", label: "Traité de Brest-Litovsk", year: 1918 },
@@ -495,7 +495,7 @@ export const brevetLevels: QuizLevel[] = [
       {
         id: "1gm-bv-e11",
         type: "qcm",
-        question: "Quel passage pourrait-on citer pour prouver qu'il y a de la propagande ?",
+        question: "Dans les lettres de Gaston et d'Auxence (brevet 2025), quel passage pourrait-on citer pour prouver qu'il y a de la propagande ?",
         options: [
           "« ceux-ci sont des bourreurs de crâne pour encourager le civil »",
           "« De la boue jusqu'à la ceinture »",
@@ -538,11 +538,30 @@ export const brevetLevels: QuizLevel[] = [
       },
       {
         id: "1gm-bv-e14",
-        type: "texte-a-trous-select",
-        question: "En 1915, le gouvernement ___ profite de la guerre pour exterminer les ___ de l'Empire ottoman.",
-        options: ["turc", "Arméniens", "allemand", "Serbes"],
-        correctAnswer: ["turc", "Arméniens"],
-        explanation: "Phrase écrite en rouge dans ton cahier.",
+        type: "etude-texte",
+        question: "Nouveau document : lis la description, puis réponds comme au brevet.",
+        passage:
+          "**Photographie prise en France vers 1916-1917 : des ouvrières dans une usine d'armement.** Des dizaines de femmes, en blouse, travaillent à la chaîne au milieu de centaines d'obus alignés sur des tables. Quelques contremaîtres hommes les surveillent.",
+        subQuestions: [
+          { question: "Comment appelle-t-on ces ouvrières ?", options: ["Des munitionnettes", "Des poilues", "Des infirmières", "Des spartakistes"], correctAnswer: "Des munitionnettes" },
+          {
+            question: "Pourquoi ces femmes travaillent-elles dans une usine d'armement ?",
+            options: [
+              "Elles remplacent les hommes partis au front",
+              "Les hommes refusent de travailler en usine",
+              "L'usine fabrique des objets pour la paix",
+              "La loi interdit aux hommes de travailler",
+            ],
+            correctAnswer: "Elles remplacent les hommes partis au front",
+          },
+          {
+            question: "Ce document illustre quelle notion du cours ?",
+            options: ["La guerre totale", "La guerre de position", "Le génocide", "Le droit des peuples"],
+            correctAnswer: "La guerre totale",
+            explanation: "L'économie et les femmes sont mobilisées pour la guerre : c'est la définition de la guerre totale.",
+          },
+        ],
+        explanation: "Au brevet, relie toujours un document à une notion du cours : ici, la guerre totale (mobilisation économique et humaine de l'arrière).",
       },
       {
         id: "1gm-bv-e15",
@@ -550,11 +569,11 @@ export const brevetLevels: QuizLevel[] = [
         question: "« Le 4 août 1914, la guerre devient européenne. »",
         correctAnswer: "Vrai",
         justifications: [
-          "Le Royaume-Uni entre en guerre : toutes les grandes puissances d'Europe sont engagées, par le jeu des alliances.",
+          "Le Royaume-Uni, allié de la France, entre en guerre : par le jeu des alliances, le conflit devient européen.",
           "Ce jour-là, les États-Unis déclarent la guerre.",
           "Ce jour-là, l'armistice est signé.",
         ],
-        correctJustification: "Le Royaume-Uni entre en guerre : toutes les grandes puissances d'Europe sont engagées, par le jeu des alliances.",
+        correctJustification: "Le Royaume-Uni, allié de la France, entre en guerre : par le jeu des alliances, le conflit devient européen.",
         explanation: "La dernière étape de l'engrenage de l'été 1914.",
       },
     ],

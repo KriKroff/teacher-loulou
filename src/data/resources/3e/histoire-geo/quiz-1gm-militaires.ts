@@ -191,8 +191,8 @@ export const militairesLevels: QuizLevel[] = [
         id: "1gm-mil-i2",
         type: "ordre",
         question: "Remets les 3 phases de la guerre dans l'ordre.",
-        options: ["Guerre de mouvement (1914)", "Guerre de position (1915-1917)", "Guerre de mouvement (1918)"],
-        correctAnswer: ["Guerre de mouvement (1914)", "Guerre de position (1915-1917)", "Guerre de mouvement (1918)"],
+        options: ["Guerre de mouvement (1914)", "Guerre de position (fin 1914 - début 1918)", "Guerre de mouvement (1918)"],
+        correctAnswer: ["Guerre de mouvement (1914)", "Guerre de position (fin 1914 - début 1918)", "Guerre de mouvement (1918)"],
         explanation: "Mouvement (août-oct. 1914) → position (nov. 1914 - mars 1918) → mouvement (mars-nov. 1918).",
       },
       {
@@ -249,7 +249,7 @@ export const militairesLevels: QuizLevel[] = [
         question: "Le 30 juillet 1914, la Russie déclare la guerre à l'Autriche-Hongrie.",
         options: FAUX_VRAI,
         correctAnswer: "Faux",
-        explanation: "Piège ! Le 30 juillet, la Russie mobilise son armée. C'est l'Allemagne qui déclare la guerre à la Russie le 1er août.",
+        explanation: "Piège ! Ton cahier dit « déclare la guerre », mais le 30 juillet la Russie mobilise son armée pour soutenir la Serbie. C'est l'Allemagne qui déclare la guerre à la Russie le 1er août.",
       },
       {
         id: "1gm-mil-i8",
@@ -382,7 +382,7 @@ export const militairesLevels: QuizLevel[] = [
         correctAnswer: "Vrai",
         justifications: [
           "Des États de plusieurs continents y participent : Européens, Américains, soldats des colonies.",
-          "Elle dure plus de 4 ans.",
+          "Elle dure plus de 4 ans, c'est pour cela qu'elle est mondiale.",
           "Elle se déroule uniquement en France.",
         ],
         correctJustification: "Des États de plusieurs continents y participent : Européens, Américains, soldats des colonies.",
@@ -408,7 +408,7 @@ export const militairesLevels: QuizLevel[] = [
         passage:
           "Félix Delaurat, cultivateur de l'Allier mobilisé dès août 1914, écrit à Angeline. *4 mai 1916* : « Nous sommes en réserve et pourtant nous avons déjà perdu près du quart de notre effectif par le bombardement. […] C'est un vrai enfer. » *Décembre 1916* : « Je me laisse faire comme une bête traquée qu'on amène chaque jour à la boucherie. »",
         subQuestions: [
-          { question: "En pleine quelle bataille de 1916 Félix écrit-il ?", options: ["Verdun", "La Marne", "Le Chemin des Dames", "Sarajevo"], correctAnswer: "Verdun" },
+          { question: "Félix écrit en 1916. Quelle grande bataille a lieu cette année-là sur le front français ?", options: ["Verdun", "La Marne", "Le Chemin des Dames", "Sarajevo"], correctAnswer: "Verdun" },
           { question: "Qu'est-ce qui tue le plus dans son unité ?", options: ["Le bombardement (l'artillerie)", "La faim", "Les maladies", "Les avions"], correctAnswer: "Le bombardement (l'artillerie)" },
           {
             question: "Comment son moral évolue-t-il entre mai et décembre 1916 ?",
@@ -552,11 +552,11 @@ export const militairesLevels: QuizLevel[] = [
         question: "« La Première Guerre mondiale commence quand le Royaume-Uni entre en guerre. »",
         correctAnswer: "Vrai",
         justifications: [
-          "Le 4 août 1914, le Royaume-Uni rejoint la guerre : toutes les grandes puissances d'Europe sont engagées.",
+          "Le 4 août 1914, le Royaume-Uni, allié de la France, déclare la guerre à l'Allemagne : le conflit devient européen.",
           "Le Royaume-Uni est le premier pays à déclarer la guerre.",
           "Le Royaume-Uni est attaqué à Sarajevo.",
         ],
-        correctJustification: "Le 4 août 1914, le Royaume-Uni rejoint la guerre : toutes les grandes puissances d'Europe sont engagées.",
+        correctJustification: "Le 4 août 1914, le Royaume-Uni, allié de la France, déclare la guerre à l'Allemagne : le conflit devient européen.",
         explanation: "C'est ce que dit ton cours : le 4 août 1914, c'est le début de la 1re Guerre mondiale.",
       },
       {

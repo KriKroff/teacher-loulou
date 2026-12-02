@@ -406,7 +406,7 @@ export const civilsLevels: QuizLevel[] = [
         correctAnswer: "Vrai",
         justifications: [
           "Toute la société est mobilisée : économie, femmes, argent et esprits travaillent pour la guerre.",
-          "Elle touche des pays de plusieurs continents.",
+          "Elle touche des pays de plusieurs continents, c'est pour cela qu'elle est totale.",
           "Tous les pays du monde y participent sans exception.",
         ],
         correctJustification: "Toute la société est mobilisée : économie, femmes, argent et esprits travaillent pour la guerre.",
