@@ -130,7 +130,7 @@ footer{font-size:13px;color:var(--soft)}
 
 <header class="band">
  <div class="wrap">
-  <a class="back" href="../../../3e/histoire-geo.html">← Retour à Teacher Loulou (Histoire-Géo 3e)</a>
+  <a class="back" id="back" href="../../../">← Retour à Teacher Loulou (Histoire-Géo 3e)</a>
   <div class="kicker">Histoire 3e · Thème 1 · Fiche brevet</div>
   <h1>Civils et militaires dans la Première Guerre mondiale (1914-1918)</h1>
   <p class="lead">Si tu ne relis qu'une fiche avant le brevet blanc, c'est celle-ci. Tout ton cours est là, en version courte, avec un vrai sujet de brevet corrigé à la fin.</p>
@@ -442,5 +442,16 @@ footer{font-size:13px;color:var(--soft)}
  <p>Sources : cours de 3e et fiches du professeur ; sujet du DNB 2025 série générale (education.gouv.fr) ; sujet DNB Amérique du Nord 2021.</p>
  <p>Images : cartes « Map Europe alliances 1914-fr » et « Map Europe 1923-fr » (Wikimedia Commons, licence CC BY-SA) ; photo de la Somme, Imperial War Museum (domaine public) ; affiche d'Abel Faivre, 1916 (domaine public).</p>
 </div></footer>
+<script>
+{
+ // Back to the page we came from (the site's chapter list); opened directly: the site's home.
+ const back = document.getElementById("back");
+ back.addEventListener("click", (e) => {
+  let fromSite = false;
+  try { fromSite = document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {}
+  if (fromSite && history.length > 1) { e.preventDefault(); history.back(); }
+ });
+}
+</script>
 </body>
 </html>

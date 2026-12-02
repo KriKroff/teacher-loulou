@@ -13,7 +13,7 @@ import {
   Globe,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { assetPath } from "@/lib/asset-path";
+import { staticPageHref } from "@/lib/asset-path";
 
 const typeIcons: Record<string, React.ElementType> = {
   cours: BookOpen,
@@ -100,7 +100,7 @@ export function ResourceCard({ resource }: { resource: Resource }) {
   }
 
   if (isStaticPage) {
-    return <a href={assetPath(resource.htmlPath!)}>{CardContent}</a>;
+    return <a href={staticPageHref(resource.htmlPath!)}>{CardContent}</a>;
   }
 
   return <Link href={href}>{CardContent}</Link>;

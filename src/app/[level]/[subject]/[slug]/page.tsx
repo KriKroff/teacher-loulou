@@ -13,7 +13,7 @@ import { getResourceBySlug, getAllResources, getRelatedResource } from "@/data/r
 import { MdxRenderer } from "@/components/content/MdxRenderer";
 import { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import { ResourceTracker } from "@/components/content/ResourceTracker";
-import { assetPath } from "@/lib/asset-path";
+import { staticPageHref } from "@/lib/asset-path";
 
 interface Props {
   params: Promise<{ level: string; subject: string; slug: string }>;
@@ -137,7 +137,7 @@ export default async function ResourcePage({ params }: Props) {
           <h1 className="text-2xl font-bold text-warm-800">{resource.title}</h1>
           <p className="text-warm-700">{resource.description}</p>
           <a
-            href={assetPath(resource.htmlPath)}
+            href={staticPageHref(resource.htmlPath)}
             className="flex w-full items-center justify-center gap-2 rounded-2xl bg-accent-600 px-6 py-3.5 text-base font-bold text-white shadow-md transition-all hover:bg-accent-700 hover:shadow-lg active:scale-95"
           >
             📄 Ouvrir la page →
