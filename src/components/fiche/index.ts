@@ -7,6 +7,8 @@ export { Tableau } from "./Tableau";
 export { Exemple, Astuce, Erreur, Vocabulaire } from "./Callout";
 export { Glossaire, GlossaireItem } from "./Glossaire";
 export { Details } from "./Details";
+export { Flashcards, Flashcard } from "./Flashcards";
+export { QuestionOuverte } from "./QuestionOuverte";
 export {
   StateChangesDiagram,
   CircuitComparisonDiagram,

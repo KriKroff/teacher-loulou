@@ -59,7 +59,7 @@ export const civilsLevels: QuizLevel[] = [
         question: "Quel peuple est victime d'un génocide en 1915 ?",
         options: ["Les Arméniens", "Les Serbes", "Les Belges", "Les Polonais"],
         correctAnswer: "Les Arméniens",
-        explanation: "En 1915, le gouvernement turc profite de la guerre pour exterminer les Arméniens de l'Empire ottoman.",
+        explanation: "En 1915-1916, le gouvernement ottoman (les Jeunes-Turcs) profite de la guerre pour exterminer les Arméniens de l'Empire.",
       },
       {
         id: "1gm-civ-f6",
@@ -225,12 +225,12 @@ export const civilsLevels: QuizLevel[] = [
           "Les Arméniens prennent le pouvoir",
         ],
         correctAnswer: "L'élite arménienne de la ville est arrêtée, puis exécutée",
-        explanation: "600 intellectuels arméniens sont exécutés en quelques jours. Le 24 avril est aujourd'hui le jour de commémoration du génocide.",
+        explanation: "Plusieurs centaines d'intellectuels arméniens sont arrêtés, puis déportés et pour la plupart assassinés. Le 24 avril est aujourd'hui le jour de commémoration du génocide.",
       },
       {
         id: "1gm-civ-i6",
         type: "qcm",
-        question: "Pourquoi le gouvernement turc veut-il exterminer les Arméniens ?",
+        question: "Pourquoi le gouvernement ottoman (Jeunes-Turcs) veut-il exterminer les Arméniens ?",
         options: [
           "Il veut un État turc et accuse les Arméniens, chrétiens minoritaires, d'aider la Russie",
           "Parce que les Arméniens ont déclaré la guerre à l'Empire",
@@ -418,11 +418,11 @@ export const civilsLevels: QuizLevel[] = [
         question: "« Le génocide des Arméniens est une conséquence des combats entre soldats. »",
         correctAnswer: "Faux",
         justifications: [
-          "C'est un massacre organisé de civils par le gouvernement turc, qui profite de la guerre.",
+          "C'est un massacre organisé de civils par le gouvernement ottoman, qui veut détruire tout le peuple arménien.",
           "Les Arméniens sont morts dans les tranchées de Verdun.",
           "C'est un accident causé par les bombardements.",
         ],
-        correctJustification: "C'est un massacre organisé de civils par le gouvernement turc, qui profite de la guerre.",
+        correctJustification: "C'est un massacre organisé de civils par le gouvernement ottoman, qui veut détruire tout le peuple arménien.",
         explanation: "Le génocide est voulu et organisé : arrestations, massacres, déportations, camps.",
       },
       {
@@ -437,7 +437,7 @@ export const civilsLevels: QuizLevel[] = [
         argumentCards: [
           { id: "a1", label: "les civils souffrent de pénuries (pain), de la hausse des prix et de l'angoisse de perdre leurs proches." },
           { id: "o1", label: "en Belgique, dans le nord de la France et en Serbie, ils subissent réquisitions, travail forcé et déportations." },
-          { id: "g1", label: "en 1915, le gouvernement turc extermine plus d'un million d'Arméniens : c'est un génocide." },
+          { id: "g1", label: "en 1915-1916, le gouvernement ottoman extermine plus d'un million d'Arméniens : c'est un génocide." },
           { id: "t1", label: "les femmes gagnent toutes le droit de vote pendant la guerre.", why: "Faux, et ce n'est pas une souffrance des civils." },
           { id: "t2", label: "les soldats vivent dans la boue des tranchées.", why: "C'est vrai, mais cela concerne les militaires, pas les civils." },
         ],
@@ -454,7 +454,7 @@ export const civilsLevels: QuizLevel[] = [
           "Le retour dans leurs villages",
         ],
         correctAnswer: "Des camps de concentration en Syrie et en Haute-Mésopotamie",
-        explanation: "À partir d'octobre 1915, environ 800 000 déportés y sont envoyés ; 500 000 y sont massacrés en 1916.",
+        explanation: "De l'automne 1915 à la fin de 1916, des centaines de milliers de déportés y sont regroupés ; la plupart y meurent ou y sont massacrés (Deir ez-Zor, 1916).",
       },
       {
         id: "1gm-civ-e7",

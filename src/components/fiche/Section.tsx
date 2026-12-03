@@ -5,14 +5,16 @@ interface Props {
   emoji?: string;
   index?: number;
   title: string;
+  /** Anchor for an in-page table of contents: [Titre](#id). */
+  id?: string;
   children?: React.ReactNode;
 }
 
-export function Section({ color = "blue", emoji, index, title, children }: Props) {
+export function Section({ color = "blue", emoji, index, title, id, children }: Props) {
   const c = COLOR_CLASSES[color];
 
   return (
-    <section className="my-6">
+    <section id={id} className="my-6 scroll-mt-20">
       <div
         className={`${c.bg} ${c.borderLeft} border-l-4 rounded-r-xl px-4 py-3 sm:px-5 sm:py-4`}
       >

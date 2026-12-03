@@ -35,9 +35,22 @@ export function Schema(props: Props) {
           props.children
         )}
       </div>
-      {props.caption && (
+      {(props.caption || ("src" in props && props.src)) && (
         <figcaption className="mt-2 text-center text-xs text-warm-500 italic">
           {props.caption}
+          {"src" in props && props.src && (
+            <>
+              {" "}
+              <a
+                href={assetPath(props.src)}
+                target="_blank"
+                rel="noopener"
+                className="not-italic font-semibold text-accent-700 underline whitespace-nowrap"
+              >
+                🔍 Agrandir
+              </a>
+            </>
+          )}
         </figcaption>
       )}
     </figure>
