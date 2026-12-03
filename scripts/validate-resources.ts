@@ -117,6 +117,11 @@ for (const r of resources) {
   const allQuestions = [...(quiz.questions ?? []), ...(quiz.levels ?? []).flatMap((l) => l.questions)];
   for (const q of allQuestions) {
     const where = `[${r.level}/${r.subject}/${r.slug}] question "${q.id}"`;
+    if (q.imageSrc) {
+      if (!q.imageSrc.startsWith("/")) error(`${where}: imageSrc must start with "/" (path under public/): ${q.imageSrc}`);
+      else if (!fs.existsSync(path.join(process.cwd(), "public", q.imageSrc))) error(`${where}: imageSrc file not found: ${q.imageSrc}`);
+      if (!q.imageAlt) error(`${where}: imageSrc without imageAlt`);
+    }
     if (q.type === "nature-mots") {
       const targets = parseTaggedText(q.taggedText ?? "").filter((s) => s.kind === "target");
       if (targets.length === 0) error(`${where}: nature-mots has no [mot|Réponse] target`);

@@ -83,11 +83,11 @@ All MDX fiches use these components from `src/components/fiche/`:
 
 | Component | Props | Purpose |
 |-----------|-------|---------|
-| `<Section>` | `title` (req), `color?`, `emoji?`, `index?` | Colored section header (replaces `##`) |
+| `<Section>` | `title` (req), `color?`, `emoji?`, `id?` | Colored section header (replaces `##`); `id` = anchor for an in-page sommaire `[Titre](#id)` |
 | `<Retenir>` | `color?`, `title?` | "À retenir" callout |
 | `<Definition>` | `term` (req) | Vocabulary definition block |
 | `<Formule>` | — | Formula highlight box |
-| `<Schema>` | `src`, `alt`, `caption?` | Image with caption (`assetPath` handled automatically) |
+| `<Schema>` | `src`, `alt`, `caption?` | Image with caption and a « 🔍 Agrandir » link (`assetPath` handled automatically) |
 | `<Tableau>` | `caption?` | Styled table wrapper for raw `<thead>/<tr>` JSX only — never wrap a markdown table (already styled; nesting breaks hydration) |
 | `<Exemple>` | `title?` | Example callout |
 | `<Astuce>` | `title?` | Tip callout |
@@ -96,8 +96,12 @@ All MDX fiches use these components from `src/components/fiche/`:
 | `<Glossaire>` | — | Vocabulary section container |
 | `<GlossaireItem>` | `term` (req) | Row inside `<Glossaire>` |
 | `<Details>` | `title?` | Collapsible "pour aller plus loin" block (closed by default) — leave blank lines around inner markdown |
+| `<Flashcards>` + `<Flashcard>` | `title?` / `recto` (req), `exemple?` / `precision?`, back = children | Paper-like flip cards (word in the middle, tap or « Voir la définition » to turn), « À revoir » / « Je connais », Précédente / Suivante, replay mistakes. Stable layout: buttons never move. Nothing saved (the UI says so) |
+| `<QuestionOuverte>` | `consigne` (req), `numero?`, `bareme?`, corrigé = children | Brevet-style question; the corrigé is folded under a « Voir le corrigé » button (always available, closed by default). The student answers on paper first |
 
 **Tables on phones:** every table (markdown or `<Tableau>`) goes through `ResponsiveTable`: compact cells, and when it is wider than the screen it scrolls sideways *inside its frame* with a hint, its first column stays pinned if it is a narrow header column, and a tall table also pins its header row. Tables stay tables (no card layout): for conjugations the grid is what matters. Keep tables ≤ 4 short columns when possible; check with `npm run check-tables` after a build.
+
+**MDX props must be plain strings** (`title="…"`): next-mdx-remote strips every `{…}` expression, so `index={1}` or `items={[…]}` silently disappear. That is why `Flashcards` and `QuestionOuverte` take their content as children.
 
 Colors: `purple`, `blue`, `green`, `orange`, `cyan`, `brown`, `sand`, `rose`, `amber`
 
@@ -147,6 +151,8 @@ Text fields (`question`, `hint`, `explanation`, options, `sourceText`, `passage`
 
 Any question can also show atom/ion drawings above its answers with `atomDiagrams: {z, electrons, label?}[]` (nucleus "Z+" + one dot per electron).
 
+Any question can show a **document image** (photo, poster, map) above its answers with `imageSrc` (path under `public/`), `imageAlt` (required) and `imageCaption?` — use it in quizzes too, especially for history-geo (`validate-resources` checks the file exists).
+
 ## Content Guidelines (DYS/ADHD)
 
 **In fiches:**
@@ -155,6 +161,9 @@ Any question can also show atom/ion drawings above its answers with `atomDiagram
 - Define all jargon; ELI8 style — never condescending
 - Tone and language level: 12-16 year olds
 - Start each fiche with a `<Glossaire>` of key terms when the chapter has specific vocabulary
+- **Illustrate with real photos and documents — mandatory.** Every fiche needs pictures: photographs, posters, maps, paintings, archive documents (history-geo: at least one per part of the chapter; other subjects: photos of the real thing — the organ, the object, the experiment, the place). Prefer authentic documents to drawings, and never present a generated image as an archive. Store them in `public/images/<subject>/<chapter>/` (resized, ≤ ~300 KB) and show them with `<Schema>`: an `alt` that describes what is seen, and a caption with nature, author, date and source/credit. The site is private (one family): copyrighted documents are acceptable when they are the right ones (e.g. the photo of an official brevet subject), but credit them. Sources that work from the cloud session: Library of Congress (`loc.gov` JSON API), histoire-image.org; Wikimedia Commons often rate-limits. In an exercise, the caption gives the document's title only — never the answer.
+- **Flashcards — mandatory** in every fiche with vocabulary, dates, people, formulas or irregular forms: a `<Flashcards>` deck near the end (10–20 cards; split into several decks by theme). Recto = the word/date/person, verso = the teacher's definition (bold the key words), and an example in `exemple="…"` (or `precision="…"` for dates/people), shown under the definition.
+- **Training with hidden corrections**: for document analysis or written answers, use `<QuestionOuverte>` (corrigé = expected answer, proof from the document, notion of the course, frequent mistake). Indicative scale only — never attribute a barème to the teacher without a source.
 - **Always provide a French translation** for any non-French word, phrase, or sentence — inline (e.g. *hablar* → *parler*), in examples (e.g. *Mañana iré al colegio.* → Demain j'irai au collège.), or in a table column. For verbs, translate the **infinitive only** (not each conjugated form).
 
 **Design (applied globally — don't override in MDX):**

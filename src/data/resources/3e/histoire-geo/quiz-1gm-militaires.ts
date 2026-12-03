@@ -97,7 +97,7 @@ export const militairesLevels: QuizLevel[] = [
       {
         id: "1gm-mil-f10",
         type: "qcm",
-        question: "Quelle arme cause 75 % des morts de la guerre ?",
+        question: "Quelle arme cause environ 70 % des morts et des blessés de la guerre ?",
         options: ["L'artillerie (les obus)", "Le gaz", "Les avions", "La baïonnette"],
         correctAnswer: "L'artillerie (les obus)",
         explanation: "Les canons, de plus en plus puissants, bombardent sans cesse les tranchées.",
@@ -488,7 +488,7 @@ export const militairesLevels: QuizLevel[] = [
         ],
         argumentCards: [
           { id: "i1", label: "les soldats subissent une violence de masse pendant plus de 3 ans de guerre de position." },
-          { id: "p1", label: "l'artillerie cause 75 % des morts, et de nouvelles armes apparaissent (gaz, mitrailleuses, chars)." },
+          { id: "p1", label: "l'artillerie cause environ 70 % des morts et des blessés, et de nouvelles armes apparaissent (gaz, chars, avions)." },
           { id: "p2", label: "la bataille de Verdun (1916) dure 10 mois et fait environ 300 000 morts." },
           { id: "p3", label: "ils vivent dans la boue, le froid, avec les rats et les poux." },
           { id: "t1", label: "les soldats sont bien nourris et se reposent souvent.", why: "C'est faux : la vie dans les tranchées est terrible." },

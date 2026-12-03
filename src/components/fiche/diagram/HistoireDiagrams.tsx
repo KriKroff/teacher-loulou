@@ -113,8 +113,8 @@ export function Frise1914Diagram() {
         events={[
           { year: 1914.49, date: "28 juin 1914", label: "Attentat de Sarajevo", kind: "neutre" },
           { year: 1914.6, date: "3 août 1914", label: "L'Allemagne déclare la guerre à la France", kind: "neutre" },
-          { year: 1915.3, date: "1915", label: "Génocide des Arméniens", kind: "neutre" },
-          { year: 1916.4, date: "1916", label: "Verdun et la Somme", kind: "neutre" },
+          { year: 1915.5, date: "1915-1916", label: "Génocide des Arméniens", kind: "neutre" },
+          { year: 1916.3, date: "Févr.-déc. 1916", label: "Bataille de Verdun", kind: "neutre" },
           { year: 1917.15, date: "Févr. 1917", label: "Chute du tsar", kind: "neutre" },
           { year: 1917.27, date: "Avril 1917", label: "Entrée en guerre des États-Unis", kind: "neutre" },
           { year: 1917.8, date: "Oct. 1917", label: "Révolution bolchevique", kind: "neutre" },
@@ -134,7 +134,7 @@ const BRANCHES: { id: string; title: string; color: string; items: string[] }[] 
     id: "mil",
     title: "Guerre totale pour les militaires",
     color: "border-amber-700 bg-amber-50 text-amber-900",
-    items: ["4 ans, plusieurs fronts", "Tranchées = guerre de position", "Boue, rats, poux, obus", "Armes nouvelles : gaz, mitrailleuses, chars", "Mutineries de 1917", "10 millions de morts"],
+    items: ["4 ans, plusieurs fronts", "Tranchées = guerre de position", "Boue, rats, poux, obus", "Violence de masse : obus, mitrailleuses, gaz", "Verdun 1916 : 300 000 morts", "Mutineries de 1917", "≈ 10 millions de soldats morts"],
   },
   {
     id: "civ",
@@ -207,15 +207,15 @@ export function CarteMentale1gmDiagram() {
 /* ── Méthode : analyser un document en 4 gestes ───────────────────────────── */
 
 const GESTES: { name: string; text: string }[] = [
-  { name: "Lire la consigne", text: "Lire toutes les questions d'abord. Relever = recopier. Décrire = dire ce qu'on voit. Expliquer = dire pourquoi." },
+  { name: "Lire la consigne", text: "Lire toutes les questions d'abord et repérer le verbe : relever, décrire, expliquer…" },
   { name: "Présenter", text: "Nature, auteur, date, sujet du document." },
   { name: "Citer", text: "Recopier les mots exacts du document « entre guillemets »." },
-  { name: "Ajouter le cours", text: "Une date, un chiffre, un mot de vocabulaire." },
+  { name: "Expliquer avec le cours", text: "Seulement si la consigne le demande (expliquer, justifier, montrer) : une date, un mot, un exemple." },
 ];
 
 export function MethodeDocumentDiagram() {
   return (
-    <DiagramFrame title="Analyser un document : 4 gestes" caption="À faire pour chaque document, dans cet ordre.">
+    <DiagramFrame title="Analyser un document : 4 gestes" caption="Le verbe de la consigne dit jusqu'où aller : relever s'arrête au geste 3.">
       <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4" aria-label="Les 4 gestes de l'analyse de document">
         {GESTES.map((g, i) => (
           <li key={g.name} className="flex gap-2 rounded-xl border-2 border-blue-300 bg-white px-3 py-2">

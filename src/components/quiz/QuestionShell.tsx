@@ -2,6 +2,7 @@
 
 import { ChevronRight, Lightbulb } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { assetPath } from "@/lib/asset-path";
 import type { QuizQuestion } from "@/types";
 import {
   QcmQuestion,
@@ -201,6 +202,21 @@ export function QuestionShell({
           ? <QuestionWithBlank text={question.question} />
           : <InlineMarkdown text={question.question} />}
       </h2>
+
+      {/* Optional document (photo, poster, map) for any question type; drag/click-on-image draw their own */}
+      {question.imageSrc && question.type !== "drag-on-image" && question.type !== "click-on-image" && (
+        <figure className="mb-5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={assetPath(question.imageSrc)}
+            alt={question.imageAlt ?? ""}
+            className="mx-auto max-h-[22rem] w-auto max-w-full rounded-lg border border-warm-200"
+          />
+          {question.imageCaption && (
+            <figcaption className="mt-1 text-center text-xs italic text-warm-500">{question.imageCaption}</figcaption>
+          )}
+        </figure>
+      )}
 
       {/* Optional atom / ion drawings, for any question type */}
       {question.atomDiagrams && question.atomDiagrams.length > 0 && (

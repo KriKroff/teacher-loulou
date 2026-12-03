@@ -110,11 +110,14 @@ export interface QuizQuestion {
   /** Allowed tolerance for "slider" and "nombre" types (default: 0 — exact match) */
   tolerance?: number;
 
-  // ── drag-on-image ──────────────────────────────────────────────────────────
-  /** Path under /public, e.g. /images/svt/appareil-feminin.jpg */
+  // ── drag-on-image / click-on-image, or a document shown above any question ──
+  /** Path under /public, e.g. /images/svt/appareil-feminin.jpg. On other question
+   *  types, the image is shown as a document above the answers. */
   imageSrc?: string;
   /** Alt text for the image */
   imageAlt?: string;
+  /** Optional caption under a document image (nature, author, date, source) */
+  imageCaption?: string;
   /** Drop zones on the image. x/y in % of image dimensions (0-100). */
   zones?: { id: string; x: number; y: number; correctLabel: string }[];
   /** Label bank to drag onto zones (may include distractors). */

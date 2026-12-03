@@ -18,7 +18,7 @@ export const bilanLevels: QuizLevel[] = [
         question: "Combien de soldats meurent pendant la Première Guerre mondiale ?",
         options: ["Environ 10 millions", "Environ 100 000", "Environ 1 million", "Environ 100 millions"],
         correctAnswer: "Environ 10 millions",
-        explanation: "10 millions de soldats morts (sans compter les civils), 20 millions de blessés, 6 millions de mutilés.",
+        explanation: "Environ 10 millions de soldats morts (sans compter les civils) et 20 millions de blessés, dont beaucoup restent mutilés.",
       },
       {
         id: "1gm-bil-f2",
@@ -42,7 +42,7 @@ export const bilanLevels: QuizLevel[] = [
         question: "Qui sont les « gueules cassées » ?",
         options: ["Des soldats gravement blessés au visage", "Des soldats fusillés", "Des généraux", "Des ouvrières des usines"],
         correctAnswer: "Des soldats gravement blessés au visage",
-        explanation: "Ils sont le symbole des 6 millions de mutilés de la guerre.",
+        explanation: "Environ 15 000 en France : ils deviennent un symbole de la violence de la guerre. Attention, tous les mutilés ne sont pas des « gueules cassées ».",
       },
       {
         id: "1gm-bil-f5",
@@ -206,7 +206,7 @@ export const bilanLevels: QuizLevel[] = [
         type: "tri-categories",
         question: "Classe chaque élément : bilan humain ou bilan matériel ?",
         items: [
-          { id: "morts", label: "10 millions de morts" },
+          { id: "morts", label: "10 millions de soldats morts" },
           { id: "gueules", label: "Les gueules cassées" },
           { id: "deuil", label: "Les familles en deuil" },
           { id: "trauma", label: "Des soldats traumatisés" },
@@ -385,11 +385,11 @@ export const bilanLevels: QuizLevel[] = [
         question: "« La Première Guerre mondiale a été une véritable boucherie. »",
         correctAnswer: "Vrai",
         justifications: [
-          "Elle fait 10 millions de morts et 6 millions de mutilés, avec des armes industrielles.",
+          "Elle fait environ 10 millions de soldats morts et 20 millions de blessés, avec des armes industrielles.",
           "Elle a surtout tué des animaux.",
           "Elle n'a fait que quelques milliers de morts.",
         ],
-        correctJustification: "Elle fait 10 millions de morts et 6 millions de mutilés, avec des armes industrielles.",
+        correctJustification: "Elle fait environ 10 millions de soldats morts et 20 millions de blessés, avec des armes industrielles.",
         explanation: "Ton cours dit : « un véritable laboratoire, une véritable boucherie ».",
       },
       {
