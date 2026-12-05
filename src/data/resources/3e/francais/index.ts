@@ -1,4 +1,5 @@
 import type { Resource } from "@/types";
+import { resources as brevetBlanc } from "./brevet-blanc";
 
 const CHAPTER = "Chapitre 1 — Cri de liberté, résister à l'oppression";
 const CHAPTER_GR1 = "Grammaire — GR 1 : Les classes grammaticales et les sens d'un mot";
@@ -3284,16 +3285,11 @@ export const resources: Resource[] = [
             },
             {
               id: "gr1-e7",
-              type: "qcm",
-              question: "Dans le tableau du cours, « donc » est rangé parmi les ADVERBES et non parmi les conjonctions de coordination. Quel argument le justifie ?",
-              options: [
-                "On peut le déplacer dans la phrase et l'ajouter après « et » (« et donc »)",
-                "Il exprime toujours le temps",
-                "Il est variable",
-                "Il relie toujours une principale et une subordonnée",
-              ],
-              correctAnswer: "On peut le déplacer dans la phrase et l'ajouter après « et » (« et donc »)",
-              explanation: "« Donc il part » / « Il part donc » : il est mobile, comme un adverbe. On dit « et donc », mais jamais « et mais » ou « et car ».",
+              type: "qcm-multiple",
+              question: "« Mais où est donc Ornicar ? » Coche les **conjonctions de coordination**.",
+              options: ["mais", "ou", "où", "et", "est", "donc", "or", "ni", "car", "quand"],
+              correctAnswer: ["mais", "ou", "et", "donc", "or", "ni", "car"],
+              explanation: "Mais, ou, et, donc, or, ni, car. Pièges : « où » (avec accent) et « est » (verbe être) ne sont que des sons de la phrase à réciter ; « quand » est une conjonction de subordination.",
             },
             {
               id: "gr1-e8",
@@ -4787,4 +4783,5 @@ export const resources: Resource[] = [
       ],
     },
   },
+  ...brevetBlanc,
 ];
