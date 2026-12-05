@@ -694,6 +694,7 @@ export const resources: Resource[] = [
               id: "bb-e20",
               type: "expression-libre",
               question: "Écris une phrase de rédaction sur un soldat dans la tranchée qui contient une **comparaison** (avec « comme ») et une **apposition**.",
+              language: "fr",
               requiredWords: ["comme"],
               minWords: 10,
               modelAnswer: "Le soldat, un jeune homme épuisé, tremblait comme une feuille dans le vent glacé.",

@@ -259,6 +259,8 @@ export interface QuizQuestion {
   minWords?: number;
   /** Example of a good answer, shown after submitting. */
   modelAnswer?: string;
+  /** Language the sentence is written and checked in (default "en"). */
+  language?: "en" | "fr";
 
   // ── frise ──────────────────────────────────────────────────────────────────
   /**

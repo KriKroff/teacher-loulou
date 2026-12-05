@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { countWords, requiredWordPresent } from "@/lib/english-answer";
-import { categoryLabel, checkEnglish, filterRelevantMatches, type LtMatch } from "@/lib/languagetool";
+import { categoryLabel, checkSentence, filterRelevantMatches, type LtMatch } from "@/lib/languagetool";
 import { autoGrow } from "./TraductionQuestion";
 import type { QuestionComponentProps } from "./types";
 import { InlineMarkdown } from "@/components/quiz/InlineMarkdown";
@@ -36,8 +36,8 @@ function segmentIssues(text: string, issues: LtMatch[]) {
 }
 
 /**
- * "Écris en anglais" — free sentence with required words and a minimum
- * length, checked by the public LanguageTool API (falls back to the local
+ * "Écris une phrase" (in English by default, in French with `language: "fr"`) —
+ * free sentence with required words and a minimum length, checked by the public LanguageTool API (falls back to the local
  * checks when it can't be reached).
  */
 export function ExpressionLibreQuestion({ question, onAnswer, showFeedback }: QuestionComponentProps) {
@@ -48,6 +48,7 @@ export function ExpressionLibreQuestion({ question, onAnswer, showFeedback }: Qu
 
   const requiredWords = useMemo(() => question.requiredWords ?? [], [question.requiredWords]);
   const minWords = question.minWords ?? 0;
+  const lang = question.language ?? "en";
   const wordCount = countWords(value);
   const canSubmit = value.trim().length > 0 && phase === "writing" && !showFeedback;
 
@@ -63,7 +64,7 @@ export function ExpressionLibreQuestion({ question, onAnswer, showFeedback }: Qu
     setPhase("checking");
     const controller = new AbortController();
     abortRef.current = controller;
-    const res = await checkEnglish(text, { signal: controller.signal });
+    const res = await checkSentence(text, { language: lang, signal: controller.signal });
     if (controller.signal.aborted) return; // question left while checking
 
     // Names / required words must never count as spelling mistakes
@@ -71,7 +72,7 @@ export function ExpressionLibreQuestion({ question, onAnswer, showFeedback }: Qu
       ...requiredWords.flatMap((w) => w.split("|")),
       ...(question.modelAnswer ?? "").split(/[^\p{L}'’-]+/u),
     ].filter(Boolean);
-    const issues = res.ok ? filterRelevantMatches(res.matches, text, knownWords) : [];
+    const issues = res.ok ? filterRelevantMatches(res.matches, text, knownWords, lang) : [];
     const next: Report = { text, missingWords, tooShort, issues, checked: res.ok };
     setReport(next);
     setPhase("done");
@@ -88,7 +89,7 @@ export function ExpressionLibreQuestion({ question, onAnswer, showFeedback }: Qu
       {requiredWords.length > 0 && (
         <div>
           <p className="mb-1.5 text-xs font-semibold text-warm-600">Mots obligatoires :</p>
-          <div lang="en" className="flex flex-wrap gap-2">
+          <div lang={lang} className="flex flex-wrap gap-2">
             {requiredWords.map((w) => {
               const present = requiredWordPresent(value, w);
               return (
@@ -111,17 +112,17 @@ export function ExpressionLibreQuestion({ question, onAnswer, showFeedback }: Qu
       )}
 
       <label className="block">
-        <span className="sr-only">Ta phrase en anglais</span>
+        <span className="sr-only">{lang === "en" ? "Ta phrase en anglais" : "Ta phrase"}</span>
         <textarea
           value={value}
           rows={3}
-          lang="en"
+          lang={lang}
           autoCapitalize="off"
           autoCorrect="off"
           autoComplete="off"
           spellCheck={false}
           disabled={checking}
-          placeholder="Écris ta phrase en anglais…"
+          placeholder={lang === "en" ? "Écris ta phrase en anglais…" : "Écris ta phrase…"}
           onChange={(e) => {
             setValue(e.target.value);
             autoGrow(e.target);
@@ -187,13 +188,14 @@ function ExpressionFeedback({
   const segments = segmentIssues(text, issues);
   const wordCount = countWords(text);
   const requiredWords = question.requiredWords ?? [];
+  const lang = question.language ?? "en";
 
   return (
     <div className="space-y-3">
       {/* Student's text with issues underlined */}
       <div className="rounded-xl border border-warm-200 bg-white px-4 py-3">
         <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-warm-500">Ta phrase</p>
-        <p lang="en" className="break-words text-base leading-8 text-warm-900">
+        <p lang={lang} className="break-words text-base leading-8 text-warm-900">
           {segments.map((seg, i) =>
             seg.issue === undefined ? (
               <span key={i}>{seg.text}</span>
@@ -215,7 +217,7 @@ function ExpressionFeedback({
             <li key={w} className="flex items-center gap-2">
               {ok ? <CheckCircle2 className="h-5 w-5 shrink-0 text-success-500" /> : <XCircle className="h-5 w-5 shrink-0 text-red-500" />}
               <span>
-                Mot obligatoire <strong lang="en">{w.split("|").join(" / ")}</strong>
+                Mot obligatoire <strong lang={lang}>{w.split("|").join(" / ")}</strong>
                 {!ok && <span className="text-red-700"> — absent</span>}
               </span>
             </li>
@@ -254,15 +256,15 @@ function ExpressionFeedback({
                   <span className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-red-700 ring-1 ring-red-200">
                     {categoryLabel(m.rule.category.id)}
                   </span>
-                  <span lang="en" className="font-semibold text-red-700 line-through">{flagged}</span>
+                  <span lang={lang} className="font-semibold text-red-700 line-through">{flagged}</span>
                   {suggestions.length > 0 && (
-                    <span lang="en" className="font-semibold text-success-600">→ {suggestions.join(" / ")}</span>
+                    <span lang={lang} className="font-semibold text-success-600">→ {suggestions.join(" / ")}</span>
                   )}
                 </div>
                 {m.message && (
                   <details className="mt-1">
-                    <summary className="cursor-pointer text-xs text-warm-500">Détail (en anglais)</summary>
-                    <p lang="en" className="mt-1 text-xs text-warm-600">{m.message}</p>
+                    <summary className="cursor-pointer text-xs text-warm-500">{lang === "en" ? "Détail (en anglais)" : "Détail"}</summary>
+                    <p lang={lang} className="mt-1 text-xs text-warm-600">{m.message}</p>
                   </details>
                 )}
               </li>
@@ -280,7 +282,7 @@ function ExpressionFeedback({
       {question.modelAnswer && (
         <div className="rounded-xl border border-warm-200 bg-warm-50 px-4 py-3">
           <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-warm-500">Exemple de bonne réponse</p>
-          <p lang="en" className="text-base font-semibold leading-7 text-success-600"><InlineMarkdown text={question.modelAnswer} /></p>
+          <p lang={lang} className="text-base font-semibold leading-7 text-success-600"><InlineMarkdown text={question.modelAnswer} /></p>
         </div>
       )}
     </div>
