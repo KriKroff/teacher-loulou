@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { CheckCircle2, XCircle } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { QuestionComponentProps } from "./types";
 
@@ -90,7 +90,7 @@ export function AssociationQuestion({ question, onAnswer, showFeedback }: Questi
     shuffledRightItems.find((item) => item.id === assocMatches[left])?.correctLeft === left;
 
   // Correction: one row per pair, the right items put back in front of their left item,
-  // green when the student linked them, red when not.
+  // found pairs circled in green, the others shown neutral (they are the correction).
   if (showFeedback) {
     const nbCorrect = question.pairs.filter((p) => isPairCorrect(p.left)).length;
     return (
@@ -102,22 +102,22 @@ export function AssociationQuestion({ question, onAnswer, showFeedback }: Questi
         <ul className="space-y-2">
           {question.pairs.map((p) => {
             const ok = isPairCorrect(p.left);
+            // Found pairs are circled in green; the others are just the correction, in neutral colours.
             const box = ok
-              ? "border-success-500 bg-success-100 text-success-700"
-              : "border-red-400 bg-red-50 text-red-700";
-            const Icon = ok ? CheckCircle2 : XCircle;
+              ? "border-success-500 bg-warm-50 text-warm-800"
+              : "border-warm-200 bg-warm-50 text-warm-800";
             return (
               <li
                 key={p.left}
                 className="grid grid-cols-[minmax(0,1fr)_1rem_minmax(0,1fr)] items-stretch sm:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)]"
               >
                 <span className={cn("flex items-center gap-1.5 rounded-xl border-2 px-3 py-2 text-xs font-medium leading-tight", box)}>
-                  <Icon className={cn("h-3.5 w-3.5 shrink-0", ok ? "text-success-500" : "text-red-500")} aria-hidden />
+                  {ok && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-success-500" aria-hidden />}
                   <span>{p.left}</span>
-                  <span className="sr-only">{ok ? " (bien associé)" : " (mal associé)"}</span>
+                  {ok && <span className="sr-only"> (trouvé)</span>}
                 </span>
                 <span aria-hidden className="flex items-center">
-                  <span className={cn("h-0.5 w-full", ok ? "bg-success-500" : "bg-red-400")} />
+                  <span className={cn("h-0.5 w-full", ok ? "bg-success-500" : "bg-warm-300")} />
                 </span>
                 <span className={cn("flex items-center rounded-xl border-2 px-3 py-2 text-xs font-medium leading-tight", box)}>
                   {p.right}
