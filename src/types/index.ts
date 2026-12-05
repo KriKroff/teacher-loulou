@@ -53,9 +53,10 @@ export interface Resource {
   brevet?: BrevetTheme;
 }
 
-export type BrevetTheme = "histoire" | "geographie" | "emc";
+export type BrevetTheme = "francais" | "histoire" | "geographie" | "emc";
 
 export const BREVET_THEMES: { id: BrevetTheme; name: string; icon: string }[] = [
+  { id: "francais", name: "Français", icon: "✒️" },
   { id: "histoire", name: "Histoire", icon: "📜" },
   { id: "geographie", name: "Géographie", icon: "🗺️" },
   { id: "emc", name: "EMC", icon: "⚖️" },

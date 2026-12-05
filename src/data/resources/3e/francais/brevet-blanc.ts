@@ -1,6 +1,6 @@
 import type { Resource } from "@/types";
 
-const CHAPTER = "Brevet blanc — Révisions d'étude de la langue et méthodes";
+const CHAPTER = "Spécial Brevet — Étude de la langue et méthodes";
 
 const FONCTIONS_NOM = ["Épithète liée", "Apposition", "Complément du nom"];
 
@@ -16,7 +16,7 @@ const VALEURS_PRESENT = [
 export const resources: Resource[] = [
   {
     slug: "francais-brevet-blanc-fiche",
-    title: "Objectif brevet blanc — Français",
+    title: "Fiche Brevet — Étude de la langue & méthodes",
     description:
       "Toute l'étude de la langue du trimestre (GR 1, GR 2, GR 3, CONJ 1, CONJ 2, LEX 1, LEX 2, modes de narration) + les méthodes : questions, réécriture, dictée, rédaction. Avec le DTL d'octobre corrigé et des flashcards.",
     type: "fiche",
@@ -26,12 +26,13 @@ export const resources: Resource[] = [
     createdAt: "2026-12-05T18:00:00Z",
     updatedAt: "2026-12-05T18:00:00Z",
     tags: ["brevet", "brevet blanc", "grammaire", "conjugaison", "réécriture", "dictée", "rédaction", "fiche"],
+    brevet: "francais",
     relatedResourceSlug: "francais-brevet-blanc-quiz",
     mdxPath: "3e/francais/fiches/francais-brevet-blanc-fiche.mdx",
   },
   {
     slug: "francais-brevet-blanc-quiz",
-    title: "Quiz — Objectif brevet blanc",
+    title: "Quiz Brevet — Étude de la langue & méthodes",
     description:
       "Tout le trimestre mélangé : classes de mots, expansions du nom, reprises, propositions, passé simple, valeurs des temps, formation des mots, figures, point de vue, réécriture et homophones.",
     type: "quiz",
@@ -41,6 +42,7 @@ export const resources: Resource[] = [
     createdAt: "2026-12-05T18:00:00Z",
     updatedAt: "2026-12-05T18:00:00Z",
     tags: ["brevet", "brevet blanc", "grammaire", "conjugaison", "quiz"],
+    brevet: "francais",
     relatedResourceSlug: "francais-brevet-blanc-fiche",
     quizData: {
       title: "Objectif brevet blanc",
