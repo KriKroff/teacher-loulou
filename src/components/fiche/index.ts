@@ -61,6 +61,7 @@ export {
   CarteMentale1gmDiagram,
   MethodeDocumentDiagram,
 } from "./diagram/HistoireDiagrams";
+export { AireUrbaineDiagram, EtalementUrbainDiagram } from "./diagram/GeographieDiagrams";
 export { ConnectedDiagram, DiagramNode } from "./diagram/ConnectedDiagram";
 export { Frise } from "./diagram/Frise";
 export { AtomModel } from "@/components/chemistry/AtomModel";

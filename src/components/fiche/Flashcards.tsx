@@ -18,6 +18,9 @@ import { createContext, useCallback, useContext, useEffect, useId, useMemo, useR
  * middle like a paper card, and every button is always in the same spot (the « À revoir »
  * / « Je connais » buttons are only disabled until the card is turned). Focus stays on
  * the card when it is turned or when the next one comes. Nothing is saved.
+ *
+ * « Tout voir » switches the deck to a list (word | definition | example) for quick
+ * revision; « Revenir aux cartes » goes back to the card where the student was.
  */
 
 type Status = "acquis" | "revoir";
@@ -27,6 +30,8 @@ interface DeckContext {
   currentId: string | null;
   flipped: boolean;
   toggle: () => void;
+  /** List view: every card is shown as a row (word | definition). */
+  showAll: boolean;
 }
 
 const Ctx = createContext<DeckContext | null>(null);
@@ -40,6 +45,7 @@ export function Flashcards({ title = "Flashcards", children }: { title?: string;
   const [queue, setQueue] = useState<string[] | null>(null); // null = all cards, in order
   const [pos, setPos] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const doneRef = useRef<HTMLDivElement | null>(null);
   const moveFocus = useRef(false); // set by an action, consumed after the next render
@@ -82,30 +88,58 @@ export function Flashcards({ title = "Flashcards", children }: { title?: string;
   };
 
   const toggle = useCallback(() => setFlipped((f) => !f), []);
-  const value = useMemo(() => ({ register, currentId, flipped, toggle }), [register, currentId, flipped, toggle]);
+  const value = useMemo(
+    () => ({ register, currentId, flipped, toggle, showAll }),
+    [register, currentId, flipped, toggle, showAll]
+  );
 
   return (
     <section ref={sectionRef} className="my-6 rounded-2xl border-2 border-accent-200 bg-accent-50/60 p-3 sm:p-5" aria-label={title}>
-      <h3 className="text-lg font-extrabold text-warm-900">🃏 {title}</h3>
-
-      <div className="mt-2 flex items-baseline justify-between gap-2 text-sm text-warm-700" aria-live="polite">
-        <span>{order.length === 0 ? " " : done ? "Paquet terminé" : `Carte ${pos + 1} sur ${order.length}${queue ? " (à revoir)" : ""}`}</span>
-        <span>
-          ✅ {acquis} maîtrisée{acquis > 1 ? "s" : ""}
-          {revoir.length > 0 && ` · 🔁 ${revoir.length} à revoir`}
-        </span>
-      </div>
-      <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white" aria-hidden>
-        <div
-          className="h-full rounded-full bg-accent-500 transition-[width] duration-300"
-          style={{ width: `${order.length ? (Math.min(pos, order.length) / order.length) * 100 : 0}%` }}
-        />
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-lg font-extrabold text-warm-900">🃏 {title}</h3>
+        <button
+          type="button"
+          onClick={() => setShowAll((v) => !v)}
+          aria-pressed={showAll}
+          className={`shrink-0 rounded-xl border-2 border-accent-300 bg-white px-3 py-1.5 text-sm font-semibold text-accent-800 hover:bg-accent-50 ${FOCUS}`}
+        >
+          {showAll ? "🃏 Revenir aux cartes" : "📋 Tout voir"}
+        </button>
       </div>
 
-      <div className="mt-3">
+      {!showAll && (
+        <>
+          <div className="mt-2 flex items-baseline justify-between gap-2 text-sm text-warm-700" aria-live="polite">
+            <span>{order.length === 0 ? " " : done ? "Paquet terminé" : `Carte ${pos + 1} sur ${order.length}${queue ? " (à revoir)" : ""}`}</span>
+            <span>
+              ✅ {acquis} maîtrisée{acquis > 1 ? "s" : ""}
+              {revoir.length > 0 && ` · 🔁 ${revoir.length} à revoir`}
+            </span>
+          </div>
+          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white" aria-hidden>
+            <div
+              className="h-full rounded-full bg-accent-500 transition-[width] duration-300"
+              style={{ width: `${order.length ? (Math.min(pos, order.length) / order.length) * 100 : 0}%` }}
+            />
+          </div>
+        </>
+      )}
+
+      {/* The cards keep the same place in the tree in both views, so the deck keeps its state. */}
+      <div
+        role={showAll ? "table" : undefined}
+        aria-label={showAll ? `${title} : tous les mots` : undefined}
+        className={showAll ? "mt-3 overflow-hidden rounded-xl border border-warm-200 bg-white" : "mt-3"}
+      >
+        {showAll && (
+          <div role="row" className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] bg-accent-100/70 text-sm font-bold text-warm-800">
+            <span role="columnheader" className="px-3 py-2">Mot</span>
+            <span role="columnheader" className="px-3 py-2">Définition</span>
+          </div>
+        )}
         <Ctx.Provider value={value}>{children}</Ctx.Provider>
 
-        {done && (
+        {!showAll && done && (
           <div
             ref={doneRef}
             tabIndex={-1}
@@ -128,7 +162,7 @@ export function Flashcards({ title = "Flashcards", children }: { title?: string;
         )}
       </div>
 
-      {!done && order.length > 0 && (
+      {!showAll && !done && order.length > 0 && (
         <>
           <button type="button" onClick={toggle} className={`${BTN} mt-3 w-full border-warm-300 bg-white text-warm-800 hover:bg-warm-50`}>
             {flipped ? "Masquer la définition" : "Voir la définition"}
@@ -168,7 +202,9 @@ export function Flashcards({ title = "Flashcards", children }: { title?: string;
       )}
 
       <p className="mt-2 text-xs text-warm-500">
-        Dis ta réponse (dans ta tête ou à voix haute) avant de retourner la carte. Rien n&apos;est enregistré : si tu quittes la page, le paquet recommence.
+        {showAll
+          ? "Pour te tester, cache la colonne « Définition » avec ta main. Rien n'est enregistré."
+          : <>Dis ta réponse (dans ta tête ou à voix haute) avant de retourner la carte. Rien n&apos;est enregistré : si tu quittes la page, le paquet recommence.</>}
       </p>
     </section>
   );
@@ -205,6 +241,21 @@ export function Flashcard({
             {extra.label} : {extra.text}
           </p>
         )}
+      </div>
+    );
+  }
+  if (deck.showAll) {
+    return (
+      <div role="row" className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] border-t border-warm-200 text-[15px] leading-snug">
+        <span role="cell" className="min-w-0 break-words bg-warm-50/60 px-3 py-2 font-bold text-warm-900">{recto}</span>
+        <div role="cell" className="min-w-0 px-3 py-2 text-warm-800 [&>p]:my-0">
+          {children}
+          {extra && (
+            <p className="mt-1 text-sm text-warm-600">
+              <span className="font-semibold">{extra.label} :</span> <InlineMarkdown text={extra.text} />
+            </p>
+          )}
+        </div>
       </div>
     );
   }
