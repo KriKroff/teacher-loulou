@@ -87,3 +87,15 @@ export function getAvailableSubjects(level: SchoolLevel): Subject[] {
 export function getRecentlyAdded(count: number = 5): Resource[] {
   return getAllResources().slice(0, count);
 }
+
+/** "Spécial Brevet" resources: by level, then fiche before quiz, newest first. */
+export function getBrevetResources(level?: SchoolLevel): Resource[] {
+  return allResources
+    .filter((r) => r.brevet && (!level || r.level === level))
+    .sort(
+      (a, b) =>
+        a.level.localeCompare(b.level) ||
+        Number(a.type === "quiz") - Number(b.type === "quiz") ||
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
+}

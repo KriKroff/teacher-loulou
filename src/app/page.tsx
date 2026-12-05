@@ -2,6 +2,8 @@ import Link from "next/link";
 import { LevelGrid } from "@/components/home/LevelGrid";
 import { LatestResources } from "@/components/home/LatestResources";
 import { RecentlyViewed } from "@/components/home/RecentResources";
+import { BrevetHome } from "@/components/resources/BrevetSection";
+import { getBrevetResources } from "@/data/resources";
 
 export default function HomePage() {
   return (
@@ -36,6 +38,9 @@ export default function HomePage() {
 
       {/* Level grid */}
       <LevelGrid />
+
+      {/* Brevet revision fiches, by theme */}
+      <BrevetHome resources={getBrevetResources()} />
 
       {/* Latest added resources */}
       <LatestResources />

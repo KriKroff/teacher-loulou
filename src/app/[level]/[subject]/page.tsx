@@ -13,8 +13,10 @@ import {
   getResourcesByLevelAndSubject,
   getAvailableLevels,
   getAvailableSubjects,
+  getBrevetResources,
 } from "@/data/resources";
 import { ResourceCard } from "@/components/resources/ResourceCard";
+import { BrevetSubject } from "@/components/resources/BrevetSection";
 
 interface Props {
   params: Promise<{ level: string; subject: string }>;
@@ -53,9 +55,13 @@ export default async function SubjectPage({ params }: Props) {
     level as SchoolLevel,
     subject as Subject
   );
+  // "Spécial Brevet" resources get their own block above the chapters (listed once).
+  const brevetResources = getBrevetResources(level as SchoolLevel).filter(
+    (r) => r.subject === subject
+  );
 
   const subjectColor = SUBJECT_COLORS[subject as Subject] ?? "";
-  const grouped = groupByChapter(resources);
+  const grouped = groupByChapter(resources.filter((r) => !r.brevet));
 
   // Separate chapters from "autres"
   const chapterKeys = [...grouped.keys()]
@@ -93,6 +99,8 @@ export default async function SubjectPage({ params }: Props) {
           </div>
         </div>
       </div>
+
+      <BrevetSubject resources={brevetResources} />
 
       {resources.length === 0 ? (
         <div className="rounded-2xl border border-warm-200 bg-white/60 p-8 text-center">
@@ -153,7 +161,7 @@ export default async function SubjectPage({ params }: Props) {
         </div>
       ) : (
         <div className="space-y-3">
-          {resources.map((resource) => (
+          {resources.filter((r) => !r.brevet).map((resource) => (
             <ResourceCard key={resource.slug} resource={resource} />
           ))}
         </div>

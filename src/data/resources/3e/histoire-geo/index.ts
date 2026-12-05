@@ -3,8 +3,12 @@ import { militairesLevels } from "./quiz-1gm-militaires";
 import { civilsLevels } from "./quiz-1gm-civils";
 import { bilanLevels } from "./quiz-1gm-bilan";
 import { brevetLevels } from "./quiz-1gm-brevet";
+import { emcBrevetLevels } from "./quiz-emc-brevet";
+import { aireUrbaineBrevetLevels } from "./quiz-geo-aires-urbaines-brevet";
 
 const CHAPTER_1GM = "Hist - Thème 1 - Civils et militaires dans la Première Guerre mondiale";
+const CHAPTER_GEO_AU = "Géo - Thème 1 - Dynamiques territoriales : les aires urbaines";
+const CHAPTER_EMC = "EMC - La République, le vote, l'égalité";
 
 // Display order inside the chapter = newest first, so createdAt decreases along
 // the revision path: fiche 1 → quiz 1 → … → fiche Brevet → quiz Brevet.
@@ -142,6 +146,7 @@ export const resources: Resource[] = [
     createdAt: at(15),
     updatedAt: "2026-12-05T16:00:00Z",
     tags: ["brevet", "révision", "1914-1918", "fascisme", "fiche"],
+    brevet: "histoire",
     relatedResourceSlug: "histoire-1gm-brevet-quiz",
     mdxPath: "3e/histoire-geo/fiches/histoire-1gm-brevet-fiche.mdx",
   },
@@ -156,6 +161,7 @@ export const resources: Resource[] = [
     createdAt: at(10),
     updatedAt: "2026-12-03T12:00:00Z",
     tags: ["brevet", "révision", "quiz"],
+    brevet: "histoire",
     relatedResourceSlug: "histoire-1gm-brevet-fiche",
     quizData: {
       title: "Quiz Brevet — Première Guerre mondiale",
@@ -163,6 +169,84 @@ export const resources: Resource[] = [
       passingScore: 60,
       sessionSize: 10,
       levels: brevetLevels,
+    },
+  },
+
+  // ── Spécial Brevet : Géographie ────────────────────────────────────────────
+  {
+    slug: "geo-aires-urbaines-brevet-fiche",
+    title: "Fiche Brevet — Les aires urbaines",
+    description:
+      "L'essentiel en 5 phrases, le schéma de l'aire urbaine, la métropolisation (top 10 des aires), l'étalement urbain et les mobilités, le renouveau des centres-villes, les flashcards et un développement construit corrigé.",
+    type: "fiche",
+    level: "3e",
+    subject: "histoire-geo",
+    chapter: CHAPTER_GEO_AU,
+    createdAt: "2026-12-05T17:01:00Z",
+    updatedAt: "2026-12-05T17:01:00Z",
+    tags: ["brevet", "révision", "géographie", "aires urbaines", "fiche"],
+    brevet: "geographie",
+    relatedResourceSlug: "geo-aires-urbaines-brevet-quiz",
+    mdxPath: "3e/histoire-geo/fiches/geo-aires-urbaines-brevet-fiche.mdx",
+  },
+  {
+    slug: "geo-aires-urbaines-brevet-quiz",
+    title: "Quiz Brevet — Les aires urbaines",
+    description: "Les mots, le classement des aires, les causes et conséquences de l'étalement urbain, les photos et le développement construit.",
+    type: "quiz",
+    level: "3e",
+    subject: "histoire-geo",
+    chapter: CHAPTER_GEO_AU,
+    createdAt: "2026-12-05T17:00:00Z",
+    updatedAt: "2026-12-05T17:00:00Z",
+    tags: ["brevet", "révision", "géographie", "quiz"],
+    brevet: "geographie",
+    relatedResourceSlug: "geo-aires-urbaines-brevet-fiche",
+    quizData: {
+      title: "Les aires urbaines",
+      description: "Choisis ton niveau.",
+      passingScore: 60,
+      sessionSize: 10,
+      levels: aireUrbaineBrevetLevels,
+    },
+  },
+
+  // ── Spécial Brevet : EMC ───────────────────────────────────────────────────
+  {
+    slug: "emc-brevet-fiche",
+    title: "Fiche Brevet — République, vote, égalité",
+    description:
+      "Les valeurs et principes de la République, le droit de vote (dates, conditions, élections, direct ou indirect) et l'égalité femmes-hommes, en droit et dans les faits. Flashcards et questions corrigées.",
+    type: "fiche",
+    level: "3e",
+    subject: "histoire-geo",
+    chapter: CHAPTER_EMC,
+    createdAt: "2026-12-05T17:03:00Z",
+    updatedAt: "2026-12-05T17:03:00Z",
+    tags: ["brevet", "révision", "EMC", "République", "vote", "égalité", "fiche"],
+    brevet: "emc",
+    relatedResourceSlug: "emc-brevet-quiz",
+    mdxPath: "3e/histoire-geo/fiches/emc-brevet-fiche.mdx",
+  },
+  {
+    slug: "emc-brevet-quiz",
+    title: "Quiz Brevet — République, vote, égalité",
+    description: "La devise, les principes, les élections, les dates du vote et de l'égalité femmes-hommes, et des questions pour raisonner comme au brevet.",
+    type: "quiz",
+    level: "3e",
+    subject: "histoire-geo",
+    chapter: CHAPTER_EMC,
+    createdAt: "2026-12-05T17:02:00Z",
+    updatedAt: "2026-12-05T17:02:00Z",
+    tags: ["brevet", "révision", "EMC", "quiz"],
+    brevet: "emc",
+    relatedResourceSlug: "emc-brevet-fiche",
+    quizData: {
+      title: "EMC : République, vote, égalité",
+      description: "Choisis ton niveau.",
+      passingScore: 60,
+      sessionSize: 10,
+      levels: emcBrevetLevels,
     },
   },
 ];

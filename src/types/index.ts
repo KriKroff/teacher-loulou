@@ -46,7 +46,20 @@ export interface Resource {
   chapter?: string;
   /** Explicit cross-link to the related fiche/quiz for the same topic */
   relatedResourceSlug?: string;
+  /**
+   * "Spécial Brevet" resource: listed on the home page (fiches) and in a block above the
+   * chapters of its subject page (fiches + quiz), instead of inside its chapter.
+   */
+  brevet?: BrevetTheme;
 }
+
+export type BrevetTheme = "histoire" | "geographie" | "emc";
+
+export const BREVET_THEMES: { id: BrevetTheme; name: string; icon: string }[] = [
+  { id: "histoire", name: "Histoire", icon: "📜" },
+  { id: "geographie", name: "Géographie", icon: "🗺️" },
+  { id: "emc", name: "EMC", icon: "⚖️" },
+];
 
 export interface QuizLevel {
   id: string;

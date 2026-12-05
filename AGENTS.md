@@ -28,6 +28,8 @@ Learning website for French middle/high school students with dyslexia, dysphonia
 
 3. Run `npm run validate-resources` to verify.
 
+**Fiches / quiz « Spécial Brevet »**: add `brevet: "histoire" | "geographie" | "emc"` to the entry. The fiche is then listed on the home page (section « Révisions Brevet », by theme) and fiche + quiz appear in the « Spécial Brevet » block above the chapters of their subject page — and no longer inside their chapter (listed once). Keep them concise: l'essentiel en 5 phrases, short blocks, flashcards whose words are all defined in the fiche.
+
 Subjects: `anglais`, `espagnol`, `francais`, `histoire-geo`, `mathematiques`, `physique-chimie`, `svt`, `technologie`
 
 Levels: `4e` and `3e` (replace `4e` in paths/`level` accordingly). A new level folder must be imported in `src/data/resources/index.ts` and listed in `src/components/home/LevelGrid.tsx`.
@@ -96,7 +98,7 @@ All MDX fiches use these components from `src/components/fiche/`:
 | `<Glossaire>` | — | Vocabulary section container |
 | `<GlossaireItem>` | `term` (req) | Row inside `<Glossaire>` |
 | `<Details>` | `title?` | Collapsible "pour aller plus loin" block (closed by default) — leave blank lines around inner markdown |
-| `<Flashcards>` + `<Flashcard>` | `title?` / `recto` (req), `exemple?` / `precision?`, back = children | Paper-like flip cards (word in the middle, tap or « Voir la définition » to turn), « À revoir » / « Je connais », Précédente / Suivante, replay mistakes. Stable layout: buttons never move. Nothing saved (the UI says so) |
+| `<Flashcards>` + `<Flashcard>` | `title?` / `recto` (req), `exemple?` / `precision?`, back = children | Paper-like flip cards (word in the middle, tap or « Voir la définition » to turn), « À revoir » / « Je connais », Précédente / Suivante, replay mistakes, « Tout voir » = the whole deck as a word | definition list. Stable layout: buttons never move. Nothing saved (the UI says so) |
 | `<QuestionOuverte>` | `consigne` (req), `numero?`, `bareme?`, corrigé = children | Brevet-style question; the corrigé is folded under a « Voir le corrigé » button (always available, closed by default). The student answers on paper first |
 
 **Tables on phones:** every table (markdown or `<Tableau>`) goes through `ResponsiveTable`: compact cells, and when it is wider than the screen it scrolls sideways *inside its frame* with a hint, its first column stays pinned if it is a narrow header column, and a tall table also pins its header row. Tables stay tables (no card layout): for conjugations the grid is what matters. Keep tables ≤ 4 short columns when possible; check with `npm run check-tables` after a build.
