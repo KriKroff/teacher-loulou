@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BREVET_THEMES, LEVEL_NAMES, type Resource } from "@/types";
 
-/** Brevet resources grouped by theme (Histoire, Géographie, EMC), themes without resources skipped. */
+/** Brevet resources grouped by theme (Français, Histoire, Géographie, EMC), themes without resources skipped. */
 function byTheme(resources: Resource[]) {
   return BREVET_THEMES.map((theme) => ({
     ...theme,
@@ -10,6 +10,7 @@ function byTheme(resources: Resource[]) {
 }
 
 const THEME_COLORS: Record<string, string> = {
+  francais: "border-violet-200 bg-violet-50/70",
   histoire: "border-rose-200 bg-rose-50/70",
   geographie: "border-emerald-200 bg-emerald-50/70",
   emc: "border-blue-200 bg-blue-50/70",
@@ -26,7 +27,7 @@ export function BrevetHome({ resources }: { resources: Resource[] }) {
       <h2 id="brevet-home" className="mb-4 text-lg font-bold text-warm-800">
         🎓 Révisions Brevet
       </h2>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {themes.map((theme) => (
           <div key={theme.id} className={`rounded-2xl border p-3 ${THEME_COLORS[theme.id]}`}>
             <p className="mb-2 text-sm font-bold text-warm-700">

@@ -1,7 +1,7 @@
 /**
  * Minimal client for the public LanguageTool API (https://languagetool.org/http-api/),
  * used by the "expression-libre" quiz question to check a sentence written by
- * the student. Called from the browser; only the sentence is sent.
+ * the student (in English, or in French for the French quizzes). Called from the browser; only the sentence is sent.
  *
  * The public API is free but rate-limited (≈ 20 requests/min per IP) — callers
  * must always handle `{ ok: false }` and fall back to a local check.
@@ -44,6 +44,9 @@ const IGNORED_CATEGORIES = new Set([
   "TEXT_ANALYSIS",
   "AMERICAN_ENGLISH_STYLE",
   "BRITISH_ENGLISH",
+  // French categories
+  "CAT_TYPOGRAPHIE",
+  "CAT_ELEGANCE",
 ]);
 
 /** Individual rules ignored whatever their category. */
@@ -75,6 +78,11 @@ const CATEGORY_LABELS: Record<string, string> = {
   NONSTANDARD_PHRASES: "Expression",
   COMPOUNDING: "Mot composé",
   MISC: "À vérifier",
+  // French categories
+  AGREEMENT: "Accord",
+  CAT_GRAMMAIRE: "Grammaire",
+  CAT_HOMONYMES_PARONYMES: "Homophone",
+  CAT_REGLES_DE_BASE: "Règle de base",
 };
 
 export function categoryLabel(categoryId: string): string {
@@ -86,7 +94,12 @@ export function categoryLabel(categoryId: string): string {
  * @param knownWords words that must never be flagged as misspelled (names
  *   from the film, required words…), compared case-insensitively.
  */
-export function filterRelevantMatches(matches: LtMatch[], text: string, knownWords: string[] = []): LtMatch[] {
+export function filterRelevantMatches(
+  matches: LtMatch[],
+  text: string,
+  knownWords: string[] = [],
+  language: SentenceLanguage = "en"
+): LtMatch[] {
   const known = new Set(knownWords.map((w) => w.toLowerCase()));
   return matches.filter((m) => {
     if (!m || !m.rule || typeof m.offset !== "number" || typeof m.length !== "number") return false;
@@ -97,6 +110,7 @@ export function filterRelevantMatches(matches: LtMatch[], text: string, knownWor
     if (m.rule.category?.id === "TYPOS" || m.rule.issueType === "misspelling") {
       // Proper nouns of the lesson, required words…
       if (known.has(flagged.toLowerCase())) return false;
+      if (language !== "en") return true;
       // US spelling flagged in en-GB (color → colour): accepted everywhere else in the app
       const canonical = normalizeEnglish(flagged);
       if ((m.replacements ?? []).some((r) => normalizeEnglish(r.value) === canonical)) return false;
@@ -105,8 +119,16 @@ export function filterRelevantMatches(matches: LtMatch[], text: string, knownWor
   });
 }
 
-/** Sends `text` to LanguageTool (en-GB, French mother tongue). Never throws. */
-export async function checkEnglish(text: string, opts: { timeoutMs?: number; signal?: AbortSignal } = {}): Promise<LtResult> {
+export type SentenceLanguage = "en" | "fr";
+
+/**
+ * Sends `text` to LanguageTool. Never throws.
+ * English is checked as en-GB for a French speaker; French as fr.
+ */
+export async function checkSentence(
+  text: string,
+  opts: { language?: SentenceLanguage; timeoutMs?: number; signal?: AbortSignal } = {}
+): Promise<LtResult> {
   if (typeof navigator !== "undefined" && navigator.onLine === false) return { ok: false, reason: "offline" };
 
   const controller = new AbortController();
@@ -119,10 +141,11 @@ export async function checkEnglish(text: string, opts: { timeoutMs?: number; sig
   opts.signal?.addEventListener("abort", onOuterAbort);
 
   try {
+    const english = (opts.language ?? "en") === "en";
     const body = new URLSearchParams({
       text,
-      language: "en-GB",
-      motherTongue: "fr",
+      language: english ? "en-GB" : "fr",
+      ...(english ? { motherTongue: "fr" } : {}),
       level: "default",
       disabledCategories: "TYPOGRAPHY,PUNCTUATION,CASING,STYLE,REDUNDANCY",
     });
