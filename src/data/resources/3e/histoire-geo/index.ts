@@ -7,7 +7,7 @@ import { brevetLevels } from "./quiz-1gm-brevet";
 const CHAPTER_1GM = "Hist - Thème 1 - Civils et militaires dans la Première Guerre mondiale";
 
 // Display order inside the chapter = newest first, so createdAt decreases along
-// the revision path: fiche 1 → quiz 1 → … → fiche Brevet → quiz Brevet → page « tout en un ».
+// the revision path: fiche 1 → quiz 1 → … → fiche Brevet → quiz Brevet.
 const at = (minute: number) => `2026-12-02T12:${String(minute).padStart(2, "0")}:00Z`;
 
 export const resources: Resource[] = [
@@ -132,16 +132,16 @@ export const resources: Resource[] = [
   },
   {
     slug: "histoire-1gm-brevet-fiche",
-    title: "Fiche Brevet — La seule fiche à réviser",
+    title: "Fiche Brevet — 1re Guerre mondiale & Fascisme",
     description:
-      "Tout le chapitre en 6 blocs courts (Verdun, génocide des Arméniens…), 8 documents (cartes, photos, affiches), les mots et les dates du professeur, des flashcards, la méthode par consigne, le sujet du brevet 2025, 4 études courtes et une étude complète, avec corrigés à ouvrir après avoir répondu.",
+      "L'essentiel du chapitre en 7 blocs courts (1GM + montée du fascisme en Italie), les mots à connaître, des flashcards, la méthode express et le vrai sujet du brevet 2025 corrigé.",
     type: "fiche",
     level: "3e",
     subject: "histoire-geo",
     chapter: CHAPTER_1GM,
     createdAt: at(15),
-    updatedAt: "2026-12-03T12:00:00Z",
-    tags: ["brevet", "révision", "1914-1918", "fiche"],
+    updatedAt: "2026-12-05T16:00:00Z",
+    tags: ["brevet", "révision", "1914-1918", "fascisme", "fiche"],
     relatedResourceSlug: "histoire-1gm-brevet-quiz",
     mdxPath: "3e/histoire-geo/fiches/histoire-1gm-brevet-fiche.mdx",
   },
@@ -164,19 +164,5 @@ export const resources: Resource[] = [
       sessionSize: 10,
       levels: brevetLevels,
     },
-  },
-  {
-    slug: "histoire-1gm-tout-en-un",
-    title: "La fiche tout en un — 1914-1918",
-    description:
-      "Toute la Première Guerre mondiale sur une seule page illustrée (cartes, photo, affiche, frise, carte mentale), avec le sujet du brevet 2025 corrigé. S'ouvre en plein écran.",
-    type: "html",
-    level: "3e",
-    subject: "histoire-geo",
-    chapter: CHAPTER_1GM,
-    createdAt: at(5),
-    updatedAt: "2026-12-03T12:00:00Z",
-    tags: ["brevet", "tout en un", "1914-1918"],
-    htmlPath: "/pages/3e/histoire-1gm-tout-en-un.html",
   },
 ];
