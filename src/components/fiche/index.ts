@@ -9,6 +9,7 @@ export { Glossaire, GlossaireItem } from "./Glossaire";
 export { Details } from "./Details";
 export { Flashcards, Flashcard } from "./Flashcards";
 export { QuestionOuverte } from "./QuestionOuverte";
+export { ChoixMethode, Carte, Redaction, Etapes, Etape } from "./Methode";
 export {
   StateChangesDiagram,
   CircuitComparisonDiagram,
@@ -61,6 +62,18 @@ export {
   CarteMentale1gmDiagram,
   MethodeDocumentDiagram,
 } from "./diagram/HistoireDiagrams";
+export {
+  PythagoreTriangleDiagram,
+  ThalesConfigurationsDiagram,
+  FonctionMachineDiagram,
+  VitesseTriangleDiagram,
+  ProduitCroixDiagram,
+  FiguresPlanesTableau,
+  SolidesTableau,
+  BrevetCercleDiagram,
+  BrevetCourseDiagram,
+  BrevetVoitureGraphDiagram,
+} from "./diagram/MathsDiagrams";
 export { AireUrbaineDiagram, EtalementUrbainDiagram } from "./diagram/GeographieDiagrams";
 export { ConnectedDiagram, DiagramNode } from "./diagram/ConnectedDiagram";
 export { Frise } from "./diagram/Frise";

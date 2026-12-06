@@ -28,7 +28,7 @@ Learning website for French middle/high school students with dyslexia, dysphonia
 
 3. Run `npm run validate-resources` to verify.
 
-**Fiches / quiz « Spécial Brevet »**: add `brevet: "francais" | "histoire" | "geographie" | "emc"` to the entry (a new theme goes in `BREVET_THEMES`, `src/types/index.ts`, with a colour in `BrevetSection.tsx`). The fiche is then listed on the home page (section « Révisions Brevet », by theme) and fiche + quiz appear in the « Spécial Brevet » block above the chapters of their subject page — and no longer inside their chapter (listed once). Keep them concise: l'essentiel en 5 phrases, short blocks, flashcards whose words are all defined in the fiche.
+**Fiches / quiz « Spécial Brevet »**: add `brevet: "francais" | "mathematiques" | "histoire" | "geographie" | "emc"` to the entry (a new theme goes in `BREVET_THEMES`, `src/types/index.ts`, with a colour in `BrevetSection.tsx`). The fiche is then listed on the home page (section « Révisions Brevet », by theme) and fiche + quiz appear in the « Spécial Brevet » block above the chapters of their subject page — and no longer inside their chapter (listed once). Keep them concise: l'essentiel en 5 phrases, short blocks, flashcards whose words are all defined in the fiche.
 
 Subjects: `anglais`, `espagnol`, `francais`, `histoire-geo`, `mathematiques`, `physique-chimie`, `svt`, `technologie`
 
@@ -100,6 +100,9 @@ All MDX fiches use these components from `src/components/fiche/`:
 | `<Details>` | `title?` | Collapsible "pour aller plus loin" block (closed by default) — leave blank lines around inner markdown |
 | `<Flashcards>` + `<Flashcard>` | `title?` / `recto` (req), `exemple?` / `precision?`, back = children | Paper-like flip cards (word in the middle, tap or « Voir la définition » to turn), « À revoir » / « Je connais », Précédente / Suivante, replay mistakes, « Tout voir » = the whole deck as a word | definition list. Stable layout: buttons never move. Nothing saved (the UI says so) |
 | `<QuestionOuverte>` | `consigne` (req), `numero?`, `bareme?`, corrigé = children | Brevet-style question; the corrigé is folded under a « Voir le corrigé » button (always available, closed by default). The student answers on paper first |
+| `<ChoixMethode>` + `<Carte>` | — / `titre` (req), `color?` | Two side-by-side cards (one column on phones), e.g. « théorème / réciproque : lequel j'utilise ? ». The first bullet list of a card is shown as a ☐ check-list. Leave blank lines around inner markdown |
+| `<Redaction>` | `titre?` | « ✍️ Exemple rédigé » box: an answer written as on the copy (maths) |
+| `<Etapes>` + `<Etape>` | — / `op?` | Equation solved line by line; `op` (« on enlève 1 des deux côtés ») is written under the line |
 
 **Tables on phones:** every table (markdown or `<Tableau>`) goes through `ResponsiveTable`: compact cells, and when it is wider than the screen it scrolls sideways *inside its frame* with a hint, its first column stays pinned if it is a narrow header column, and a tall table also pins its header row. Tables stay tables (no card layout): for conjugations the grid is what matters. Keep tables ≤ 4 short columns when possible; check with `npm run check-tables` after a build.
 
@@ -111,7 +114,7 @@ Math: `$...$` inline, `$$...$$` block (KaTeX via remark-math + rehype-katex).
 
 ### Diagrams (schémas)
 
-Subject-specific inline diagrams, no props needed: legacy ones in `src/components/fiche/Diagrams.tsx`, new ones in `src/components/fiche/diagram/<Subject>Diagrams.tsx` — re-export from `fiche/index.ts`.
+Subject-specific inline diagrams, no props needed: legacy ones in `src/components/fiche/Diagrams.tsx`, new ones in `src/components/fiche/diagram/<Subject>Diagrams.tsx` — re-export from `fiche/index.ts`. Geometry figures (`MathsDiagrams.tsx`) use `GeoFigure`: SVG lines in a box of the same aspect ratio, point names as HTML labels placed in %; formula tables with drawings (`FiguresPlanesTableau`, `SolidesTableau`) render their formulas with KaTeX inside the component.
 
 **New diagrams are HTML-first** (skill `fiche-diagrams`): text in HTML (keeps its size, wraps), lines/arrows computed from the boxes. Primitives: `DiagramFrame`, `ConnectedDiagram` + `DiagramNode` (boxes and arrows), `Frise` (horizontal timeline; an event's optional `date` text, e.g. "28 juin 1914", replaces the year shown and allows decimal `year` positions). Never put body text in an SVG `viewBox` — it shrinks to 3–6 px on phones.
 

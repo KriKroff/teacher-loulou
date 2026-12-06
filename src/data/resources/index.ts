@@ -14,6 +14,7 @@ import { resources as svt3e } from "./3e/svt";
 import { resources as anglais3e } from "./3e/anglais";
 import { resources as technologie3e } from "./3e/technologie";
 import { resources as histoireGeo3e } from "./3e/histoire-geo";
+import { resources as mathematiques3e } from "./3e/mathematiques";
 
 // Master resource list
 const allResources: Resource[] = [
@@ -30,6 +31,7 @@ const allResources: Resource[] = [
   ...anglais3e,
   ...technologie3e,
   ...histoireGeo3e,
+  ...mathematiques3e,
 ];
 
 export function getAllResources(): Resource[] {
