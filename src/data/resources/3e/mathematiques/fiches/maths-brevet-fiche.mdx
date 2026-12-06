@@ -1,0 +1,709 @@
+# 🎓 Objectif brevet — Mathématiques
+
+*Les bases de géométrie, puis tout ce qu'on a vu en 3e jusqu'ici. Et, pour finir, les vrais sujets du brevet 2024 et 2025, corrigés.*
+
+<Retenir color="orange" title="Comment utiliser cette fiche">
+1. Une partie par jour, **pas tout d'un coup** : lis la partie, puis fais le **quiz**.
+2. Pour Pythagore et Thalès, apprends la **check-list** : elle dit *quand* utiliser le théorème.
+3. La veille : seulement les **flashcards** et la **check-list de la veille**.
+</Retenir>
+
+**Sommaire**
+
+- 📐 [Périmètres et aires](#bases) · 🧊 [Volumes](#volumes) · 📏 [Pythagore](#pythagore) · ⏳ [Thalès](#thales)
+- ➗ [Fractions](#fractions) · 🟰 [Équations et produit en croix](#equations) · 📊 [Proportionnalité](#proportionnalite) · 🚀 [Vitesses](#vitesses)
+- 📈 [Fonctions](#fonctions) · 🧮 [Développer et factoriser](#developper) · ✨ [Identités remarquables](#identites)
+- 🏆 [Les vrais sujets du brevet](#annales) · 🃏 [Flashcards](#flashcards) · ✅ [La veille](#veille)
+
+---
+
+<Section color="blue" emoji="📐" id="bases" title="Les bases : périmètres et aires" />
+
+Le **périmètre** = le tour de la figure (en cm). L'**aire** = la surface à l'intérieur (en cm²).
+
+<FiguresPlanesTableau />
+
+<Erreur title="Pièges">
+
+- Toujours **la même unité** partout avant de calculer (tout en cm, ou tout en m).
+- Aire → unité **au carré** : cm². Périmètre → unité simple : cm.
+- La hauteur est **perpendiculaire** à la base : ce n'est pas forcément un côté.
+- Cercle : on te donne souvent le **diamètre** → divise par 2 pour avoir le rayon.
+
+</Erreur>
+
+---
+
+<Section color="purple" emoji="🧊" id="volumes" title="Les volumes" />
+
+Le **volume** = la place à l'intérieur d'un solide (en cm³). En couleur : la **base**. En pointillés : les arêtes cachées et la **hauteur** $h$.
+
+<SolidesTableau />
+
+<Retenir color="purple">
+
+- Une **pointe** (pyramide, cône) → on **divise par 3**.
+- $1 \text{ dm}^3 = 1 \text{ L}$ et $1 \text{ cm}^3 = 1 \text{ mL}$.
+
+</Retenir>
+
+<Exemple title="Brevet 2025">
+Une pyramide a une base rectangulaire de 7 cm sur 4 cm et une hauteur de 12 cm.
+
+$$
+V = \frac{7 \times 4 \times 12}{3} = \frac{336}{3} = 112 \text{ cm}^3
+$$
+
+Le piège du QCM : 336 cm³ (on a oublié de diviser par 3).
+</Exemple>
+
+---
+
+<Section color="orange" emoji="📏" id="pythagore" title="Le théorème de Pythagore et sa réciproque" />
+
+Dans un triangle **rectangle**, l'**hypoténuse** est le côté le plus long, en face de l'angle droit.
+
+<Retenir color="orange" title="Le théorème">
+Si $ABC$ est rectangle en $A$, alors $BC^2 = AB^2 + AC^2$.
+</Retenir>
+
+<PythagoreTriangleDiagram />
+
+### ✅ Check-list : lequel j'utilise ?
+
+<ChoixMethode>
+<Carte color="orange" titre="Le théorème → calculer une longueur">
+
+- On **sait** que le triangle est rectangle (codage, énoncé).
+- On connaît **2 côtés**, on cherche le **3ᵉ**.
+
+<Redaction>
+
+$ABC$ rectangle en $A$, $AB = 6$ cm, $AC = 8$ cm.
+
+« Le triangle $ABC$ est rectangle en $A$, donc d'après le théorème de Pythagore : »
+
+$$
+BC^2 = AB^2 + AC^2
+$$
+
+$$
+BC^2 = 6^2 + 8^2 = 36 + 64 = 100
+$$
+
+$$
+BC = \sqrt{100} = 10 \text{ cm}
+$$
+
+</Redaction>
+
+⚠️ Ne pas oublier la **racine carrée** : $BC^2 = 100$ n'est pas la réponse.
+
+⚠️ On cherche un petit côté ? On **soustrait** : $AC^2 = BC^2 - AB^2$.
+
+</Carte>
+<Carte color="orange" titre="La réciproque → prouver qu'il est rectangle">
+
+- On connaît les **3 côtés**.
+- On **ne sait pas** s'il est rectangle (« *Le triangle est-il rectangle ?* »).
+
+<Redaction>
+
+$EFG$ avec $EF = 9$, $FG = 15$, $EG = 12$ (en cm). Le plus grand côté est $[FG]$.
+
+D'une part : $FG^2 = 15^2 = 225$.
+
+D'autre part : $EF^2 + EG^2 = 9^2 + 12^2 = 81 + 144 = 225$.
+
+« Comme $FG^2 = EF^2 + EG^2$, d'après la réciproque du théorème de Pythagore, $EFG$ est rectangle en $E$. »
+
+</Redaction>
+
+⚠️ On calcule **chaque côté à part**, puis on compare : on n'écrit pas $15^2 = 9^2 + 12^2$ dès le début.
+
+⚠️ Résultats différents → le triangle **n'est pas** rectangle.
+
+</Carte>
+</ChoixMethode>
+
+---
+
+<Section color="cyan" emoji="⏳" id="thales" title="Le théorème de Thalès et sa réciproque" />
+
+Deux droites se coupent en un point $A$. Deux autres droites, **parallèles**, les traversent. Il y a **deux dessins possibles** :
+
+<ThalesConfigurationsDiagram />
+
+<Retenir color="cyan" title="Le théorème (le même pour les deux dessins)">
+Si $A$, $M$, $B$ sont alignés, $A$, $N$, $C$ sont alignés et $(MN) \parallel (BC)$, alors :
+
+$$
+\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}
+$$
+
+**En haut** : les côtés du petit triangle $AMN$. **En bas** : ceux du grand triangle $ABC$.
+</Retenir>
+
+### ✅ Check-list : lequel j'utilise ?
+
+<ChoixMethode>
+<Carte color="cyan" titre="Le théorème → calculer une longueur">
+
+- Deux droites **sécantes** en un point $A$.
+- On **sait** que $(MN) \parallel (BC)$, on cherche une **longueur**.
+
+<Redaction titre="Exemple rédigé (papillon)">
+
+$AM = 3$, $AB = 6$, $BC = 10$ (en cm). Calculer $MN$.
+
+« $A$, $M$, $B$ sont alignés, $A$, $N$, $C$ aussi, et $(MN) \parallel (BC)$, donc d'après le théorème de Thalès : »
+
+$$
+\frac{AM}{AB} = \frac{MN}{BC} \;\text{ donc }\; \frac{3}{6} = \frac{MN}{10}
+$$
+
+[Produit en croix](#produit-en-croix) : $MN = \dfrac{3 \times 10}{6} = 5$ cm.
+
+</Redaction>
+
+⚠️ Papillon : on part **toujours du point de croisement $A$**.
+
+⚠️ Chaque rapport = **petit triangle en haut**, grand triangle en bas.
+
+</Carte>
+<Carte color="cyan" titre="La réciproque → prouver que c'est parallèle">
+
+- On connaît les longueurs.
+- On **ne sait pas** si les droites sont parallèles.
+
+<Redaction>
+
+$AM = 3$, $AB = 6$, $AN = 4$, $AC = 8$ (en cm).
+
+D'une part : $\dfrac{AM}{AB} = \dfrac{3}{6} = 0{,}5$. D'autre part : $\dfrac{AN}{AC} = \dfrac{4}{8} = 0{,}5$.
+
+« Les rapports sont égaux et les points sont dans le même ordre, donc d'après la réciproque du théorème de Thalès, $(MN) \parallel (BC)$. »
+
+</Redaction>
+
+⚠️ Chaque rapport **à part**, puis on compare.
+
+⚠️ Rapports différents → les droites **ne sont pas** parallèles.
+
+</Carte>
+</ChoixMethode>
+
+---
+
+<Section color="green" emoji="➗" id="fractions" title="Calculer avec des fractions" />
+
+| Opération | Technique | Exemple |
+|---|---|---|
+| **+ et −** | même **dénominateur** d'abord, puis on additionne les numérateurs | $\dfrac{1}{3} + \dfrac{1}{4} = \dfrac{4}{12} + \dfrac{3}{12} = \dfrac{7}{12}$ |
+| **×** | haut × haut, bas × bas | $\dfrac{2}{3} \times \dfrac{5}{7} = \dfrac{10}{21}$ |
+| **÷** | on multiplie par l'**inverse** (on retourne la 2ᵉ) | $\dfrac{2}{3} \div \dfrac{4}{5} = \dfrac{2}{3} \times \dfrac{5}{4} = \dfrac{10}{12} = \dfrac{5}{6}$ |
+| **Simplifier** | diviser haut et bas par le même nombre | $\dfrac{10}{12} = \dfrac{10 \div 2}{12 \div 2} = \dfrac{5}{6}$ |
+
+<Erreur title="Pièges">
+
+- $\dfrac{1}{3} + \dfrac{1}{4} \neq \dfrac{2}{7}$ : on n'additionne **jamais** les dénominateurs.
+- Priorités : la **multiplication avant l'addition**. Dans $\dfrac{1}{2} + \dfrac{1}{2} \times \dfrac{2}{3}$, on fait d'abord le produit.
+- Un entier est une fraction : $3 = \dfrac{3}{1}$.
+
+</Erreur>
+
+---
+
+<Section color="cyan" emoji="🟰" id="equations" title="Résoudre une équation · le produit en croix" />
+
+Résoudre = trouver le nombre $x$ qui rend l'égalité vraie. On s'en sert pour les **antécédents**, Thalès, la proportionnalité…
+
+<Retenir color="cyan" title="La règle : une balance">
+On fait **la même opération des deux côtés** du signe $=$, pour laisser $x$ **tout seul**.
+
+On défait dans l'ordre inverse : d'abord les $+$ et les $-$, ensuite les $\times$ et les $\div$.
+</Retenir>
+
+<ChoixMethode>
+<Carte color="cyan" titre="Exemple 1 : 2x + 1 = 7">
+
+<Etapes>
+<Etape op="on enlève 1 des deux côtés">$2x + 1 = 7$</Etape>
+<Etape>$2x + 1 - 1 = 7 - 1$</Etape>
+<Etape op="on divise par 2 des deux côtés">$2x = 6$</Etape>
+<Etape>$x = \dfrac{6}{2} = 3$</Etape>
+</Etapes>
+
+Vérification : $2 \times 3 + 1 = 7$ ✔
+
+</Carte>
+<Carte color="cyan" titre="Exemple 2, avec une fraction : (2/3)x − 1 = 3">
+
+<Etapes>
+<Etape op="on ajoute 1 des deux côtés">$\dfrac{2}{3}x - 1 = 3$</Etape>
+<Etape op="on multiplie par l'inverse 3/2">$\dfrac{2}{3}x = 4$</Etape>
+<Etape>$x = 4 \times \dfrac{3}{2} = \dfrac{12}{2} = 6$</Etape>
+</Etapes>
+
+Vérification : $\dfrac{2}{3} \times 6 - 1 = 4 - 1 = 3$ ✔
+
+</Carte>
+</ChoixMethode>
+
+⚠️ Ce qui « passe de l'autre côté » change d'opération : $+1$ devient $-1$, $\times 2$ devient $\div 2$.
+
+⚠️ Diviser par $\dfrac{2}{3}$ = multiplier par $\dfrac{3}{2}$.
+
+<div id="produit-en-croix" className="scroll-mt-20" />
+
+### Le produit en croix
+
+Quand **deux fractions sont égales** et qu'il manque un nombre (Thalès, proportionnalité, pourcentages) :
+
+<ProduitCroixDiagram />
+
+1. Repère l'**inconnue** $x$ : ici $\dfrac{3}{6} = \dfrac{x}{10}$.
+2. Multiplie les deux nombres de **l'autre diagonale** (en vert) : $3 \times 10 = 30$.
+3. Divise par le nombre **en face de $x$** (en orange) : $30 \div 6 = 5$.
+
+<Retenir color="green" title="En une ligne">
+$$
+x = \frac{3 \times 10}{6} = 5
+$$
+</Retenir>
+
+*Pourquoi ça marche : on multiplie les deux côtés par 10 (la balance) : $x = \dfrac{3}{6} \times 10$.*
+
+---
+
+<Section color="rose" emoji="📊" id="proportionnalite" title="La proportionnalité" />
+
+Deux grandeurs sont **proportionnelles** si on passe de l'une à l'autre en multipliant **toujours par le même nombre** : le **coefficient**.
+
+| Masse (kg) | 2 | 5 | 8 |
+|---|---|---|---|
+| **Prix (€)** | 6 | 15 | ? |
+
+- **Vérifier** : $6 \div 2 = 3$ et $15 \div 5 = 3$ → même quotient → proportionnel, coefficient $3$.
+- **Compléter** avec le coefficient : $8 \times 3 = 24$ €.
+- Ou avec le [produit en croix](#produit-en-croix) : $\dfrac{5}{15} = \dfrac{8}{?}$ donc $? = \dfrac{8 \times 15}{5} = 24$ €.
+
+<Retenir color="rose">
+Le graphique d'une situation proportionnelle est une **droite qui passe par l'origine** $(0\,;\,0)$.
+</Retenir>
+
+### Les pourcentages
+
+| Je veux… | Je multiplie par… | Exemple avec 350 € |
+|---|---|---|
+| prendre $20\,\%$ | $\dfrac{20}{100} = 0{,}2$ | $350 \times 0{,}2 = 70$ € |
+| augmenter de $20\,\%$ | $1 + 0{,}2 = 1{,}2$ | $350 \times 1{,}2 = 420$ € |
+| baisser de $20\,\%$ | $1 - 0{,}2 = 0{,}8$ | $350 \times 0{,}8 = 280$ € |
+| savoir quel % ça fait | partie ÷ total × 100 | $70 \div 350 \times 100 = 20\,\%$ |
+
+---
+
+<Section color="blue" emoji="🚀" id="vitesses" title="Les vitesses" />
+
+Une vitesse dit quelle **distance** on parcourt en une unité de **temps** (km/h = kilomètres en 1 heure).
+
+<Retenir color="blue" title="Une formule, trois façons de l'écrire">
+$$
+v = \frac{d}{t} \qquad d = v \times t \qquad t = \frac{d}{v}
+$$
+</Retenir>
+
+<VitesseTriangleDiagram />
+
+<Exemple>
+Une voiture fait 150 km en 1 h 30 min. 1 h 30 min $= 1{,}5$ h.
+
+$$
+v = \frac{150}{1{,}5} = 100 \text{ km/h}
+$$
+</Exemple>
+
+<Erreur title="Pièges">
+
+- 1 h 30 min, ce n'est **pas** 1,30 h, c'est **1,5 h**. 15 min $= 0{,}25$ h, 45 min $= 0{,}75$ h.
+- Des minutes en heures : on **divise par 60**. 20 min $= \dfrac{20}{60}$ h.
+- Les unités doivent aller ensemble : km avec h, m avec s.
+
+</Erreur>
+
+---
+
+<Section color="purple" emoji="📈" id="fonctions" title="Les fonctions : image et antécédent" />
+
+Une fonction $f$ est une **machine** : on met un nombre $x$, elle donne **un seul** nombre $f(x)$.
+
+<FonctionMachineDiagram />
+
+<Retenir color="purple" title="Une seule égalité, trois phrases">
+$f(3) = 7$ se lit :
+
+- « l'**image** de 3 par $f$ est 7 » ;
+- « 3 est **un antécédent** de 7 par $f$ » ;
+- « $f$ de 3 égale 7 ».
+</Retenir>
+
+<Astuce title="Pour ne pas confondre">
+**Image** = ce qui **sort** de la machine. **Antécédent** = ce qui est **entré avant** (anté = avant).
+
+Un nombre a **une seule image**, mais peut avoir **plusieurs antécédents** (ou aucun).
+</Astuce>
+
+### Trois façons de trouver
+
+| On a… | Image de 3 | Antécédent(s) de 7 |
+|---|---|---|
+| **une formule** $f(x) = 2x + 1$ | on **remplace** $x$ par 3 : $f(3) = 7$ | on **résout** $2x + 1 = 7$ → $x = 3$ ([méthode](#equations)) |
+| **un tableau** | on lit dans la ligne $f(x)$, sous le 3 | on cherche 7 dans la ligne $f(x)$, on lit au-dessus |
+| **une courbe** | on part de 3 sur l'axe **horizontal**, on monte jusqu'à la courbe, on lit à gauche | on part de 7 sur l'axe **vertical**, on va jusqu'à la courbe, on descend |
+
+---
+
+<Section color="amber" emoji="🧮" id="developper" title="Développer et factoriser" />
+
+<ChoixMethode>
+<Carte color="amber" titre="Développer = enlever les parenthèses">
+
+**Simple** : $k(a + b) = ka + kb$
+
+*Ex :* $3(x + 4) = 3x + 12$
+
+**Double** : $(a + b)(c + d) = ac + ad + bc + bd$
+
+*Ex :* $(x + 2)(x + 5) = x^2 + 5x + 2x + 10 = x^2 + 7x + 10$
+
+</Carte>
+<Carte color="amber" titre="Factoriser = remettre des parenthèses">
+
+On cherche le **facteur commun** et on le sort devant.
+
+*Ex :* $5x + 15 = 5 \times x + 5 \times 3 = 5(x + 3)$
+
+*Ex :* $x^2 + 4x = x \times x + x \times 4 = x(x + 4)$
+
+**Vérifier** : on redéveloppe, on doit retrouver le départ.
+
+</Carte>
+</ChoixMethode>
+
+<Retenir color="amber">
+Développer donne une **somme** (des +, des −). Factoriser donne un **produit** (des ×).
+</Retenir>
+
+<Erreur title="Pièges">
+
+- Le signe **moins** devant une parenthèse change tous les signes : $-(x - 3) = -x + 3$.
+- Double distributivité : **4 produits**. Dessine les flèches pour n'en oublier aucun.
+- Les signes se multiplient : dans $(x - 2)(x + 3)$, on a $-2 \times 3 = -6$.
+
+</Erreur>
+
+---
+
+<Section color="brown" emoji="✨" id="identites" title="Les identités remarquables" />
+
+Trois formules à connaître **par cœur**, dans les deux sens :
+
+<Retenir color="brown" title="Les 3 identités">
+$$
+(a + b)^2 = a^2 + 2ab + b^2
+$$
+
+$$
+(a - b)^2 = a^2 - 2ab + b^2
+$$
+
+$$
+(a + b)(a - b) = a^2 - b^2
+$$
+
+Lire de gauche à droite = **développer**. De droite à gauche = **factoriser**.
+</Retenir>
+
+<Exemple title="Exemples">
+
+- Développer : $(x + 3)^2 = x^2 + 2 \times x \times 3 + 3^2 = x^2 + 6x + 9$
+- Développer : $(2x - 1)^2 = 4x^2 - 4x + 1$
+- Factoriser : $x^2 - 25 = x^2 - 5^2 = (x + 5)(x - 5)$
+
+</Exemple>
+
+<Erreur title="Le piège n°1">
+$(a + b)^2 \neq a^2 + b^2$ : il manque le **double produit** $2ab$. Test : $(1 + 2)^2 = 9$, mais $1^2 + 2^2 = 5$.
+
+Et $(2x)^2 = 4x^2$ : le carré s'applique **aussi au 2**.
+</Erreur>
+
+---
+
+<Section color="orange" emoji="🏆" id="annales" title="Entraînement : les vrais sujets du brevet" />
+
+<Retenir color="orange" title="Comment s'entraîner">
+1. Réponds **sur une feuille**, en faisant des phrases.
+2. Ouvre le corrigé seulement après. Compare **la rédaction**, pas seulement le résultat.
+
+*Au brevet : 2 h, 100 points, calculatrice autorisée. Les questions sur ce qu'on n'a pas encore vu (probabilités, trigonométrie, statistiques) ont été retirées.*
+</Retenir>
+
+### 1. Le cercle — brevet 2024, exercice 3
+
+- $\mathcal{C}$ est un cercle de centre $O$ et de rayon 4,5 cm.
+- $[AB]$ est un diamètre ; $D$ est un point du cercle.
+- $B$, $E$, $A$ sont alignés ; $D$, $F$, $A$ aussi.
+- $(BD)$ et $(EF)$ sont parallèles.
+- $BD = 5{,}4$ cm ; $DA = 7{,}2$ cm ; $AE = 2{,}7$ cm.
+
+<BrevetCercleDiagram />
+
+<QuestionOuverte numero="1" consigne="Justifier que le diamètre [AB] mesure 9 cm.">
+Un diamètre mesure deux fois le rayon : $AB = 2 \times 4{,}5 = 9$ cm.
+</QuestionOuverte>
+
+<QuestionOuverte numero="2" consigne="Démontrer que le triangle ABD est rectangle en D.">
+On connaît les 3 côtés → **réciproque de Pythagore**. Le plus grand côté est $[AB]$.
+
+D'une part : $AB^2 = 9^2 = 81$. D'autre part : $BD^2 + DA^2 = 5{,}4^2 + 7{,}2^2 = 29{,}16 + 51{,}84 = 81$.
+
+Comme $AB^2 = BD^2 + DA^2$, d'après la réciproque du théorème de Pythagore, le triangle $ABD$ est rectangle en $D$.
+</QuestionOuverte>
+
+<QuestionOuverte numero="3" consigne="Calculer AF.">
+$B$, $E$, $A$ alignés ; $D$, $F$, $A$ alignés ; $(BD) \parallel (EF)$ → **théorème de Thalès** (triangles emboîtés, point commun $A$).
+
+$$
+\frac{AE}{AB} = \frac{AF}{AD} = \frac{EF}{BD} \;\text{ donc }\; \frac{2{,}7}{9} = \frac{AF}{7{,}2}
+$$
+
+$$
+AF = \frac{2{,}7 \times 7{,}2}{9} = 2{,}16 \text{ cm}
+$$
+</QuestionOuverte>
+
+<QuestionOuverte numero="4" consigne="a. Justifier que l'aire du triangle ABD est égale à 19,44 cm². b. Calculer l'aire du disque, arrondie au centième.">
+a. Le triangle est rectangle en $D$ : $[BD]$ et $[DA]$ sont la base et la hauteur. $\mathcal{A} = \dfrac{5{,}4 \times 7{,}2}{2} = 19{,}44$ cm².
+
+b. $\mathcal{A} = \pi \times 4{,}5^2 \approx 63{,}62$ cm².
+</QuestionOuverte>
+
+<QuestionOuverte numero="5" consigne="Quel pourcentage de l'aire du disque représente l'aire du triangle ABD ?">
+Partie ÷ total × 100 : $19{,}44 \div 63{,}62 \times 100 \approx 31\,\%$.
+</QuestionOuverte>
+
+### 2. La course à pied — brevet 2025, exercice 2
+
+Le parcours va de $A$ à $B$ en passant par $C$, $D$ et $E$.
+
+- $A$, $C$, $B$ sont alignés ; $A$, $D$, $E$ sont alignés.
+- $ADC$ est un triangle rectangle en $A$.
+- $AC = 480$ m ; $CB = 120$ m ; $AE = 250$ m ; $DE = 50$ m.
+
+<BrevetCourseDiagram />
+
+<QuestionOuverte numero="1" consigne="Justifier que AD = 200 m.">
+$D$ est sur $[AE]$ : $AD = AE - DE = 250 - 50 = 200$ m.
+</QuestionOuverte>
+
+<QuestionOuverte numero="2" consigne="Calculer la longueur CD.">
+$ADC$ est rectangle en $A$ et on cherche l'hypoténuse → **théorème de Pythagore**.
+
+$$
+CD^2 = AC^2 + AD^2 = 480^2 + 200^2 = 230\,400 + 40\,000 = 270\,400
+$$
+
+$$
+CD = \sqrt{270\,400} = 520 \text{ m}
+$$
+</QuestionOuverte>
+
+<QuestionOuverte numero="3" consigne="Les droites (CD) et (BE) sont-elles parallèles ?">
+On veut prouver un parallélisme → **réciproque de Thalès**. $AB = AC + CB = 480 + 120 = 600$ m.
+
+D'une part : $\dfrac{AC}{AB} = \dfrac{480}{600} = 0{,}8$. D'autre part : $\dfrac{AD}{AE} = \dfrac{200}{250} = 0{,}8$.
+
+Les rapports sont égaux et les points $A, C, B$ et $A, D, E$ sont dans le même ordre : d'après la réciproque du théorème de Thalès, $(CD) \parallel (BE)$.
+</QuestionOuverte>
+
+<QuestionOuverte numero="5" consigne="Le plus rapide des élèves nage 200 m en 5 min 30 s. Un poisson rouge nage à la vitesse de 5 km/h. Nage-t-il plus vite que l'élève le plus rapide ?">
+5 min 30 s $= 330$ s. En 1 h $= 3\,600$ s, l'élève nagerait $200 \times \dfrac{3\,600}{330} \approx 2\,182$ m, soit environ 2,2 km/h.
+
+$5 > 2{,}2$ : oui, le poisson rouge nage plus vite.
+</QuestionOuverte>
+
+### 3. Les programmes de calcul — brevet 2025, exercice 4
+
+<ChoixMethode>
+<Carte color="amber" titre="Programme de Zoé">
+
+1. Choisir un nombre
+2. Soustraire 4
+3. Multiplier par 2
+4. Ajouter 8
+
+</Carte>
+<Carte color="amber" titre="Programme de Fred (Scratch)">
+
+1. Demander un nombre
+2. résultat = réponse × 4
+3. résultat = résultat + 10
+4. résultat = résultat × 5
+5. Dire résultat
+
+</Carte>
+</ChoixMethode>
+
+<QuestionOuverte numero="1-2" consigne="Quel résultat obtient Zoé si elle choisit 10 ? Et si elle choisit −7 ?">
+$(10 - 4) \times 2 + 8 = 6 \times 2 + 8 = 20$.
+
+$(-7 - 4) \times 2 + 8 = -22 + 8 = -14$.
+</QuestionOuverte>
+
+<QuestionOuverte numero="3" consigne="Zoé prétend que, quel que soit le nombre choisi, le résultat est toujours le double du nombre de départ. A-t-elle raison ?">
+Avec un nombre $x$ : $(x - 4) \times 2 + 8 = 2x - 8 + 8 = 2x$ (distributivité). Oui, elle a raison.
+</QuestionOuverte>
+
+<QuestionOuverte numero="4" consigne="Démontrer que si le nombre de départ est x, le résultat obtenu avec le programme de Fred est 20x + 50.">
+$(4x + 10) \times 5 = 20x + 50$ (distributivité simple).
+</QuestionOuverte>
+
+<QuestionOuverte numero="5" consigne="Quel nombre faut-il choisir au départ pour obtenir 75 avec le programme de Fred ?">
+On résout $20x + 50 = 75$ : on enlève 50 des deux côtés, $20x = 25$, puis on divise par 20 : $x = \dfrac{25}{20} = 1{,}25$.
+</QuestionOuverte>
+
+### 4. Acheter ou louer une voiture — brevet 2025, exercice 5
+
+- **Achat** : 22 400 €, plus une assurance de 75 € par mois.
+- **Location** : 425 € par mois, assurance comprise.
+- $x$ = nombre de mois. Location : $g(x) = 425x$.
+
+<BrevetVoitureGraphDiagram />
+
+<QuestionOuverte numero="1" consigne="Montrer qu'avec l'option Achat, la dépense à la fin de la première année est de 23 300 €.">
+$22\,400 + 12 \times 75 = 22\,400 + 900 = 23\,300$ €.
+</QuestionOuverte>
+
+<QuestionOuverte numero="2" consigne="Après 36 mois, quelle économie le client réalise-t-il s'il choisit l'option Location ?">
+Achat : $22\,400 + 36 \times 75 = 25\,100$ €. Location : $36 \times 425 = 15\,300$ €.
+
+Économie : $25\,100 - 15\,300 = 9\,800$ €.
+</QuestionOuverte>
+
+<QuestionOuverte numero="4" consigne="Déterminer l'expression de f(x), la dépense pour l'option Achat.">
+$f(x) = 75x + 22\,400$.
+</QuestionOuverte>
+
+<QuestionOuverte numero="5" consigne="Par lecture graphique, à partir de combien de mois l'option Achat est-elle la plus avantageuse ?">
+Les droites se croisent à **64 mois**. Après, la droite $f$ (achat) est **en dessous** de $g$ : l'achat coûte moins cher à partir d'environ 64 mois.
+
+Vérification par le calcul : $425x = 75x + 22\,400$, donc $350x = 22\,400$ et $x = 64$.
+</QuestionOuverte>
+
+### 5. QCM — brevets 2024 et 2025
+
+*Une seule bonne réponse, pas de justification demandée.*
+
+<QuestionOuverte numero="1" consigne="Le prix de 3 melons est 8,40 €. Combien coûtent 5 melons ? A. 16,40 € · B. 42 € · C. 14 € · D. 10,40 €">
+**C** : $8{,}40 \div 3 = 2{,}80$ € le melon, et $2{,}80 \times 5 = 14$ €.
+</QuestionOuverte>
+
+<QuestionOuverte numero="2" consigne="Un article coûte 350 €. Son prix augmente de 20 %. Quel est son nouveau prix ? A. 420 € · B. 330 € · C. 370 € · D. 280 €">
+**A** : $350 \times 1{,}2 = 420$ €.
+</QuestionOuverte>
+
+<QuestionOuverte numero="3" consigne="Le triangle ABC est rectangle en B, avec AB = 6 cm, BC = 4,5 cm et AC = 7,5 cm. Quelle est son aire ? A. 27 cm² · B. 13,5 cm² · C. 18 cm² · D. 9 cm²">
+**B** : les côtés de l'angle droit sont $[AB]$ et $[BC]$ : $\dfrac{6 \times 4{,}5}{2} = 13{,}5$ cm². Le piège : 27 cm² (oubli du « ÷ 2 »).
+</QuestionOuverte>
+
+<QuestionOuverte numero="4" consigne="Quelle est la forme développée et réduite de (2x + 3)(x − 4) ? A. 2x² − 5x − 12 · B. 2x² − 11x − 12 · C. 2x² − 12 · D. 3x − 1">
+**A** : $2x^2 - 8x + 3x - 12 = 2x^2 - 5x - 12$.
+</QuestionOuverte>
+
+<QuestionOuverte numero="5" consigne="On considère la fonction f définie par f(x) = 3x − 2. Quelle est l'image de −4 ? A. −14 · B. −10 · C. −3">
+**A** : $f(-4) = 3 \times (-4) - 2 = -12 - 2 = -14$.
+</QuestionOuverte>
+
+<QuestionOuverte numero="6" consigne="La droite qui représente f passe par les points (0 ; 3), (1 ; 1) et (3 ; −3). Quel est l'antécédent de 3 par f ? A. 3 · B. −3 · C. 0">
+**C** : on part de 3 sur l'axe **vertical**, on lit 0 en bas. Le piège : −3 est l'**image** de 3, pas son antécédent.
+</QuestionOuverte>
+
+### 6. Pour finir : exercices type brevet
+
+*Il n'y a pas d'exercice récent sur le papillon ou les identités remarquables : ces trois-là sont écrits sur le modèle du brevet.*
+
+<QuestionOuverte numero="1" consigne="Thalès papillon. Les droites (BM) et (CN) se coupent en A, et (MN) // (BC). AM = 4 cm, AB = 6 cm, AN = 5 cm et MN = 3 cm. Calculer AC et BC.">
+$A$, $M$, $B$ alignés ; $A$, $N$, $C$ alignés ; $(MN) \parallel (BC)$ → théorème de Thalès :
+
+$$
+\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC} \;\text{ donc }\; \frac{4}{6} = \frac{5}{AC} = \frac{3}{BC}
+$$
+
+$AC = \dfrac{5 \times 6}{4} = 7{,}5$ cm et $BC = \dfrac{3 \times 6}{4} = 4{,}5$ cm.
+</QuestionOuverte>
+
+<QuestionOuverte numero="2" consigne="Fractions. Calculer A = 2/3 + 1/6 × 4/5 et donner le résultat sous forme irréductible.">
+Multiplication d'abord : $\dfrac{1}{6} \times \dfrac{4}{5} = \dfrac{4}{30} = \dfrac{2}{15}$.
+
+Puis $\dfrac{2}{3} + \dfrac{2}{15} = \dfrac{10}{15} + \dfrac{2}{15} = \dfrac{12}{15} = \dfrac{4}{5}$.
+</QuestionOuverte>
+
+<QuestionOuverte numero="3" consigne="Identités remarquables. Développer (x − 5)², puis factoriser 9x² − 16.">
+$(x - 5)^2 = x^2 - 2 \times x \times 5 + 5^2 = x^2 - 10x + 25$.
+
+$9x^2 - 16 = (3x)^2 - 4^2 = (3x - 4)(3x + 4)$.
+</QuestionOuverte>
+
+*Sources : sujets du diplôme national du brevet, série générale, mathématiques, juin 2024 et 26 juin 2025 (France), ministère de l'Éducation nationale ; textes consultés sur pi.ac3j.fr (Fabrice Arnaud) et diffusés par l'APMEP. Figures redessinées et corrigés rédigés pour cette fiche.*
+
+---
+
+<Section color="purple" emoji="🃏" id="flashcards" title="Flashcards" />
+
+<Flashcards title="Géométrie">
+<Flashcard recto="Périmètre" exemple="Rectangle : 2 × (L + ℓ)">Le **tour** d'une figure. Unité : cm, m.</Flashcard>
+<Flashcard recto="Aire" exemple="Rectangle : L × ℓ">La **surface** à l'intérieur. Unité : cm², m².</Flashcard>
+<Flashcard recto="Aire du trapèze" exemple="B = 8, b = 4, h = 3 → (8 + 4) × 3 ÷ 2 = 18">(grande base + petite base) × hauteur **÷ 2**.</Flashcard>
+<Flashcard recto="Aire du losange" exemple="D = 6, d = 4 → 6 × 4 ÷ 2 = 12">grande diagonale × petite diagonale **÷ 2**.</Flashcard>
+<Flashcard recto="Cercle" exemple="r = 3 → périmètre ≈ 18,85 ; aire ≈ 28,27">Périmètre **2 × π × r** · aire du disque **π × r²**.</Flashcard>
+<Flashcard recto="Volume pyramide / cône" exemple="base 7 × 4, h = 12 → 336 ÷ 3 = 112 cm³">aire de la base × hauteur **÷ 3** : une **pointe** → ÷ 3.</Flashcard>
+<Flashcard recto="Volume boule" exemple="r = 3 → 4/3 × π × 27 ≈ 113 cm³">**4/3 × π × r³**</Flashcard>
+<Flashcard recto="Hypoténuse">Le côté le **plus long** du triangle rectangle, **en face de l'angle droit**.</Flashcard>
+<Flashcard recto="Théorème de Pythagore" exemple="AB = 6, AC = 8 → BC = 10">On **sait** que le triangle est rectangle → on **calcule** une longueur.</Flashcard>
+<Flashcard recto="Réciproque de Pythagore" exemple="9, 12, 15 : 225 = 81 + 144 → rectangle">On a les 3 côtés → on **prouve** qu'il est rectangle (ou pas).</Flashcard>
+<Flashcard recto="Thalès" exemple="AM/AB = AN/AC = MN/BC">Deux droites sécantes + deux **parallèles** → les rapports sont **égaux**.</Flashcard>
+<Flashcard recto="Configuration papillon">Thalès quand les deux triangles sont **de part et d'autre** du point de croisement.</Flashcard>
+</Flashcards>
+
+<Flashcards title="Calcul et fonctions">
+<Flashcard recto="Diviser par une fraction" exemple="2/3 ÷ 4/5 = 2/3 × 5/4">Multiplier par son **inverse**.</Flashcard>
+<Flashcard recto="Résoudre une équation" exemple="2x + 1 = 7 → 2x = 6 → x = 3">Faire **la même opération des deux côtés** pour laisser x tout seul.</Flashcard>
+<Flashcard recto="Produit en croix" exemple="3/6 = x/10 → x = 3 × 10 ÷ 6 = 5">On multiplie **en diagonale**, puis on divise par le nombre **en face de x**.</Flashcard>
+<Flashcard recto="Coefficient de proportionnalité" exemple="2 kg → 6 € : coefficient 3">Le nombre par lequel on **multiplie toujours**.</Flashcard>
+<Flashcard recto="Augmenter de 20 %" exemple="350 × 1,2 = 420 €">Multiplier par **1,2**. Baisser de 20 % : multiplier par **0,8**.</Flashcard>
+<Flashcard recto="Vitesse" exemple="150 km en 1,5 h → 100 km/h">**v = d ÷ t** · d = v × t · t = d ÷ v</Flashcard>
+<Flashcard recto="1 h 30 min" exemple="45 min = 0,75 h">= **1,5 h** (pas 1,30 h).</Flashcard>
+<Flashcard recto="Image" exemple="f(3) = 7 → 7 est l'image de 3">Le nombre qui **sort** de la machine.</Flashcard>
+<Flashcard recto="Antécédent" exemple="f(3) = 7 → 3 est un antécédent de 7">Le nombre qui **entre** dans la machine.</Flashcard>
+<Flashcard recto="Développer" exemple="3(x + 4) = 3x + 12">Transformer un **produit** en **somme**.</Flashcard>
+<Flashcard recto="Factoriser" exemple="5x + 15 = 5(x + 3)">Transformer une **somme** en **produit**.</Flashcard>
+<Flashcard recto="(a + b)²" exemple="(x + 3)² = x² + 6x + 9">**a² + 2ab + b²**</Flashcard>
+<Flashcard recto="(a − b)²" exemple="(x − 5)² = x² − 10x + 25">**a² − 2ab + b²**</Flashcard>
+<Flashcard recto="(a + b)(a − b)" exemple="x² − 25 = (x + 5)(x − 5)">**a² − b²**</Flashcard>
+</Flashcards>
+
+---
+
+<Section color="green" emoji="✅" id="veille" title="La veille : les pièges à éviter" />
+
+- [ ] J'écris les **unités** (cm, cm², cm³) à chaque résultat.
+- [ ] Pythagore : je n'oublie pas la **racine carrée**.
+- [ ] Réciproques : je calcule **chaque côté séparément**, puis je compare.
+- [ ] Thalès papillon : je pars du **point de croisement**.
+- [ ] Une **pointe** (pyramide, cône) → je divise par 3.
+- [ ] Fractions : **même dénominateur** seulement pour + et −.
+- [ ] 1 h 30 min = **1,5 h**.
+- [ ] Image = **sortie**, antécédent = **entrée**.
+- [ ] $-( \dots )$ change **tous** les signes.
+- [ ] $(a + b)^2$ : je n'oublie pas le **$2ab$**.
