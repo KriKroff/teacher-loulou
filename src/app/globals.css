@@ -120,7 +120,7 @@ html[data-high-contrast="true"] .bg-warm-50 {
 }
 
 /* Syllable coloring — only applied when toggle is on.
-   Spans are emitted by lib/rehype-syllabify on every render so the toggle
+   Spans are emitted by lib/rehype-syllabify.mjs when the MDX is compiled so the toggle
    can switch instantly without re-rendering the MDX tree. */
 html[data-syllable-colors="true"] .dys-content .syllable-a {
   color: #1D4ED8;

@@ -47,7 +47,7 @@ Examples: `diagram/TechnologieDiagrams.tsx` (tree with 4 lineages, 2-lineage tre
 
 ## Mandatory loop
 
-1. Write the diagram (prefer a new `export function XxxDiagram()` in a subject file under `src/components/fiche/diagram/`, re-exported from `fiche/index.ts`).
+1. Write the diagram as `XxxDiagram.tsx` in the folder of its fiche (`src/data/resources/<level>/<subject>/fiches/<slug>/`) and import it in `fiche.mdx`. Only a diagram used by several fiches goes in `src/components/fiche/diagram/`, re-exported from `fiche/index.ts`. An interactive one is imported through `./widgets` (see AGENTS.md, « Making it dynamic »).
 2. `npm run build` then `npm run check-diagrams -- --only=<subject-or-slug> --shots=all`.
 3. Fix every reported issue, then **look** at the screenshots in `diagram-report/` (320, 390 and 1280 px at least) with the `diagram-review` skill checklist — the script cannot judge meaning or fidelity to the course.
 4. Repeat at most twice more; if something still looks off, tell the user what and why.

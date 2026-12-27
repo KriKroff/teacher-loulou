@@ -10,7 +10,7 @@ import { createContext, useCallback, useContext, useEffect, useId, useMemo, useR
  *     <Flashcard recto="Guerre totale" exemple="les munitionnettes">Guerre où **tous les moyens** sont mobilisés.</Flashcard>
  *   </Flashcards>
  *
- * Only string attributes are used (MDX expressions are stripped by next-mdx-remote).
+ * Content is given as children so the cards stay readable in the MDX source.
  * Each card registers itself with the deck (document order), so the back of a card can
  * hold any markdown.
  *

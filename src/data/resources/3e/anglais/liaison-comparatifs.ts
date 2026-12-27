@@ -16,7 +16,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-11-14T17:00:00Z",
     tags: ["anglais", "although", "whereas", "adverbes", "comparatifs", "fiche"],
     relatedResourceSlug: "anglais-liaison-comparatifs-quiz",
-    mdxPath: "3e/anglais/fiches/anglais-liaison-comparatifs-fiche.mdx",
   },
   {
     slug: "anglais-liaison-comparatifs-quiz",

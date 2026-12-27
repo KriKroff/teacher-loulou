@@ -2,12 +2,25 @@
 
 ## Project
 
-Learning website for French middle/high school students with dyslexia, dysphonia, or ADHD. Static Next.js app deployed to GitHub Pages. **Most work consists of adding new fiches and quizzes.**
+Learning website for French middle/high school students with dyslexia, dysphonia, or ADHD. Used by one student, Loulou, on Vercel (also deployed to GitHub Pages; not indexed). Static Next.js export.
+
+**The goal: the best possible revision fiches for her.** Whatever makes an idea easier to understand is welcome: animated explanations, things to manipulate, videos, real documents. **Most work consists of adding new fiches and quizzes.**
 
 ## Creating a Fiche
 
-1. Create `src/data/resources/4e/<subject>/fiches/<slug>.mdx`
-2. Register it in `src/data/resources/4e/<subject>/index.ts`:
+**Model to follow: `src/data/resources/3e/mathematiques/fiches/maths-pythagore-fiche/`.**
+
+1. Create a folder named after the slug. It holds everything that belongs to this fiche only:
+
+```text
+src/data/resources/<level>/<subject>/fiches/<slug>/
+  fiche.mdx           the text (or fiche.tsx for a fiche written fully in React — never both)
+  MonAnimation.tsx    an interactive component ("use client")
+  widgets.tsx         loads the interactive components on demand (see below)
+  MonSchema.tsx       a diagram without interaction: import it directly
+```
+
+2. Register it in `src/data/resources/<level>/<subject>/index.ts` (the folder is found from the slug, no path to give):
 
 ```ts
 {
@@ -22,11 +35,34 @@ Learning website for French middle/high school students with dyslexia, dysphonia
   updatedAt: "2026-04-26T12:00:00Z",
   tags: ["subjonctif", "conjugaison", "fiche"],
   relatedResourceSlug: "francais-subjonctif-quiz",
-  mdxPath: "4e/francais/fiches/francais-subjonctif-fiche.mdx",
 }
 ```
 
-3. Run `npm run validate-resources` to verify.
+3. Run `npm run validate-resources`: it reports, with the line number, unknown components and colours, missing files and broken anchors.
+
+### Making it dynamic
+
+MDX is compiled like any component: `import`, `{…}` props, arrays and objects all work. For each hard idea of the chapter, ask « what would make her *see* it? » and pick:
+
+| The idea is… | Use |
+|---|---|
+| a reasoning or a process (theorem, method, reaction, chain of causes) | **`PasAPas`**: animated explanation, one idea per step, read aloud |
+| a relation between quantities or states | **a manipulation**: slider, before/after, build it yourself — a component written for this fiche |
+| a movement, a place, an archive, an experiment | **`<Video>`**: a short excerpt with one question to answer |
+| a fact, a word, a date | flashcards |
+
+- One or two strong interactive moments beat five small ones. An animation **replaces** the paragraph it explains; it is not added to it.
+- `PasAPas` (`import { PasAPas } from "@/components/fiche/PasAPas"`, inside a `"use client"` file): `etapes: { titre, texte, voix? }[]` plus any field of your own, and a function that draws the figure for the current step. Keep the elements mounted and change opacity/position: CSS transitions do the animation. 1–2 short sentences per step, 4–6 steps. Give `voix` when `texte` has formulas or symbols (« 3 au carré », « A B »).
+- Steady layout: buttons never move between steps, and figure + buttons fit together on a phone screen. Reserve the space of what appears later.
+- **Interactive components are loaded on demand**, otherwise the JS of each fiche is sent with every page. `widgets.tsx` re-exports them and `fiche.mdx` imports from `./widgets` (`validate-resources` enforces it):
+
+```tsx
+"use client";
+import dynamic from "next/dynamic";
+export const MonAnimation = dynamic(() => import("./MonAnimation").then((m) => m.MonAnimation));
+```
+
+- Look at the result: `npm run build`, then screenshots at 360 px of **every step**, not only the last one.
 
 **Fiches / quiz « Spécial Brevet »**: add `brevet: "francais" | "mathematiques" | "histoire" | "geographie" | "emc"` to the entry (a new theme goes in `BREVET_THEMES`, `src/types/index.ts`, with a colour in `BrevetSection.tsx`). The fiche is then listed on the home page (section « Révisions Brevet », by theme) and fiche + quiz appear in the « Spécial Brevet » block above the chapters of their subject page — and no longer inside their chapter (listed once). Keep them concise: l'essentiel en 5 phrases, short blocks, flashcards whose words are all defined in the fiche.
 
@@ -77,11 +113,11 @@ Add an entry in the same `index.ts` with `type: "quiz"` and inline `quizData`:
 A self-contained page (its own design, images next to it) can be listed with the other resources:
 
 1. Put it in `public/pages/<level>/<slug>.html`, its images in `public/pages/<level>/<slug>-img/`, referenced as `<slug>-img/x.jpg` (one flat level, so relative paths work whether the page is opened as `…/<slug>` or `…/<slug>.html`). Its back link goes to the previous page (`history.back()` when coming from the site) with `href="../../"` (site home) as fallback — never a `.html` URL of the site: Vercel strips that extension.
-2. Register it with `type: "html"` and `htmlPath: "/pages/<level>/<slug>.html"` (no `mdxPath`). The card links to the page with `staticPageHref()` (basePath, and no `.html` in production: Vercel serves `x.html` at `…/x`; GitHub Pages accepts both); `npm run validate-resources` checks that the file exists.
+2. Register it with `type: "html"` and `htmlPath: "/pages/<level>/<slug>.html"` (no folder in `fiches/`). The card links to the page with `staticPageHref()` (basePath, and no `.html` in production: Vercel serves `x.html` at `…/x`; GitHub Pages accepts both); `npm run validate-resources` checks that the file exists.
 
 ## Fiche Primitives
 
-All MDX fiches use these components from `src/components/fiche/`:
+Available in every `fiche.mdx` without import, from `src/components/fiche/` (shared building blocks; what serves only one fiche goes in its folder):
 
 | Component | Props | Purpose |
 |-----------|-------|---------|
@@ -100,13 +136,12 @@ All MDX fiches use these components from `src/components/fiche/`:
 | `<Details>` | `title?` | Collapsible "pour aller plus loin" block (closed by default) — leave blank lines around inner markdown |
 | `<Flashcards>` + `<Flashcard>` | `title?` / `recto` (req), `exemple?` / `precision?`, back = children | Paper-like flip cards (word in the middle, tap or « Voir la définition » to turn), « À revoir » / « Je connais », Précédente / Suivante, replay mistakes, « Tout voir » = the whole deck as a word | definition list. Stable layout: buttons never move. Nothing saved (the UI says so) |
 | `<QuestionOuverte>` | `consigne` (req), `numero?`, `bareme?`, corrigé = children | Brevet-style question; the corrigé is folded under a « Voir le corrigé » button (always available, closed by default). The student answers on paper first |
+| `<Video>` | `titre` (req), `youtube` (video id) or `src` (file under `public/videos/`), `auteur?`, `debut?` / `fin?` (`"1:30"`), `question?`, answer = children | Video with one question to guide the watching and its folded answer. YouTube is only loaded when play is pressed. Prefer excerpts under 3 min; check that the video exists and can be embedded: `https://www.youtube.com/oembed?url=https://youtu.be/<id>&format=json` must answer 200 |
 | `<ChoixMethode>` + `<Carte>` | — / `titre` (req), `color?` | Two side-by-side cards (one column on phones), e.g. « théorème / réciproque : lequel j'utilise ? ». The first bullet list of a card is shown as a ☐ check-list. Leave blank lines around inner markdown |
 | `<Redaction>` | `titre?` | « ✍️ Exemple rédigé » box: an answer written as on the copy (maths) |
 | `<Etapes>` + `<Etape>` | — / `op?` | Equation solved line by line; `op` (« on enlève 1 des deux côtés ») is written under the line |
 
 **Tables on phones:** every table (markdown or `<Tableau>`) goes through `ResponsiveTable`: compact cells, and when it is wider than the screen it scrolls sideways *inside its frame* with a hint, its first column stays pinned if it is a narrow header column, and a tall table also pins its header row. Tables stay tables (no card layout): for conjugations the grid is what matters. Keep tables ≤ 4 short columns when possible; check with `npm run check-tables` after a build.
-
-**MDX props must be plain strings** (`title="…"`): next-mdx-remote strips every `{…}` expression, so `index={1}` or `items={[…]}` silently disappear. That is why `Flashcards` and `QuestionOuverte` take their content as children.
 
 Colors: `purple`, `blue`, `green`, `orange`, `cyan`, `brown`, `sand`, `rose`, `amber`
 
@@ -114,7 +149,7 @@ Math: `$...$` inline, `$$...$$` block (KaTeX via remark-math + rehype-katex).
 
 ### Diagrams (schémas)
 
-Subject-specific inline diagrams, no props needed: legacy ones in `src/components/fiche/Diagrams.tsx`, new ones in `src/components/fiche/diagram/<Subject>Diagrams.tsx` — re-export from `fiche/index.ts`. Geometry figures (`MathsDiagrams.tsx`) use `GeoFigure`: SVG lines in a box of the same aspect ratio, point names as HTML labels placed in %; formula tables with drawings (`FiguresPlanesTableau`, `SolidesTableau`) render their formulas with KaTeX inside the component.
+A new diagram used by one fiche goes **in the folder of that fiche**, imported by its `fiche.mdx`. Existing shared ones are in `src/components/fiche/Diagrams.tsx` and `src/components/fiche/diagram/<Subject>Diagrams.tsx` (re-exported from `fiche/index.ts`): add there only what several fiches use. Geometry figures (`MathsDiagrams.tsx`) use `GeoFigure`: SVG lines in a box of the same aspect ratio, point names as HTML labels placed in %; formula tables with drawings (`FiguresPlanesTableau`, `SolidesTableau`) render their formulas with KaTeX inside the component.
 
 **New diagrams are HTML-first** (skill `fiche-diagrams`): text in HTML (keeps its size, wraps), lines/arrows computed from the boxes. Primitives: `DiagramFrame`, `ConnectedDiagram` + `DiagramNode` (boxes and arrows), `Frise` (horizontal timeline; an event's optional `date` text, e.g. "28 juin 1914", replaces the year shown and allows decimal `year` positions). Never put body text in an SVG `viewBox` — it shrinks to 3–6 px on phones.
 
@@ -191,12 +226,15 @@ npm run dev                  # Dev server (http://localhost:3000)
 npm run validate-resources   # Validate all resources — run before committing
 npm run build                # Static build → out/ (runs validate-resources first)
 npm run lint                 # ESLint
+npm test                     # Unit tests (src/**/*.test.ts)
 npm run build-atlas          # Regenerate Atlas maps (public/atlas/)
 npm run check-diagrams       # Check fiche diagrams at 320→1280 px (after build) — see skill diagram-review
 npm run check-tables         # How fiche tables behave at 360/390 px (after build); --strict fails if a page scrolls sideways
 ```
 
 ## Gotchas
+
+**Never import `@/data/resources` in a `"use client"` file:** it holds every quiz of the site and would be sent to the browser. Read it in the page (server) and pass only what is shown as props.
 
 **Public asset paths:** `next/image` and `next/link` handle `basePath` automatically. For raw `<img>`, `<video>`, CSS backgrounds — use `assetPath()`:
 

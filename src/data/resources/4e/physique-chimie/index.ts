@@ -14,7 +14,6 @@ export const resources: Resource[] = [
     createdAt: "2026-04-04T12:00:00Z",
     updatedAt: "2026-04-04T12:00:00Z",
     tags: ["gaz", "masse", "matière", "composition de l'air", "pression", "déplacement d'eau", "fiche"],
-    mdxPath: "4e/physique-chimie/fiches/pc-masse-gaz-fiche.mdx",
     relatedResourceSlug: "pc-masse-gaz-quiz",
   },
 
@@ -427,7 +426,6 @@ export const resources: Resource[] = [
     createdAt: "2026-04-25T12:00:00Z",
     updatedAt: "2026-04-25T12:00:00Z",
     tags: ["électricité", "circuit", "intensité", "tension", "résistance", "loi d'Ohm", "série", "dérivation", "fiche"],
-    mdxPath: "4e/physique-chimie/fiches/pc-electricite-fiche.mdx",
     relatedResourceSlug: "pc-electricite-quiz",
   },
 
@@ -1088,7 +1086,6 @@ export const resources: Resource[] = [
     createdAt: "2026-04-25T12:00:00Z",
     updatedAt: "2026-04-25T12:00:00Z",
     tags: ["chimie", "molécules", "corps pur", "mélange", "états de la matière", "changements d'état", "transformation chimique", "réactifs", "produits", "fiche"],
-    mdxPath: "4e/physique-chimie/fiches/pc-chimie-molecules-fiche.mdx",
     relatedResourceSlug: "pc-chimie-molecules-quiz",
   },
 

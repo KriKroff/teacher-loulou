@@ -18,7 +18,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-10-31T10:00:00Z",
     tags: ["atome", "noyau", "électron", "proton", "neutron", "isotope", "élément chimique", "fiche"],
     relatedResourceSlug: "pc-atome-quiz",
-    mdxPath: "3e/physique-chimie/fiches/pc-atome-fiche.mdx",
   },
 
   // ─── CHAPITRE 1 — QUIZ ─────────────────────────────────────────────────────
@@ -624,7 +623,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-10-31T11:00:00Z",
     tags: ["ions", "cation", "anion", "électrons", "tests d'identification", "précipité", "fiche"],
     relatedResourceSlug: "pc-ions-quiz",
-    mdxPath: "3e/physique-chimie/fiches/pc-ions-fiche.mdx",
   },
 
   // ─── CHAPITRE 2 — QUIZ ─────────────────────────────────────────────────────

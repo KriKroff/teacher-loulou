@@ -1,8 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
-import fs from "node:fs/promises";
-import path from "node:path";
 import {
   LEVEL_NAMES,
   SUBJECT_NAMES,
@@ -10,10 +8,10 @@ import {
   type Subject,
 } from "@/types";
 import { getResourceBySlug, getAllResources, getRelatedResource } from "@/data/resources";
-import { MdxRenderer } from "@/components/content/MdxRenderer";
 import { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import { ResourceTracker } from "@/components/content/ResourceTracker";
 import { staticPageHref } from "@/lib/asset-path";
+import { loadFiche } from "@/lib/load-fiche";
 
 interface Props {
   params: Promise<{ level: string; subject: string; slug: string }>;
@@ -49,11 +47,6 @@ function FicheNavButton({ href }: { href: string }) {
   );
 }
 
-async function readMdxSource(mdxPath: string): Promise<string> {
-  const absolute = path.join(process.cwd(), "src/data/resources", mdxPath);
-  return fs.readFile(absolute, "utf-8");
-}
-
 export default async function ResourcePage({ params }: Props) {
   const { level, subject, slug } = await params;
   const resource = getResourceBySlug(
@@ -70,7 +63,6 @@ export default async function ResourcePage({ params }: Props) {
   const subjectName = SUBJECT_NAMES[resource.subject];
 
   const isFicheOrCours = resource.type === "cours" || resource.type === "fiche";
-  const isFicheOrCoursStandard = isFicheOrCours;
   const isQuiz = resource.type === "quiz";
   const relatedResource = getRelatedResource(resource);
   const quizHref = relatedResource && relatedResource.type === "quiz"
@@ -80,12 +72,7 @@ export default async function ResourcePage({ params }: Props) {
     ? `/${resource.level}/${resource.subject}/${relatedResource.slug}`
     : null;
 
-  let mdxSource: string | null = null;
-  if (resource.mdxPath) {
-    mdxSource = await readMdxSource(resource.mdxPath);
-  }
-
-  const hasMdxOrLegacyContent = mdxSource !== null;
+  const Fiche = isFicheOrCours ? await loadFiche(resource) : null;
 
   return (
     <div className="space-y-6">
@@ -108,26 +95,28 @@ export default async function ResourcePage({ params }: Props) {
       <ResourceTracker resource={resource} />
 
       {/* Quiz nav button — top of fiche/cours */}
-      {isFicheOrCoursStandard && hasMdxOrLegacyContent && quizHref && (
+      {isFicheOrCours && quizHref && (
         <QuizNavButton href={quizHref} />
       )}
 
       {/* Fiche nav button — top of quiz */}
       {isQuiz && ficheHref && <FicheNavButton href={ficheHref} />}
 
-      {/* MDX content */}
-      {isFicheOrCoursStandard && mdxSource !== null && (
-        <MdxRenderer source={mdxSource} />
+      {/* Fiche content: fiche.mdx or fiche.tsx */}
+      {Fiche && (
+        <article className="dys-content py-1 sm:rounded-2xl sm:border sm:border-warm-200 sm:bg-white/80 sm:p-8">
+          <Fiche />
+        </article>
       )}
 
       {/* Quiz nav button — bottom of fiche/cours */}
-      {isFicheOrCoursStandard && hasMdxOrLegacyContent && quizHref && (
+      {isFicheOrCours && quizHref && (
         <QuizNavButton href={quizHref} />
       )}
 
       {resource.type === "quiz" && resource.quizData && (
         <Suspense fallback={null}>
-          <QuizPlayer resource={resource} />
+          <QuizPlayer resource={resource} ficheHref={ficheHref} />
         </Suspense>
       )}
 

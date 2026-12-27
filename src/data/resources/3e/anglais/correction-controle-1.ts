@@ -461,7 +461,6 @@ export const resources: Resource[] = [
     updatedAt: DATE,
     tags: ["correction", "contrôle", "manage", "succeed", "want someone to", "génitif", "fiche"],
     relatedResourceSlug: "anglais-correction-controle-1-quiz",
-    mdxPath: "3e/anglais/fiches/anglais-correction-controle-1-fiche.mdx",
   },
   {
     slug: "anglais-correction-controle-1-quiz",

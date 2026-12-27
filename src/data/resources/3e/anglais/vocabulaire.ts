@@ -677,7 +677,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-11-14T17:00:00Z",
     tags: ["vocabulaire", "faux amis", "weather", "phrasal verbs", "fiche"],
     relatedResourceSlug: "anglais-vocabulaire-quiz",
-    mdxPath: "3e/anglais/fiches/anglais-vocabulaire-fiche.mdx",
   },
   {
     slug: "anglais-vocabulaire-quiz",

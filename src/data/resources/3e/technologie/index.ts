@@ -25,7 +25,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-11-21T10:00:00Z",
     tags: ["OST", "famille", "lignée", "invention", "innovation", "rupture", "éclairage", "développement durable", "fiche"],
     relatedResourceSlug: "technologie-evolution-ost-quiz",
-    mdxPath: "3e/technologie/fiches/technologie-evolution-ost-fiche.mdx",
   },
 
   // ─── QUIZ ──────────────────────────────────────────────────────────────────

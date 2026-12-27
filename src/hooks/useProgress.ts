@@ -93,7 +93,8 @@ export function useProgress() {
       subject: Subject,
       quizLevelId: string,
       results: { questionId: string; correct: boolean }[],
-      finalScore: number
+      /** null = a single question played again: history only, no quiz score */
+      finalScore: number | null
     ) => {
       setProgressList((prev) => {
         const now = new Date().toISOString();
@@ -121,7 +122,7 @@ export function useProgress() {
           ...existingHistory,
           [quizLevelId]: updatedLevelHistory,
         };
-        const quizScores = [...(existing?.quizScores ?? []), finalScore];
+        const quizScores = [...(existing?.quizScores ?? []), ...(finalScore === null ? [] : [finalScore])];
 
         if (existing) {
           return prev.map((p) =>

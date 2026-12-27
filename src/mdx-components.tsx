@@ -1,10 +1,6 @@
-import { MDXRemote } from "next-mdx-remote/rsc";
-import remarkGfm from "remark-gfm";
-import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
+import type { MDXComponents } from "mdx/types";
 import * as ficheComponents from "@/components/fiche";
-import { rehypeSyllabify } from "@/lib/rehype-syllabify";
-import { ResponsiveTable } from "./ResponsiveTable";
+import { ResponsiveTable } from "@/components/content/ResponsiveTable";
 
 const markdownComponents = {
   h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
@@ -78,23 +74,7 @@ const markdownComponents = {
   ),
 };
 
-interface Props {
-  source: string;
-}
-
-export function MdxRenderer({ source }: Props) {
-  return (
-    <article className="dys-content py-1 sm:rounded-2xl sm:border sm:border-warm-200 sm:bg-white/80 sm:p-8">
-      <MDXRemote
-        source={source}
-        components={{ ...markdownComponents, ...ficheComponents }}
-        options={{
-          mdxOptions: {
-            remarkPlugins: [remarkGfm, remarkMath],
-            rehypePlugins: [rehypeKatex, rehypeSyllabify],
-          },
-        }}
-      />
-    </article>
-  );
+/** Components every fiche.mdx can use without importing them. */
+export function useMDXComponents(): MDXComponents {
+  return { ...markdownComponents, ...ficheComponents } as unknown as MDXComponents;
 }

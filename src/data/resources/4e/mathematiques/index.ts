@@ -17,7 +17,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-04-26T12:00:00Z",
     tags: ["géométrie", "pythagore", "thalès", "volume", "patron", "fiche", "EC"],
     relatedResourceSlug: "maths-ec-geometrie-quiz",
-    mdxPath: "4e/mathematiques/fiches/maths-ec-geometrie-fiche.mdx",
   },
   {
     slug: "maths-ec-geometrie-quiz",
@@ -538,7 +537,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-04-26T12:00:00Z",
     tags: ["algèbre", "fractions", "puissances", "écriture scientifique", "proportionnalité", "fiche", "EC"],
     relatedResourceSlug: "maths-ec-algebre-quiz",
-    mdxPath: "4e/mathematiques/fiches/maths-ec-algebre-fiche.mdx",
   },
   {
     slug: "maths-ec-algebre-quiz",

@@ -55,7 +55,7 @@ async function main() {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { chromium } = require("playwright") as typeof import("playwright");
   const pages = getAllResources()
-    .filter((r) => (r.type === "fiche" || r.type === "cours") && r.mdxPath)
+    .filter((r) => r.type === "fiche" || r.type === "cours")
     .map((r) => `${r.level}/${r.subject}/${r.slug}`)
     .filter((p) => !ONLY || p.includes(ONLY));
 

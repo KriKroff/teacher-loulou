@@ -1,0 +1,120 @@
+import { CarresPythagore, RectangleOuPas, RedactionGuidee } from "./widgets";
+
+# 📏 Le théorème de Pythagore
+
+*Regarde, essaie, puis entraîne-toi. Une partie à la fois : tu peux t'arrêter entre deux.*
+
+<Section color="orange" emoji="🧩" index={1} title="Comprendre l'idée" id="comprendre" />
+
+<CarresPythagore />
+
+<Retenir color="orange" title="Le théorème">
+
+Si $ABC$ est rectangle en $A$, alors $BC^2 = AB^2 + AC^2$.
+
+L'**hypoténuse** (le côté en face de l'angle droit) est toujours **seule** d'un côté.
+
+</Retenir>
+
+---
+
+<Section color="blue" emoji="✍️" index={2} title="Calculer un côté" id="calculer" />
+
+Tu sais que le triangle est **rectangle** et tu connais **2 côtés**. Lequel cherches-tu ?
+
+<RedactionGuidee />
+
+<Erreur title="Les 2 pièges">
+
+- Oublier la **racine carrée** : $BC^2 = 169$ n'est pas la réponse, c'est $BC = 13$ cm.
+- Additionner pour un petit côté : on **soustrait**. Un petit côté ne peut pas dépasser l'hypoténuse.
+
+</Erreur>
+
+<Video
+  youtube="M9sceJ8gzNc"
+  titre="Appliquer le théorème de Pythagore pour calculer une longueur"
+  auteur="Yvan Monka"
+  question="quelle phrase écrit-on avant l'égalité ?"
+>
+
+« Le triangle est **rectangle**, donc d'après le **théorème de Pythagore** : ». Sans elle, le calcul n'est pas justifié.
+
+</Video>
+
+---
+
+<Section color="green" emoji="📐" index={3} title="Est-il rectangle ?" id="reciproque" />
+
+Cette fois, tu connais les **3 côtés**, mais tu ne sais pas si le triangle est rectangle.
+
+<RectangleOuPas />
+
+<Redaction titre="Il est rectangle : la réciproque">
+
+$DEF$ avec $DE = 9$, $DF = 12$ et $EF = 15$ (en cm). Le plus grand côté est $[EF]$.
+
+D'une part : $EF^2 = 15^2 = 225$.
+
+D'autre part : $DE^2 + DF^2 = 81 + 144 = 225$.
+
+$EF^2 = DE^2 + DF^2$, donc d'après la **réciproque** du théorème de Pythagore, $DEF$ est rectangle en $D$.
+
+</Redaction>
+
+<Astuce title="Le bon réflexe">
+
+Calcule **chaque morceau à part**, puis compare. Si c'est différent, le triangle **n'est pas** rectangle.
+
+</Astuce>
+
+---
+
+<Section color="purple" emoji="💪" index={4} title="À toi" id="a-toi" />
+
+Fais l'exercice sur une feuille, puis ouvre le corrigé.
+
+<QuestionOuverte numero="1" consigne="Une échelle de 5 m est posée contre un mur vertical. Son pied est à 1,4 m du mur. À quelle hauteur touche-t-elle le mur ?">
+
+Le mur est perpendiculaire au sol : le triangle est **rectangle**. L'échelle est l'**hypoténuse**.
+
+$5^2 = 1{,}4^2 + h^2$, donc $25 = 1{,}96 + h^2$.
+
+$h^2 = 25 - 1{,}96 = 23{,}04$, donc $h = \sqrt{23{,}04} = 4{,}8$ m.
+
+</QuestionOuverte>
+
+<QuestionOuverte numero="2" consigne="KLM a pour côtés KL = 7 cm, LM = 24 cm et KM = 25 cm. Est-il rectangle ?">
+
+Le plus grand côté est $[KM]$ : $KM^2 = 25^2 = 625$.
+
+$KL^2 + LM^2 = 49 + 576 = 625$.
+
+C'est égal : d'après la **réciproque**, $KLM$ est rectangle en $L$ (le point qui n'est pas sur le grand côté).
+
+</QuestionOuverte>
+
+<QuestionOuverte numero="3" consigne="Tu montes une étagère : 30 cm sur le mur, 40 cm sur la planche, et 51 cm entre les deux bouts. L'angle est-il droit ?">
+
+$51^2 = 2601$ et $30^2 + 40^2 = 900 + 1600 = 2500$.
+
+Ce n'est **pas égal** : l'angle n'est pas droit. Il faudrait exactement 50 cm.
+
+</QuestionOuverte>
+
+---
+
+<Section color="amber" emoji="🃏" index={5} title="Flashcards" id="flashcards" />
+
+<Flashcards title="Pythagore">
+<Flashcard recto="Hypoténuse">Le côté **en face de l'angle droit**. C'est toujours le **plus long**.</Flashcard>
+<Flashcard recto="Théorème de Pythagore" precision="Il faut savoir que le triangle est rectangle.">Si le triangle est rectangle, **hypoténuse² = petit côté² + autre petit côté²**.</Flashcard>
+<Flashcard recto="À quoi sert le théorème ?">À **calculer une longueur** dans un triangle rectangle.</Flashcard>
+<Flashcard recto="À quoi sert la réciproque ?">À **prouver** qu'un triangle est rectangle quand on connaît ses **3 côtés**.</Flashcard>
+<Flashcard recto="Je cherche l'hypoténuse" exemple="√(5² + 12²) = 13">J'**additionne** les carrés, puis je prends la racine carrée.</Flashcard>
+<Flashcard recto="Je cherche un petit côté" exemple="√(10² − 6²) = 8">Je **soustrais** les carrés, puis je prends la racine carrée.</Flashcard>
+<Flashcard recto="Le carré d'un nombre" exemple="7² = 7 × 7 = 49">Le nombre **multiplié par lui-même** (pas par 2 !).</Flashcard>
+<Flashcard recto="Racine carrée de 64" exemple="√64 = 8, car 8 × 8 = 64">Le nombre positif qui, **multiplié par lui-même**, donne 64.</Flashcard>
+<Flashcard recto="Les carrés sont différents" precision="« Est-il rectangle ? »">Le triangle **n'est pas** rectangle.</Flashcard>
+<Flashcard recto="Il est rectangle : en quel point ?" exemple="Grand côté [EF] dans DEF : rectangle en D">Au point qui **n'est pas** sur le plus grand côté.</Flashcard>
+</Flashcards>

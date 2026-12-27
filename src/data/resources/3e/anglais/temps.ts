@@ -16,7 +16,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-11-14T17:00:00Z",
     tags: ["temps", "présent simple", "prétérit", "present perfect", "conditionnel", "grammaire", "fiche"],
     relatedResourceSlug: "anglais-temps-quiz",
-    mdxPath: "3e/anglais/fiches/anglais-temps-fiche.mdx",
   },
   {
     slug: "anglais-temps-quiz",

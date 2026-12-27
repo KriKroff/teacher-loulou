@@ -28,7 +28,7 @@ import {
   type PlayMode,
   type SavedSession,
 } from "@/lib/atlas/progress";
-import { speak, useCanSpeak } from "@/lib/atlas/speech";
+import { speak, useCanSpeak } from "@/lib/speech";
 import { playCorrect, playIncorrect, playVictory } from "@/lib/sounds";
 import { vibrateCorrect, vibrateIncorrect } from "@/lib/haptics";
 import { cn } from "@/lib/utils";

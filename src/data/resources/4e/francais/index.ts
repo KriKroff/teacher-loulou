@@ -12,7 +12,6 @@ export const resources: Resource[] = [
     createdAt: "2026-03-28T10:00:00Z",
     updatedAt: "2026-03-28T10:00:00Z",
     tags: ["conjugaison", "présent", "verbes"],
-    mdxPath: "4e/francais/fiches/conjugaison-present-indicatif.mdx",
     relatedResourceSlug: "quiz-present-indicatif"
   },
   {
@@ -126,7 +125,6 @@ export const resources: Resource[] = [
     createdAt: "2026-03-27T14:00:00Z",
     updatedAt: "2026-03-27T14:00:00Z",
     tags: ["littérature", "figures de style", "fiche"],
-    mdxPath: "4e/francais/fiches/figures-de-style.mdx",
   },
 
   // ─── FICHE DE RÉVISION : L'IMPARFAIT ────────────────────────────────────────
@@ -142,7 +140,6 @@ export const resources: Resource[] = [
     createdAt: "2026-04-10T18:00:00Z",
     updatedAt: "2026-04-10T18:00:00Z",
     tags: ["conjugaison", "imparfait", "verbes", "fiche"],
-    mdxPath: "4e/francais/fiches/imparfait-indicatif.mdx",
     relatedResourceSlug: "imparfait-indicatif-quiz"
   },
 
@@ -1002,7 +999,6 @@ export const resources: Resource[] = [
     createdAt: "2026-04-26T12:00:00Z",
     updatedAt: "2026-04-26T12:00:00Z",
     tags: ["lecture", "compréhension", "rédaction", "procédés", "grammaire", "fiche"],
-    mdxPath: "4e/francais/fiches/comprendre-texte.mdx",
     relatedResourceSlug: "comprendre-texte-quiz",
   },
 

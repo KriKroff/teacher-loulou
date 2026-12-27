@@ -9,6 +9,7 @@ export { Glossaire, GlossaireItem } from "./Glossaire";
 export { Details } from "./Details";
 export { Flashcards, Flashcard } from "./Flashcards";
 export { QuestionOuverte } from "./QuestionOuverte";
+export { Video } from "./Video";
 export { ChoixMethode, Carte, Redaction, Etapes, Etape } from "./Methode";
 export {
   StateChangesDiagram,

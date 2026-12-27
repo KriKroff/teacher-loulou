@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import type { Resource, QuizLevel, QuizQuestion } from "@/types";
 import { useProgress } from "@/hooks/useProgress";
 import { selectQuizQuestions } from "@/lib/selectQuizQuestions";
-import { getRelatedResource } from "@/data/resources";
 import { QuizLevelSelect } from "./QuizLevelSelect";
 import { QuizIntro } from "./QuizIntro";
 import { QuizSession } from "./QuizSession";
@@ -15,7 +14,13 @@ type QuizState = "level-select" | "intro" | "playing" | "result";
 
 const LEVEL_ORDER = ["facile", "intermediaire", "expert"];
 
-export function QuizPlayer({ resource }: { resource: Resource }) {
+interface QuizPlayerProps {
+  resource: Resource;
+  /** Given by the page: importing the resource registry here would send every quiz to the browser. */
+  ficheHref: string | null;
+}
+
+export function QuizPlayer({ resource, ficheHref }: QuizPlayerProps) {
   const quiz = resource.quizData;
   const hasLevels = !!(quiz?.levels && quiz.levels.length > 0);
 
@@ -26,6 +31,8 @@ export function QuizPlayer({ resource }: { resource: Resource }) {
   const [selectedLevel, setSelectedLevel] = useState<QuizLevel | null>(null);
   const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>([]);
   const [finalScore, setFinalScore] = useState(0);
+  /** "Refaire" one question: no resume, and no score for the quiz */
+  const [isRetry, setIsRetry] = useState(false);
 
   // Handle ?retry=questionId — find the question across all levels and start a single-question session
   useEffect(() => {
@@ -47,19 +54,13 @@ export function QuizPlayer({ resource }: { resource: Resource }) {
     if (!found) return;
     setSelectedLevel(foundLevel);
     setSessionQuestions([found]);
+    setIsRetry(true);
     setState("playing");
   // Only run once on mount (searchParams is stable for static export)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!quiz) return null;
-
-  // Fiche link for navigation between quiz and fiche
-  const ficheResource = getRelatedResource(resource);
-  const ficheHref = ficheResource
-    && ficheResource.type === "fiche"
-    ? `/${resource.level}/${resource.subject}/${ficheResource.slug}`
-    : null;
 
   const questionsHref = `/${resource.level}/${resource.subject}/${resource.slug}/questions`;
 
@@ -68,6 +69,7 @@ export function QuizPlayer({ resource }: { resource: Resource }) {
     const history = progressData?.questionHistory?.[levelId] ?? [];
     const selected = selectQuizQuestions(questions, history, quiz.sessionSize ?? 10);
     setSessionQuestions(selected);
+    setIsRetry(false);
   };
 
   const handleSelectLevel = (level: QuizLevel) => {
@@ -83,17 +85,20 @@ export function QuizPlayer({ resource }: { resource: Resource }) {
     setState("playing");
   };
 
-  const handleSessionEnd = (score: number, results: { questionId: string; correct: boolean }[]) => {
-    const total = sessionQuestions.length;
+  // `played` can differ from sessionQuestions: a resumed session brings back its own questions
+  const handleSessionEnd = (score: number, results: { questionId: string; correct: boolean }[], played: QuizQuestion[]) => {
+    const total = played.length;
+    setSessionQuestions(played);
     const scorePct = total > 0 ? Math.round((score / total) * 100) : 0;
     const quizLevelId = selectedLevel?.id ?? "__root__";
-    recordQuizSession(resource.slug, resource.level, resource.subject, quizLevelId, results, scorePct);
+    recordQuizSession(resource.slug, resource.level, resource.subject, quizLevelId, results, isRetry ? null : scorePct);
     setFinalScore(score);
     setState("result");
   };
 
   const handleRestart = () => {
     setSessionQuestions([]);
+    setIsRetry(false);
     setFinalScore(0);
     if (hasLevels) {
       setState("level-select");
@@ -162,6 +167,8 @@ export function QuizPlayer({ resource }: { resource: Resource }) {
     <QuizSession
       quizId={resource.slug}
       questions={sessionQuestions}
+      pool={selectedLevel?.questions ?? quiz.questions ?? []}
+      resumable={!isRetry}
       selectedLevel={selectedLevel}
       onSessionEnd={handleSessionEnd}
     />

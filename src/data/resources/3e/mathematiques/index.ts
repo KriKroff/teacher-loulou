@@ -4,6 +4,19 @@ const CHAPTER = "Spécial Brevet — Mathématiques";
 
 export const resources: Resource[] = [
   {
+    slug: "maths-pythagore-fiche",
+    title: "Le théorème de Pythagore",
+    description:
+      "Une explication animée à écouter, le calcul d'un côté rédigé ligne par ligne, un triangle à manipuler pour la réciproque, une vidéo, 3 exercices corrigés et des flashcards.",
+    type: "fiche",
+    level: "3e",
+    subject: "mathematiques",
+    chapter: "Le théorème de Pythagore",
+    createdAt: "2026-12-27T12:00:00Z",
+    updatedAt: "2026-12-27T12:00:00Z",
+    tags: ["pythagore", "triangle rectangle", "réciproque", "racine carrée", "géométrie", "fiche"],
+  },
+  {
     slug: "maths-brevet-fiche",
     title: "Fiche Brevet — Géométrie, calcul et fonctions",
     description:
@@ -17,7 +30,6 @@ export const resources: Resource[] = [
     tags: ["brevet", "brevet blanc", "pythagore", "thalès", "fonctions", "calcul littéral", "identités remarquables", "fiche"],
     brevet: "mathematiques",
     relatedResourceSlug: "maths-brevet-quiz",
-    mdxPath: "3e/mathematiques/fiches/maths-brevet-fiche.mdx",
   },
   {
     slug: "maths-brevet-quiz",

@@ -18,7 +18,6 @@ export const resources: Resource[] = [
     updatedAt: DATE,
     tags: ["ferris bueller", "contrôle", "manage", "succeed", "want someone to", "although", "whereas", "fiche"],
     relatedResourceSlug: "anglais-controle-ferris-quiz",
-    mdxPath: "3e/anglais/fiches/anglais-controle-ferris-fiche.mdx",
   },
 
   // ── Quiz ───────────────────────────────────────────────────────────────────
