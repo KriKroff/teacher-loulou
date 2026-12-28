@@ -28,13 +28,11 @@ const CAS: { id: string; nom: string; enonce: string; etapes: Etape[] }[] = [
       {
         titre: "Je remplace",
         texte: "Je mets les longueurs, puis je calcule les **carrés** : 5² = 5 × 5.",
-        voix: "Je mets les longueurs, puis je calcule les carrés : 5 au carré, c'est 5 fois 5.",
         copie: "BC² = 5² + 12² = 25 + 144 = 169",
       },
       {
         titre: "Je prends la racine carrée",
         texte: "169, c'est BC **au carré**. Pour trouver BC, je tape √169 à la calculatrice.",
-        voix: "169, c'est B C au carré. Pour trouver B C, je tape racine carrée de 169 à la calculatrice.",
         copie: "BC = √169 = 13 cm",
       },
     ],
@@ -57,7 +55,6 @@ const CAS: { id: string; nom: string; enonce: string; etapes: Etape[] }[] = [
       {
         titre: "Je remplace",
         texte: "Je connais BC et AB. AC² reste **inconnu**.",
-        voix: "Je connais B C et A B. A C au carré reste inconnu.",
         copie: "10² = 6² + AC², donc 100 = 36 + AC²",
       },
       {

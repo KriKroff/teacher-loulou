@@ -10,7 +10,7 @@ import {
   type MapId,
 } from "@/data/atlas/countries";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
-import { speak, useCanSpeak } from "@/lib/speech";
+import { speak, useCanSpeak } from "@/lib/atlas/speech";
 import { cn } from "@/lib/utils";
 import { AtlasMap, MAP_COLORS } from "./AtlasMap";
 import { FullscreenShell, SidePanel } from "./FullscreenShell";

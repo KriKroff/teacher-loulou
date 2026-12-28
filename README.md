@@ -8,7 +8,7 @@ Né pour aider Loulou (4ème) à réviser, ouvert à tout·e élève qui en a be
 
 - **Adaptations DYS** : police OpenDyslexic, espacements ajustables, fond crème, syllabes colorées, règle de lecture
 - **Adaptations TDAH** : interface épurée, navigation prévisible, sessions courtes, gamification mesurée
-- **Fiches dynamiques** : explications animées et lues à voix haute, figures à manipuler, vidéos
+- **Fiches dynamiques** : explications animées pas à pas, figures à manipuler, vidéos
 - **Quiz intelligents** : 3 niveaux de difficulté, sélection adaptative qui priorise les questions ratées
 - **Mobile-first** : la majorité des élèves consultent depuis un smartphone
 - **Pas de compte** : tout est stocké localement dans le navigateur

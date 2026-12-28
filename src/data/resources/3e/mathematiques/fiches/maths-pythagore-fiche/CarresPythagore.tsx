@@ -15,12 +15,10 @@ const ETAPES: Etape[] = [
   {
     titre: "Un triangle rectangle",
     texte: "L'angle droit est en rouge, au point A. Le côté **en face** est le plus long : c'est l'**hypoténuse** [BC].",
-    voix: "L'angle droit est en rouge, au point A. Le côté en face est le plus long : c'est l'hypoténuse, B C.",
   },
   {
     titre: "Un carré sur chaque petit côté",
     texte: "AB mesure 3 cm, son carré a **9** cases. AC mesure 4 cm, son carré a **16** cases.",
-    voix: "A B mesure 3 centimètres, son carré a 9 cases. A C mesure 4 centimètres, son carré a 16 cases.",
     petits: true,
   },
   {
@@ -32,7 +30,6 @@ const ETAPES: Etape[] = [
   {
     titre: "Le secret",
     texte: "9 + 16 = 25. Les deux petits carrés **ensemble** ont la même aire que le grand : **AB² + AC² = BC²**.",
-    voix: "9 plus 16 égale 25. Les deux petits carrés ensemble ont la même aire que le grand : A B au carré, plus A C au carré, égale B C au carré.",
     petits: true,
     grand: true,
     somme: true,

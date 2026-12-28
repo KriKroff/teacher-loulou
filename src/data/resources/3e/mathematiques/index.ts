@@ -7,7 +7,7 @@ export const resources: Resource[] = [
     slug: "maths-pythagore-fiche",
     title: "Le théorème de Pythagore",
     description:
-      "Une explication animée à écouter, le calcul d'un côté rédigé ligne par ligne, un triangle à manipuler pour la réciproque, une vidéo, 3 exercices corrigés et des flashcards.",
+      "Une explication animée pas à pas, le calcul d'un côté rédigé ligne par ligne, un triangle à manipuler pour la réciproque, une vidéo, 3 exercices corrigés et des flashcards.",
     type: "fiche",
     level: "3e",
     subject: "mathematiques",

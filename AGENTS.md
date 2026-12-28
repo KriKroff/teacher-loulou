@@ -46,13 +46,13 @@ MDX is compiled like any component: `import`, `{…}` props, arrays and objects 
 
 | The idea is… | Use |
 |---|---|
-| a reasoning or a process (theorem, method, reaction, chain of causes) | **`PasAPas`**: animated explanation, one idea per step, read aloud |
+| a reasoning or a process (theorem, method, reaction, chain of causes) | **`PasAPas`**: animated explanation, one idea per step |
 | a relation between quantities or states | **a manipulation**: slider, before/after, build it yourself — a component written for this fiche |
 | a movement, a place, an archive, an experiment | **`<Video>`**: a short excerpt with one question to answer |
 | a fact, a word, a date | flashcards |
 
 - One or two strong interactive moments beat five small ones. An animation **replaces** the paragraph it explains; it is not added to it.
-- `PasAPas` (`import { PasAPas } from "@/components/fiche/PasAPas"`, inside a `"use client"` file): `etapes: { titre, texte, voix? }[]` plus any field of your own, and a function that draws the figure for the current step. Keep the elements mounted and change opacity/position: CSS transitions do the animation. 1–2 short sentences per step, 4–6 steps. Give `voix` when `texte` has formulas or symbols (« 3 au carré », « A B »).
+- `PasAPas` (`import { PasAPas } from "@/components/fiche/PasAPas"`, inside a `"use client"` file): `etapes: { titre, texte }[]` plus any field of your own, and a function that draws the figure for the current step. Keep the elements mounted and change opacity/position: CSS transitions do the animation. 1–2 short sentences per step, 4–6 steps. No « Écouter » button: she does not use read-aloud.
 - Steady layout: buttons never move between steps, and figure + buttons fit together on a phone screen. Reserve the space of what appears later.
 - **Interactive components are loaded on demand**, otherwise the JS of each fiche is sent with every page. `widgets.tsx` re-exports them and `fiche.mdx` imports from `./widgets` (`validate-resources` enforces it):
 
