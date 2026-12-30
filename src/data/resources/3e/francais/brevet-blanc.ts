@@ -28,7 +28,6 @@ export const resources: Resource[] = [
     tags: ["brevet", "brevet blanc", "grammaire", "conjugaison", "réécriture", "dictée", "rédaction", "fiche"],
     brevet: "francais",
     relatedResourceSlug: "francais-brevet-blanc-quiz",
-    mdxPath: "3e/francais/fiches/francais-brevet-blanc-fiche.mdx",
   },
   {
     slug: "francais-brevet-blanc-quiz",

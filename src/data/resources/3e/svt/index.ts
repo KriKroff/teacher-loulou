@@ -20,7 +20,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-10-31T14:00:00Z",
     tags: ["génétique", "hérédité", "chromosome", "gène", "allèle", "caryotype", "génome", "fiche"],
     relatedResourceSlug: "svt-caracteres-hereditaires-quiz",
-    mdxPath: "3e/svt/fiches/svt-caracteres-hereditaires-fiche.mdx",
   },
 
   // ─── CHAPITRE 1 — QUIZ ─────────────────────────────────────────────────────

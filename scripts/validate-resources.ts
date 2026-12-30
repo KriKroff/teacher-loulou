@@ -5,7 +5,8 @@
  *
  * Checks:
  *   - Every quiz resource has sessionSize === 10 (strict — fails build)
- *   - Every fiche/cours resource has mdxPath defined and the file exists (strict)
+ *   - Every fiche/cours has its folder fiches/<slug>/ with fiche.mdx or fiche.tsx (strict)
+ *   - fiche.mdx compiles, uses only known components, colours, images and links (strict)
  *   - Leveled quiz levels have ≥ 15 questions each (warning — does not fail build)
  *   - Flat quiz questions array has ≥ 15 questions (warning)
  *   - Language production types (traduction, construire-phrase,
@@ -24,6 +25,10 @@ const { parseTaggedText, tokenizeTaggedText } = require("../src/lib/tagged-text"
 const { ION_CHARGES } = require("../src/lib/ion") as typeof import("../src/lib/ion");
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { normalizeEnglish, chunkPresent, requiredWordPresent, countWords } = require("../src/lib/english-answer") as typeof import("../src/lib/english-answer");
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const ficheComponents = require("../src/components/fiche") as typeof import("../src/components/fiche");
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { COLOR_CLASSES } = require("../src/components/fiche/colors") as typeof import("../src/components/fiche/colors");
 
 /** Counts occurrences of each string (trimmed). */
 function multiset(items: string[]): Map<string, number> {
@@ -287,23 +292,34 @@ for (const r of resources) {
   }
 }
 
-// ── B. Fiche/cours audits ────────────────────────────────────────────────────
+// ── B. Fiche/cours folders ───────────────────────────────────────────────────
+
+/** fiches/<slug>/ holds fiche.mdx or fiche.tsx, and the fiche's own components. */
+const ficheDirs = new Set<string>();
+const mdxFiles: { where: string; file: string }[] = [];
 
 for (const r of resources) {
   if (r.type !== "fiche" && r.type !== "cours") continue;
-
-  // mdxPath must be defined (STRICT)
-  if (!r.mdxPath) {
-    error(`[${r.level}/${r.subject}/${r.slug}] mdxPath is missing`);
-    continue;
+  const where = `[${r.level}/${r.subject}/${r.slug}]`;
+  const dir = path.join(RESOURCES_DIR, r.level, r.subject, "fiches", r.slug);
+  ficheDirs.add(dir);
+  const mdx = path.join(dir, "fiche.mdx");
+  const hasMdx = fs.existsSync(mdx);
+  const hasTsx = fs.existsSync(path.join(dir, "fiche.tsx"));
+  if (hasMdx === hasTsx) {
+    error(`${where} ${hasMdx ? "has both fiche.mdx and fiche.tsx, keep one" : "no fiche.mdx or fiche.tsx"} in ${path.relative(ROOT, dir)}/`);
   }
+  if (hasMdx) mdxFiles.push({ where, file: mdx });
 
-  // mdxPath must point to an existing file (STRICT)
-  const mdxAbs = path.join(RESOURCES_DIR, r.mdxPath);
-  if (!fs.existsSync(mdxAbs)) {
-    error(`[${r.level}/${r.subject}/${r.slug}] mdxPath file not found: ${mdxAbs}`);
+  // An interactive component imported directly ends up in the JS of every fiche
+  const content = hasMdx ? mdx : path.join(dir, "fiche.tsx");
+  if (!hasMdx && !hasTsx) continue;
+  for (const [, name] of fs.readFileSync(content, "utf-8").matchAll(/from\s+["']\.\/([\w-]+)["']/g)) {
+    const source = path.join(dir, `${name}.tsx`);
+    if (name !== "widgets" && fs.existsSync(source) && /^\s*["']use client["']/.test(fs.readFileSync(source, "utf-8"))) {
+      error(`${where} imports the interactive component "./${name}" directly: export it from ./widgets.tsx with next/dynamic`);
+    }
   }
-
 }
 
 // ── B2. Standalone HTML pages (type "html") ──────────────────────────────────
@@ -324,31 +340,33 @@ for (const r of resources) {
   }
 }
 
-// ── C. MDX file existence pass (all .mdx under resources/) ───────────────────
-//  Catch orphaned .mdx files that are not referenced by any resource (informational only)
+// ── C. Orphans: a fiche folder (or a loose .mdx) that no resource uses ────────
 
-const allMdxFiles = fs
-  .readdirSync(RESOURCES_DIR, { recursive: true })
-  .filter((f) => typeof f === "string" && f.endsWith(".mdx")) as string[];
-
-const referencedMdxPaths = new Set(
-  resources.filter((r) => r.mdxPath).map((r) => r.mdxPath as string)
-);
-
-for (const mdxRelative of allMdxFiles) {
-  if (!referencedMdxPaths.has(mdxRelative)) {
-    warn(`Orphaned MDX file not referenced by any resource: ${mdxRelative}`);
+for (const f of fs.readdirSync(RESOURCES_DIR, { recursive: true }) as string[]) {
+  if (!/(\.mdx|[\\/]fiche\.tsx)$/.test(f)) continue;
+  if (!ficheDirs.has(path.dirname(path.join(RESOURCES_DIR, f))) || (f.endsWith(".mdx") && path.basename(f) !== "fiche.mdx")) {
+    warn(`Fiche file not used by any resource: ${f}`);
   }
 }
 
-// ── Summary ───────────────────────────────────────────────────────────────────
+// ── D. Content of each fiche.mdx, then summary ───────────────────────────────
 
-console.log("");
-if (hasError) {
-  console.error(`✗ Validation FAILED — fix the errors above before building.`);
-  process.exit(1);
-} else if (hasWarning) {
-  console.log(`⚠ Validation passed with warnings (see above). Check MIGRATION_NOTES.md for known TODOs.`);
-} else {
-  ok("Resources valid — all checks passed.");
+async function finish(): Promise<void> {
+  // .mts: the MDX compiler only exists as an ES module
+  const { checkFicheMdx } = await import("./check-fiche-mdx.mjs");
+  const vocabulary = { components: Object.keys(ficheComponents), colors: Object.keys(COLOR_CLASSES) };
+  const results = await Promise.all(mdxFiles.map(async ({ where, file }) => ({ where, problems: await checkFicheMdx(file, vocabulary) })));
+  for (const { where, problems } of results) for (const p of problems) error(`${where} fiche.mdx ${p}`);
+
+  console.log("");
+  if (hasError) {
+    console.error(`✗ Validation FAILED — fix the errors above before building.`);
+    process.exit(1);
+  } else if (hasWarning) {
+    console.log(`⚠ Validation passed with warnings (see above). Check MIGRATION_NOTES.md for known TODOs.`);
+  } else {
+    ok("Resources valid — all checks passed.");
+  }
 }
+
+void finish();

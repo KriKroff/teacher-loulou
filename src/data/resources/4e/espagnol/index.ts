@@ -13,7 +13,6 @@ export const resources: Resource[] = [
     createdAt: "2026-05-23T13:00:00Z",
     updatedAt: "2026-05-23T13:00:00Z",
     tags: ["espagnol", "futur", "futuro", "conjugaison", "fiche"],
-    mdxPath: "4e/espagnol/fiches/espagnol-futur-indicatif-fiche.mdx",
     relatedResourceSlug: "espagnol-futur-indicatif-quiz",
   },
   {
@@ -650,7 +649,6 @@ export const resources: Resource[] = [
     createdAt: "2026-04-10T18:00:00Z",
     updatedAt: "2026-04-10T19:30:00Z",
     tags: ["espagnol", "subjonctif", "subjuntivo", "conjugaison", "fiche"],
-    mdxPath: "4e/espagnol/fiches/espagnol-subjonctif-present-fiche.mdx",
     relatedResourceSlug: "espagnol-subjonctif-present-quiz"
   },
   {

@@ -13,7 +13,6 @@ export const resources: Resource[] = [
     createdAt: "2026-05-23T19:00:00Z",
     updatedAt: "2026-05-23T19:00:00Z",
     tags: ["anglais", "verbes irréguliers", "prétérit", "participe passé", "fiche"],
-    mdxPath: "4e/anglais/fiches/anglais-verbes-irreguliers-fiche.mdx",
     relatedResourceSlug: "anglais-verbes-irreguliers-quiz",
   },
   {

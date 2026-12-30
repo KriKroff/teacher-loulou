@@ -23,7 +23,6 @@ export const resources: Resource[] = [
       "idéologies",
       "fiche",
     ],
-    mdxPath: "4e/histoire-geo/fiches/histoire-revolution-industrielle-fiche.mdx",
   },
 
   // ─── QUIZ ──────────────────────────────────────────────────────────────────
@@ -806,7 +805,6 @@ export const resources: Resource[] = [
     createdAt: "2026-04-26T16:00:00Z",
     updatedAt: "2026-04-26T16:00:00Z",
     tags: ["urbanisation", "mondialisation", "métropole", "CBD", "paysages urbains", "fiche", "évaluation commune"],
-    mdxPath: "4e/histoire-geo/fiches/geo-ec-urbanisation-mondialisation-fiche.mdx",
     relatedResourceSlug: "ec-urbanisation-mondialisation-quiz",
   },
   {
@@ -1482,7 +1480,6 @@ export const resources: Resource[] = [
       "encyclopédie",
       "fiche",
     ],
-    mdxPath: "4e/histoire-geo/fiches/histoire-ec-lumieres-fiche.mdx",
   },
   {
     slug: "histoire-ec-lumieres-quiz",
@@ -2078,7 +2075,6 @@ export const resources: Resource[] = [
       "fiche",
       "XVIIIe siècle",
     ],
-    mdxPath: "4e/histoire-geo/fiches/histoire-ec-expansions-traite-fiche.mdx",
   },
   {
     slug: "histoire-ec-expansions-traite-quiz",
@@ -2603,7 +2599,6 @@ export const resources: Resource[] = [
       "fiche",
       "EC",
     ],
-    mdxPath: "4e/histoire-geo/fiches/histoire-ec-revolution-empire-fiche.mdx",
   },
   {
     slug: "histoire-ec-revolution-empire-quiz",
@@ -3184,7 +3179,6 @@ export const resources: Resource[] = [
       "EC",
       "fiche",
     ],
-    mdxPath: "4e/histoire-geo/fiches/histoire-ec-revolution-industrielle-fiche.mdx",
   },
   {
     slug: "histoire-ec-revolution-industrielle-quiz",
@@ -3585,7 +3579,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-04-26T17:40:00Z",
     tags: ["synthèse", "lumières", "révolution", "empire", "industrialisation", "frise", "fiche"],
     relatedResourceSlug: "histoire-ec-synthese-quiz",
-    mdxPath: "4e/histoire-geo/fiches/histoire-ec-synthese-fiche.mdx",
   },
   {
     slug: "histoire-ec-synthese-quiz",

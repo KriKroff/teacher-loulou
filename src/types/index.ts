@@ -36,8 +36,6 @@ export interface Resource {
   createdAt: string;
   updatedAt: string;
   tags: string[];
-  /** Path to .mdx file under src/data/, resolved at build time */
-  mdxPath?: string;
   quizData?: Quiz;
   videoUrl?: string;
   externalUrl?: string;

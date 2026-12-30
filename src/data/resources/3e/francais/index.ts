@@ -56,7 +56,6 @@ export const resources: Resource[] = [
       "fiche"
     ],
     relatedResourceSlug: "francais-dernier-jour-condamne-quiz",
-    mdxPath: "3e/francais/fiches/francais-dernier-jour-condamne-fiche.mdx"
   },
   {
     slug: "francais-dernier-jour-condamne-quiz",
@@ -881,7 +880,6 @@ export const resources: Resource[] = [
       "fiche"
     ],
     relatedResourceSlug: "francais-antigone-anouilh-quiz",
-    mdxPath: "3e/francais/fiches/francais-antigone-anouilh-fiche.mdx"
   },
   {
     slug: "francais-antigone-anouilh-quiz",
@@ -1845,7 +1843,6 @@ export const resources: Resource[] = [
       "fiche"
     ],
     relatedResourceSlug: "francais-depestre-salgado-quiz",
-    mdxPath: "3e/francais/fiches/francais-depestre-salgado-fiche.mdx"
   },
   {
     slug: "francais-depestre-salgado-quiz",
@@ -2724,7 +2721,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-10-11T12:00:00Z",
     tags: ["grammaire", "classes grammaticales", "nature des mots", "sens des mots", "connotation", "fiche"],
     relatedResourceSlug: "francais-classes-grammaticales-quiz",
-    mdxPath: "3e/francais/fiches/francais-classes-grammaticales-fiche.mdx",
   },
   {
     slug: "francais-classes-grammaticales-quiz",
@@ -3471,7 +3467,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-11-14T21:00:00Z",
     tags: ["étude de la langue", "grammaire", "conjugaison", "pronoms", "participe passé", "propositions", "accord sujet-verbe", "COD", "COI", "nature des mots", "fiche"],
     relatedResourceSlug: "francais-etude-langue-quiz",
-    mdxPath: "3e/francais/fiches/francais-etude-langue-fiche.mdx",
   },
   {
     slug: "francais-etude-langue-quiz",
@@ -4262,7 +4257,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-11-14T21:00:00Z",
     tags: ["lexique", "figures de style", "métaphore", "oxymore", "étude de la langue", "fiche"],
     relatedResourceSlug: "francais-figures-de-style-quiz",
-    mdxPath: "3e/francais/fiches/francais-figures-de-style-fiche.mdx",
   },
   {
     slug: "francais-figures-de-style-quiz",

@@ -28,7 +28,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-12-03T12:00:00Z",
     tags: ["1914-1918", "tranchées", "guerre de position", "alliances", "fiche"],
     relatedResourceSlug: "histoire-1gm-militaires-quiz",
-    mdxPath: "3e/histoire-geo/fiches/histoire-1gm-militaires-fiche.mdx",
   },
   {
     slug: "histoire-1gm-militaires-quiz",
@@ -63,7 +62,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-12-03T12:00:00Z",
     tags: ["guerre totale", "génocide des Arméniens", "révolution russe", "propagande", "fiche"],
     relatedResourceSlug: "histoire-1gm-civils-quiz",
-    mdxPath: "3e/histoire-geo/fiches/histoire-1gm-civils-fiche.mdx",
   },
   {
     slug: "histoire-1gm-civils-quiz",
@@ -98,7 +96,6 @@ export const resources: Resource[] = [
     updatedAt: "2026-12-03T12:00:00Z",
     tags: ["traité de Versailles", "SDN", "bilan", "fiche"],
     relatedResourceSlug: "histoire-1gm-bilan-quiz",
-    mdxPath: "3e/histoire-geo/fiches/histoire-1gm-bilan-fiche.mdx",
   },
   {
     slug: "histoire-1gm-bilan-quiz",
@@ -132,7 +129,6 @@ export const resources: Resource[] = [
     createdAt: at(20),
     updatedAt: at(20),
     tags: ["méthode", "analyse de documents", "brevet", "fiche"],
-    mdxPath: "3e/histoire-geo/fiches/histoire-1gm-methode-documents-fiche.mdx",
   },
   {
     slug: "histoire-1gm-brevet-fiche",
@@ -148,7 +144,6 @@ export const resources: Resource[] = [
     tags: ["brevet", "révision", "1914-1918", "fascisme", "fiche"],
     brevet: "histoire",
     relatedResourceSlug: "histoire-1gm-brevet-quiz",
-    mdxPath: "3e/histoire-geo/fiches/histoire-1gm-brevet-fiche.mdx",
   },
   {
     slug: "histoire-1gm-brevet-quiz",
@@ -187,7 +182,6 @@ export const resources: Resource[] = [
     tags: ["brevet", "révision", "géographie", "aires urbaines", "fiche"],
     brevet: "geographie",
     relatedResourceSlug: "geo-aires-urbaines-brevet-quiz",
-    mdxPath: "3e/histoire-geo/fiches/geo-aires-urbaines-brevet-fiche.mdx",
   },
   {
     slug: "geo-aires-urbaines-brevet-quiz",
@@ -226,7 +220,6 @@ export const resources: Resource[] = [
     tags: ["brevet", "révision", "EMC", "République", "vote", "égalité", "fiche"],
     brevet: "emc",
     relatedResourceSlug: "emc-brevet-quiz",
-    mdxPath: "3e/histoire-geo/fiches/emc-brevet-fiche.mdx",
   },
   {
     slug: "emc-brevet-quiz",

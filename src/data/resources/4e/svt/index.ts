@@ -14,7 +14,6 @@ export const resources: Resource[] = [
     createdAt: "2026-03-29T10:00:00Z",
     updatedAt: "2026-04-25T00:00:00Z",
     tags: ["puberté", "reproduction", "hormones", "cycle", "fiche"],
-    mdxPath: "4e/svt/fiches/svt-puberte-reproduction-fiche.mdx",
     relatedResourceSlug: "svt-puberte-quiz",
   },
 

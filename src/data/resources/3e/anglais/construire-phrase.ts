@@ -31,7 +31,6 @@ export const resources: Resource[] = [
     updatedAt: UPDATED,
     tags: ["grammaire", "manage to", "succeed in", "-ing", "want someone to", "génitif", "possessifs", "fiche"],
     relatedResourceSlug: "anglais-construire-phrase-quiz",
-    mdxPath: "3e/anglais/fiches/anglais-construire-phrase-fiche.mdx",
   },
 
   // ── Quiz ───────────────────────────────────────────────────────────────────

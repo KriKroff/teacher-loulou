@@ -8,14 +8,20 @@ import { QuestionPastilles } from "./QuestionPastilles";
 import { Streak } from "./Streak";
 import { SessionResumePrompt } from "./SessionResumePrompt";
 import { useQuizSession } from "@/hooks/useQuizSession";
+import { restoreSession } from "@/lib/restore-session";
 import { playCorrect, playIncorrect } from "@/lib/sounds";
 import { vibrateCorrect, vibrateIncorrect } from "@/lib/haptics";
 
 interface QuizSessionProps {
   quizId: string;
+  /** Questions drawn for a new session */
   questions: QuizQuestion[];
+  /** All the questions of the level, to rebuild an interrupted session */
+  pool: QuizQuestion[];
+  /** false for a single question played again: nothing to save or resume */
+  resumable: boolean;
   selectedLevel: QuizLevel | null;
-  onSessionEnd: (score: number, results: { questionId: string; correct: boolean }[]) => void;
+  onSessionEnd: (score: number, results: { questionId: string; correct: boolean }[], played: QuizQuestion[]) => void;
 }
 
 const LEVEL_BADGE: Record<string, string> = {
@@ -26,14 +32,15 @@ const LEVEL_BADGE: Record<string, string> = {
 
 type SessionPhase = "prompt" | "playing";
 
-export function QuizSession({ quizId, questions, selectedLevel, onSessionEnd }: QuizSessionProps) {
+export function QuizSession({ quizId, questions: newQuestions, pool, resumable, selectedLevel, onSessionEnd }: QuizSessionProps) {
   const levelId = selectedLevel?.id ?? "__root__";
   const { session: savedSession, save: saveSession, clear: clearSession } = useQuizSession(quizId, levelId);
 
   // Whether we're showing the resume prompt or actually playing
-  const [phase, setPhase] = useState<SessionPhase>(() =>
-    savedSession ? "prompt" : "playing"
-  );
+  const [restorable] = useState(() => (resumable ? restoreSession(savedSession, pool) : null));
+  const [phase, setPhase] = useState<SessionPhase>(restorable ? "prompt" : "playing");
+
+  const [questions, setQuestions] = useState(newQuestions);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showFeedback, setShowFeedback] = useState(false);
@@ -57,7 +64,7 @@ export function QuizSession({ quizId, questions, selectedLevel, onSessionEnd }: 
 
   // Save session after each answer
   useEffect(() => {
-    if (phase !== "playing" || questionResults.length === 0) return;
+    if (!resumable || phase !== "playing" || questionResults.length === 0) return;
     saveSession({
       questionIds: questions.map((q) => q.id),
       currentIndex,
@@ -81,16 +88,14 @@ export function QuizSession({ quizId, questions, selectedLevel, onSessionEnd }: 
   };
 
   const resumeSession = () => {
-    if (!savedSession) {
-      startFresh();
-      return;
-    }
-    // Restore state from saved session
-    setCurrentIndex(savedSession.currentIndex);
-    setScore(savedSession.score);
-    setQuestionResults(savedSession.answers);
-    scoreRef.current = savedSession.score;
-    resultsRef.current = savedSession.answers;
+    if (!restorable) return;
+    // Same questions, same answers: a new draw would not match the saved score
+    setQuestions(restorable.questions);
+    setCurrentIndex(restorable.nextIndex);
+    setScore(restorable.score);
+    setQuestionResults(restorable.answers);
+    scoreRef.current = restorable.score;
+    resultsRef.current = restorable.answers;
     setPhase("playing");
   };
 
@@ -126,12 +131,12 @@ export function QuizSession({ quizId, questions, selectedLevel, onSessionEnd }: 
     if (currentIndex < totalQuestions - 1) {
       setCurrentIndex((prev) => prev + 1);
     } else {
-      clearSession();
-      onSessionEnd(scoreRef.current, resultsRef.current);
+      if (resumable) clearSession();
+      onSessionEnd(scoreRef.current, resultsRef.current, questions);
     }
   };
 
-  if (phase === "prompt" && savedSession) {
+  if (phase === "prompt") {
     return (
       <SessionResumePrompt
         onResume={resumeSession}
